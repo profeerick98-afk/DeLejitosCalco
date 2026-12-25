@@ -168,10 +168,11 @@
 
         <div>
           <label class="block text-xs font-medium text-gray-300 mb-1.5">Formato de video</label>
-          <div class="grid grid-cols-3 gap-2" id="streamModeGroup">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="streamModeGroup">
             <button type="button" data-mode="auto" class="mode-pill rounded-lg py-2 text-xs font-medium border border-sky-400/60 bg-sky-500/20 text-sky-200 transition">Auto</button>
             <button type="button" data-mode="mjpeg" class="mode-pill rounded-lg py-2 text-xs font-medium border border-white/10 bg-white/5 text-gray-300 transition">MJPEG</button>
-            <button type="button" data-mode="video" class="mode-pill rounded-lg py-2 text-xs font-medium border border-white/10 bg-white/5 text-gray-300 transition">Stream video</button>
+            <button type="button" data-mode="video" class="mode-pill rounded-lg py-2 text-xs font-medium border border-white/10 bg-white/5 text-gray-300 transition">Video</button>
+            <button type="button" data-mode="iframe" class="mode-pill rounded-lg py-2 text-xs font-medium border border-white/10 bg-white/5 text-gray-300 transition">Página web</button>
           </div>
         </div>
 
@@ -225,6 +226,8 @@
         <img id="remoteImg" alt="Transmisión remota" class="hidden w-full h-full object-contain pointer-events-none select-none" />
         <!-- Video HTML5 -->
         <video id="remoteVideo" autoplay playsinline muted class="hidden w-full h-full object-contain pointer-events-none select-none"></video>
+        <!-- Página web embebida (para LensCast Browser Source / Web UI) -->
+        <iframe id="remoteIframe" class="hidden w-full h-full border-0 bg-black pointer-events-none select-none" allow="autoplay; camera; fullscreen"></iframe>
         <!-- Fondo de demostración (canvas) -->
         <canvas id="demoBgCanvas" class="hidden w-full h-full object-cover pointer-events-none select-none"></canvas>
       </div>
@@ -242,6 +245,7 @@
     <!-- Aviso si la transmisión remota no responde -->
     <div id="streamBanner" class="hidden absolute top-20 left-1/2 -translate-x-1/2 z-30 max-w-[90vw] sm:max-w-md rounded-xl border border-amber-400/35 bg-[#1b160d]/92 backdrop-blur-md px-3.5 py-2.5 text-xs text-amber-100 shadow-xl flex items-center gap-3">
       <span id="streamBannerText" class="leading-snug flex-1">Esperando señal de la dirección ingresada...</span>
+      <button type="button" id="bannerIframeBtn" class="shrink-0 rounded-lg bg-sky-400/20 hover:bg-sky-400/30 text-sky-200 px-2.5 py-1 font-medium transition">Modo web</button>
       <button type="button" id="bannerDemoBtn" class="shrink-0 rounded-lg bg-amber-400/20 hover:bg-amber-400/30 text-amber-200 px-2.5 py-1 font-medium transition">Usar demo</button>
     </div>
 
@@ -613,12 +617,14 @@
       const vistaContainer = document.getElementById('vistaContainer');
       const remoteImg = document.getElementById('remoteImg');
       const remoteVideo = document.getElementById('remoteVideo');
+      const remoteIframe = document.getElementById('remoteIframe');
       const demoBgCanvas = document.getElementById('demoBgCanvas');
       const traceStage = document.getElementById('traceStage');
       const traceCanvas = document.getElementById('traceCanvas');
       const gridCanvas = document.getElementById('gridCanvas');
       const streamBanner = document.getElementById('streamBanner');
       const streamBannerText = document.getElementById('streamBannerText');
+      const bannerIframeBtn = document.getElementById('bannerIframeBtn');
       const bannerDemoBtn = document.getElementById('bannerDemoBtn');
 
       const btnPickImage = document.getElementById('btnPickImage');
@@ -1175,8 +1181,60 @@
         remoteVideo.removeAttribute('src');
         remoteVideo.classList.add('hidden');
 
+        remoteIframe.onload = null;
+        remoteIframe.src = 'about:blank';
+        remoteIframe.classList.add('hidden');
+
         demoBgCanvas.classList.add('hidden');
         streamBanner.classList.add('hidden');
+      }
+
+      function loadIframeUrl(targetUrl) {
+        stopRemoteStreams();
+        remoteIframe.classList.remove('hidden');
+        connDot.className = 'w-2 h-2 rounded-full bg-sky-400 shrink-0';
+        streamBannerText.textContent = 'Cargando vista web: ' + targetUrl;
+        streamBanner.classList.remove('hidden');
+        remoteIframe.onload = () => {
+          connDot.className = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
+          streamBanner.classList.add('hidden');
+          showStatus('Vista web activa');
+        };
+        remoteIframe.src = targetUrl;
+      }
+
+      function tryMjpegSequence(candidates, originalUrl, allowIframeFallback) {
+        let idx = 0;
+        const attempt = () => {
+          if (idx >= candidates.length) {
+            if (allowIframeFallback) {
+              loadIframeUrl(originalUrl);
+              return;
+            }
+            connDot.className = 'w-2 h-2 rounded-full bg-rose-400 shrink-0';
+            streamBannerText.textContent =
+              'No respondió como MJPEG (' + originalUrl + '). Prueba "Modo web" o verifica que Lens Cast esté transmitiendo.';
+            streamBanner.classList.remove('hidden');
+            showStatus('Sin señal MJPEG');
+            return;
+          }
+          const testUrl = candidates[idx++];
+          remoteImg.classList.remove('hidden');
+          streamBannerText.textContent = 'Conectando a: ' + testUrl;
+          streamBanner.classList.remove('hidden');
+          remoteImg.onload = () => {
+            connDot.className = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
+            connLabel.textContent = testUrl.replace(/^https?:\/\//i, '');
+            settingsStreamInfo.textContent = 'Conectado a: ' + testUrl;
+            streamBanner.classList.add('hidden');
+            showStatus('Señal recibida');
+          };
+          remoteImg.onerror = () => {
+            attempt();
+          };
+          remoteImg.src = testUrl;
+        };
+        attempt();
       }
 
       function enterApp({ url, demo, mode }) {
@@ -1205,16 +1263,13 @@
           connDot.className = 'w-2 h-2 rounded-full bg-amber-400 shrink-0';
           connLabel.textContent = url.replace(/^https?:\/\//i, '');
           settingsStreamInfo.textContent = 'Dirección configurada: ' + url;
-          streamBannerText.textContent = 'Conectando a la transmisión remota...';
-          streamBanner.classList.remove('hidden');
 
-          const useVideo =
-            mode === 'video' ||
-            (mode === 'auto' && /\.(m3u8|mp4|webm|ogg)(\?|$)/i.test(url));
-
-          if (useVideo) {
+          if (mode === 'iframe') {
+            loadIframeUrl(url);
+          } else if (mode === 'video' || (mode === 'auto' && /\.(m3u8|mp4|webm|ogg)(\?|$)/i.test(url))) {
             remoteVideo.classList.remove('hidden');
-            remoteVideo.crossOrigin = 'anonymous';
+            streamBannerText.textContent = 'Conectando video: ' + url;
+            streamBanner.classList.remove('hidden');
             remoteVideo.onloadeddata = () => {
               connDot.className = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
               streamBanner.classList.add('hidden');
@@ -1223,26 +1278,18 @@
             remoteVideo.onerror = () => {
               connDot.className = 'w-2 h-2 rounded-full bg-rose-400 shrink-0';
               streamBannerText.textContent =
-                'No se pudo cargar la transmisión aquí. Verifica la dirección en tu red local o prueba el modo demo.';
+                'No se pudo reproducir el video (' + url + '). Prueba "Modo web" o MJPEG.';
               streamBanner.classList.remove('hidden');
-              showStatus('Sin señal remota');
+              showStatus('Sin señal de video');
             };
             remoteVideo.src = url;
           } else {
-            remoteImg.classList.remove('hidden');
-            remoteImg.onload = () => {
-              connDot.className = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
-              streamBanner.classList.add('hidden');
-              showStatus('Señal recibida');
-            };
-            remoteImg.onerror = () => {
-              connDot.className = 'w-2 h-2 rounded-full bg-rose-400 shrink-0';
-              streamBannerText.textContent =
-                'No se pudo mostrar la imagen remota en esta vista previa. Abre el archivo en tu navegador de la misma red Wi-Fi o usa el modo demo.';
-              streamBanner.classList.remove('hidden');
-              showStatus('Sin señal remota');
-            };
-            remoteImg.src = url;
+            const cleanBase = url.replace(/\/+$/, '');
+            const hasPath = /^https?:\/\/[^/]+\/.+/.test(cleanBase);
+            const candidates = hasPath || mode === 'mjpeg'
+              ? [url]
+              : [url, cleanBase + '/stream', cleanBase + '/video', cleanBase + '/mjpeg'];
+            tryMjpegSequence(candidates, url, mode === 'auto');
           }
         }
 
@@ -1283,6 +1330,12 @@
 
       startDemoBtn.addEventListener('click', () => {
         enterApp({ url: '', demo: true, mode: 'auto' });
+      });
+
+      bannerIframeBtn.addEventListener('click', () => {
+        if (state.streamUrl) {
+          loadIframeUrl(state.streamUrl);
+        }
       });
 
       bannerDemoBtn.addEventListener('click', () => {
