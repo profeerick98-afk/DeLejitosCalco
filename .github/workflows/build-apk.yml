@@ -28,12 +28,14 @@ jobs:
           npm init -y
           npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
           npx cap init "DeLejitos Calco" "com.delejitos.calco" --web-dir www
+          node -e "const fs=require('fs');const c=JSON.parse(fs.readFileSync('capacitor.config.json','utf8'));c.server={androidScheme:'http',cleartext:true};fs.writeFileSync('capacitor.config.json',JSON.stringify(c,null,2));"
           npx cap add android
           npx cap sync android
 
-      - name: Permitir conexiones HTTP locales (Lens Cast)
+      - name: Permitir conexiones HTTP y Wi-Fi locales (Lens Cast)
         run: |
           sed -i 's/<application/<application android:usesCleartextTraffic="true"/' android/app/src/main/AndroidManifest.xml
+          sed -i 's|<uses-permission android:name="android.permission.INTERNET" />|<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />\n    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />|' android/app/src/main/AndroidManifest.xml
 
       - name: Compilar APK Debug
         run: |
