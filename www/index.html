@@ -564,12 +564,11 @@
           </svg>
         </button>
 
-        <!-- 6. Captura de pantalla -->
-        <button type="button" id="btnCapture" class="toolbar-btn" title="Tomar captura de pantalla" aria-label="Tomar captura">
+        <!-- 6. Cuadrícula -->
+        <button type="button" id="btnGrid" class="toolbar-btn" title="Mostrar u ocultar cuadrícula" aria-label="Cuadrícula">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-            <polyline points="7 10 12 15 17 10"/>
-            <line x1="12" y1="15" x2="12" y2="3"/>
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>
           </svg>
         </button>
 
@@ -708,11 +707,6 @@
 
           <section class="settings-section">
             <h3 class="settings-heading">Cuadrícula cuadrada</h3>
-
-            <label class="switch-row">
-              <span>Mostrar cuadrícula</span>
-              <span class="switch"><input id="toggleGridVisible" type="checkbox" /><span class="switch-track"></span></span>
-            </label>
 
             <div>
               <span class="field-label">Color de la cuadrícula</span>
@@ -885,7 +879,7 @@
       const btnRotate = document.getElementById('btnRotate');
       const btnMirror = document.getElementById('btnMirror');
       const btnBlink = document.getElementById('btnBlink');
-      const toggleGridVisible = document.getElementById('toggleGridVisible');
+      const btnGrid = document.getElementById('btnGrid');
       const btnCenter = document.getElementById('btnCenter');
       const btnSettings = document.getElementById('btnSettings');
 
@@ -915,7 +909,6 @@
 
       const settingsModal = document.getElementById('settingsModal');
       const closeSettingsBtn = document.getElementById('closeSettingsBtn');
-      const btnCapture = document.getElementById('btnCapture');
       const btnReconnectStream = document.getElementById('btnReconnectStream');
       const filterSelect = document.getElementById('filterSelect');
       const toggleRemoveWhite = document.getElementById('toggleRemoveWhite');
@@ -1124,7 +1117,7 @@
         toggleDiagonals.checked = state.diagonals;
         toggleCenterCross.checked = state.centerCross;
 
-        toggleGridVisible.checked = state.gridVisible;
+        btnGrid.classList.toggle('active', state.gridVisible);
         btnMirror.classList.toggle('active', state.mirrored);
 
         document.querySelectorAll('#gridColorGroup .color-pill').forEach(b => {
@@ -1231,11 +1224,6 @@
       // -------------------- Modo fusión (fondo blanco transparente) --------------------
       function getTraceBlendMode() {
         if (!state.removeWhiteBg) return 'normal';
-        return state.negative ? 'screen' : 'multiply';
-      }
-
-      function getCanvasCompositeOp() {
-        if (!state.removeWhiteBg) return 'source-over';
         return state.negative ? 'screen' : 'multiply';
       }
 
@@ -2004,8 +1992,9 @@
         showToast(state.blinking ? 'Parpadeo cada ' + state.blinkInterval.toFixed(1) + ' s' : 'Parpadeo desactivado');
       });
 
-      toggleGridVisible.addEventListener('change', () => {
-        state.gridVisible = toggleGridVisible.checked;
+      btnGrid.addEventListener('click', () => {
+        state.gridVisible = !state.gridVisible;
+        btnGrid.classList.toggle('active', state.gridVisible);
         drawGrid();
         saveSettings();
         showToast(state.gridVisible ? 'Cuadrícula ' + state.gridCols + ' cuadros' : 'Cuadrícula oculta');
@@ -2020,123 +2009,6 @@
         applyTraceTransform();
         showToast('Imagen centrada');
         showStatus('Imagen centrada');
-      });
-
-      // -------------------- Captura (respeta proporción del video y mezcla multiply/screen) --------------------
-      function drawTraceAndGridOnContext(ctx, w, h, ref) {
-        if (!state.peeking && traceCanvas.width > 0) {
-          const fitScale = getTraceFitScale(ref.w, ref.h, traceCanvas.width, traceCanvas.height);
-          const s = fitScale * state.imgScale;
-          const cx = ref.x + ref.w / 2 + state.imgRelX * ref.w;
-          const cy = ref.y + ref.h / 2 + state.imgRelY * ref.h;
-
-          ctx.save();
-          ctx.globalAlpha = state.opacity;
-          ctx.globalCompositeOperation = getCanvasCompositeOp();
-          ctx.translate(cx, cy);
-          ctx.rotate((state.rotation * Math.PI) / 180);
-          ctx.scale(state.mirrored ? -s : s, s);
-          ctx.drawImage(traceCanvas, -traceCanvas.width / 2, -traceCanvas.height / 2);
-          ctx.restore();
-        }
-        if (state.gridVisible && !state.peeking) {
-          ctx.drawImage(gridCanvas, 0, 0, w, h);
-        }
-      }
-
-      btnCapture.addEventListener('click', () => {
-        const w = window.innerWidth;
-        const h = window.innerHeight;
-        const ref = getReferenceRect();
-        const vx = state.vistaRelX * w;
-        const vy = state.vistaRelY * h;
-        let dataUrl = null;
-        let cameraIncluded = false;
-
-        const canTryCamera =
-          state.demoMode ||
-          (state.activeKind === 'img' && remoteImg.naturalWidth > 0) ||
-          (state.activeKind === 'video' && remoteVideo.videoWidth > 0);
-
-        if (canTryCamera) {
-          try {
-            const tryCanvas = document.createElement('canvas');
-            tryCanvas.width = w; tryCanvas.height = h;
-            const ctx = tryCanvas.getContext('2d');
-            ctx.fillStyle = '#000000';
-            ctx.fillRect(0, 0, w, h);
-
-            ctx.save();
-            ctx.translate(w / 2 + vx, h / 2 + vy);
-            ctx.scale(state.vistaZoom, state.vistaZoom);
-            ctx.translate(-w / 2, -h / 2);
-
-            if (state.demoMode) {
-              ctx.drawImage(demoBgCanvas, 0, 0, w, h);
-            } else if (state.activeKind === 'img') {
-              const r = computeContainRect(w, h, remoteImg.naturalWidth, remoteImg.naturalHeight);
-              ctx.drawImage(remoteImg, r.x, r.y, r.w, r.h);
-            } else {
-              const r = computeContainRect(w, h, remoteVideo.videoWidth, remoteVideo.videoHeight);
-              ctx.drawImage(remoteVideo, r.x, r.y, r.w, r.h);
-            }
-
-            drawTraceAndGridOnContext(ctx, w, h, ref);
-            ctx.restore();
-            dataUrl = tryCanvas.toDataURL('image/png');
-            cameraIncluded = true;
-          } catch (err) {
-            dataUrl = null;
-          }
-        }
-
-        // Respaldo limpio en canvas nuevo sin tocar cámara remota
-        if (!dataUrl) {
-          try {
-            const cleanCanvas = document.createElement('canvas');
-            cleanCanvas.width = w; cleanCanvas.height = h;
-            const ctx = cleanCanvas.getContext('2d');
-            ctx.fillStyle = state.removeWhiteBg && !state.negative ? '#ffffff' : '#0b0d10';
-            ctx.fillRect(0, 0, w, h);
-
-            ctx.save();
-            ctx.translate(w / 2 + vx, h / 2 + vy);
-            ctx.scale(state.vistaZoom, state.vistaZoom);
-            ctx.translate(-w / 2, -h / 2);
-            drawTraceAndGridOnContext(ctx, w, h, ref);
-            ctx.restore();
-            dataUrl = cleanCanvas.toDataURL('image/png');
-          } catch (err) {
-            showToast('No se pudo exportar la captura');
-            return;
-          }
-        }
-
-        const filename = 'delejitos-calco-' + Date.now() + '.png';
-        try {
-          const byteString = atob(dataUrl.split(',')[1]);
-          const mimeString = dataUrl.split(',')[0].split(':')[1].split(';')[0];
-          const ab = new ArrayBuffer(byteString.length);
-          const ia = new Uint8Array(ab);
-          for (let i = 0; i < byteString.length; i++) ia[i] = byteString.charCodeAt(i);
-          const blob = new Blob([ab], { type: mimeString });
-          const objUrl = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = objUrl;
-          a.download = filename;
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          setTimeout(() => URL.revokeObjectURL(objUrl), 5000);
-        } catch (err) {
-          const a = document.createElement('a');
-          a.href = dataUrl;
-          a.download = filename;
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-        }
-        showToast(cameraIncluded ? 'Captura guardada' : 'Captura guardada (solo calco y cuadrícula)');
       });
 
       // -------------------- Configuraciones --------------------
@@ -2205,7 +2077,7 @@
           });
           if (!state.gridVisible) {
             state.gridVisible = true;
-            toggleGridVisible.checked = true;
+            btnGrid.classList.add('active');
           }
           saveSettings();
           drawGrid();
@@ -2215,7 +2087,7 @@
       sliderGridCols.addEventListener('input', () => {
         state.gridCols = Number(sliderGridCols.value);
         valGridCols.textContent = String(state.gridCols);
-        if (!state.gridVisible) { state.gridVisible = true; toggleGridVisible.checked = true; }
+        if (!state.gridVisible) { state.gridVisible = true; btnGrid.classList.add('active'); }
         saveSettings(); drawGrid();
       });
 
@@ -2233,13 +2105,13 @@
 
       toggleDiagonals.addEventListener('change', () => {
         state.diagonals = toggleDiagonals.checked;
-        if (!state.gridVisible) { state.gridVisible = true; toggleGridVisible.checked = true; }
+        if (!state.gridVisible) { state.gridVisible = true; btnGrid.classList.add('active'); }
         saveSettings(); drawGrid();
       });
 
       toggleCenterCross.addEventListener('change', () => {
         state.centerCross = toggleCenterCross.checked;
-        if (!state.gridVisible) { state.gridVisible = true; toggleGridVisible.checked = true; }
+        if (!state.gridVisible) { state.gridVisible = true; btnGrid.classList.add('active'); }
         saveSettings(); drawGrid();
       });
 
