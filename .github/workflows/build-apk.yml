@@ -33,10 +33,11 @@ jobs:
             echo "Aviso: no se encontro debug.keystore en la raiz, usando llave temporal."
           fi
 
-      - name: Instalar Capacitor y crear proyecto Android
+      - name: Instalar Capacitor, lector QR local y crear proyecto Android
         run: |
           npm init -y
-          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 jsqr@1.4.0
+          cp node_modules/jsqr/dist/jsQR.js www/jsqr.min.js
           npx cap init "DeLejitos Calco" "com.delejitos.calco" --web-dir www
           node -e "const fs=require('fs');const c=JSON.parse(fs.readFileSync('capacitor.config.json','utf8'));c.server={androidScheme:'http',cleartext:true};fs.writeFileSync('capacitor.config.json',JSON.stringify(c,null,2));"
           npx cap add android
