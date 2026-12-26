@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Calco Remoto — Visor para Lens Cast</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -155,14 +156,34 @@
           <label for="streamUrlInput" class="block text-xs font-medium text-gray-300 mb-1.5">
             Dirección de la transmisión (URL)
           </label>
-          <input
-            id="streamUrlInput"
-            type="text"
-            inputmode="url"
-            autocomplete="off"
-            placeholder="http://192.168.1.50:8080/video"
-            class="w-full rounded-xl bg-black/50 border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-sky-400/70 focus:ring-2 focus:ring-sky-400/20"
-          />
+          <div class="flex items-center gap-2">
+            <input
+              id="streamUrlInput"
+              type="text"
+              inputmode="url"
+              autocomplete="off"
+              placeholder="http://192.168.1.50:8080/video"
+              class="flex-1 min-w-0 rounded-xl bg-black/50 border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-sky-400/70 focus:ring-2 focus:ring-sky-400/20"
+            />
+            <button
+              type="button"
+              id="openQrBtn"
+              class="shrink-0 h-[42px] px-3 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/45 text-sky-200 flex items-center gap-1.5 text-xs font-medium transition active:scale-95"
+              title="Escanear código QR"
+              aria-label="Escanear código QR"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="6" height="6" rx="1"/>
+                <rect x="15" y="3" width="6" height="6" rx="1"/>
+                <rect x="3" y="15" width="6" height="6" rx="1"/>
+                <path d="M15 15h2v2h-2z"/>
+                <path d="M19 15h2v2h-2z"/>
+                <path d="M15 19h2v2h-2z"/>
+                <path d="M19 19h2v2h-2z"/>
+              </svg>
+              <span>QR</span>
+            </button>
+          </div>
           <p id="connectError" class="hidden mt-1.5 text-xs text-rose-400"></p>
         </div>
 
@@ -210,6 +231,33 @@
         <p>
           <span class="text-amber-300 font-medium">Omitidas (solo hardware remoto):</span> nivel 0°/90°, zoom nativo de lente, exposición y distancia de enfoque.
         </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Lector QR -->
+  <div id="qrModal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-sm rounded-2xl border border-white/15 bg-[#151a21] shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-white/10">
+        <h2 class="text-sm font-semibold text-white">Escanear código QR</h2>
+        <button type="button" id="closeQrBtn" class="w-8 h-8 rounded-lg hover:bg-white/10 flex items-center justify-center text-gray-300" aria-label="Cerrar lector QR">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="p-4 space-y-3">
+        <div class="relative w-full aspect-square rounded-xl overflow-hidden bg-black border border-white/10 flex items-center justify-center">
+          <video id="qrVideo" playsinline autoplay muted class="w-full h-full object-cover"></video>
+          <canvas id="qrCanvas" class="hidden"></canvas>
+          <div class="pointer-events-none absolute inset-8 rounded-xl border-2 border-sky-400/80 shadow-[0_0_0_9999px_rgba(0,0,0,0.45)]"></div>
+          <p id="qrStatus" class="absolute bottom-2 left-2 right-2 text-center text-[11px] text-gray-100 bg-black/65 rounded-lg px-2 py-1">Apunta al código QR de Lens Cast</p>
+        </div>
+        <button type="button" id="qrFileBtn" class="w-full rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 py-2.5 text-xs font-medium text-white transition">
+          Escanear desde una foto / captura
+        </button>
+        <input id="qrFileInput" type="file" accept="image/*" class="hidden" />
       </div>
     </div>
   </div>
@@ -1755,6 +1803,127 @@
         applyTraceTransform();
         applyVistaTransform();
         updateDrawerLayout();
+      });
+
+      // -------------------- Lector QR --------------------
+      const openQrBtn = document.getElementById('openQrBtn');
+      const qrModal = document.getElementById('qrModal');
+      const closeQrBtn = document.getElementById('closeQrBtn');
+      const qrVideo = document.getElementById('qrVideo');
+      const qrCanvas = document.getElementById('qrCanvas');
+      const qrStatus = document.getElementById('qrStatus');
+      const qrFileBtn = document.getElementById('qrFileBtn');
+      const qrFileInput = document.getElementById('qrFileInput');
+
+      let qrStream = null;
+      let qrScanTimer = null;
+
+      function stopQrScanner() {
+        if (qrScanTimer) {
+          cancelAnimationFrame(qrScanTimer);
+          qrScanTimer = null;
+        }
+        if (qrStream) {
+          qrStream.getTracks().forEach(t => t.stop());
+          qrStream = null;
+        }
+        qrVideo.srcObject = null;
+      }
+
+      function closeQrModal() {
+        stopQrScanner();
+        qrModal.classList.add('hidden');
+      }
+
+      function applyScannedQr(rawText) {
+        const value = (rawText || '').trim();
+        if (!value) return;
+        closeQrModal();
+        const normalized = /^https?:\/\//i.test(value) ? value : 'http://' + value;
+        streamUrlInput.value = normalized;
+        connectError.classList.add('hidden');
+        saveRecentUrl(normalized);
+        renderRecentUrls();
+        enterApp({ url: normalized, demo: false, mode: selectedMode });
+        showToast('QR escaneado y conectando...');
+      }
+
+      function scanQrFrame() {
+        if (qrModal.classList.contains('hidden')) return;
+        if (qrVideo.readyState === qrVideo.HAVE_ENOUGH_DATA && typeof window.jsQR === 'function') {
+          const w = qrVideo.videoWidth;
+          const h = qrVideo.videoHeight;
+          if (w > 0 && h > 0) {
+            qrCanvas.width = w;
+            qrCanvas.height = h;
+            const ctx = qrCanvas.getContext('2d', { willReadFrequently: true });
+            ctx.drawImage(qrVideo, 0, 0, w, h);
+            const imgData = ctx.getImageData(0, 0, w, h);
+            const code = window.jsQR(imgData.data, w, h, { inversionAttempts: 'dontInvert' });
+            if (code && code.data) {
+              applyScannedQr(code.data);
+              return;
+            }
+          }
+        }
+        qrScanTimer = requestAnimationFrame(scanQrFrame);
+      }
+
+      async function openQrModal() {
+        qrModal.classList.remove('hidden');
+        qrStatus.textContent = 'Abriendo cámara...';
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          qrStatus.textContent = 'Cámara no disponible aquí. Usa "Escanear desde una foto".';
+          return;
+        }
+        try {
+          qrStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: { ideal: 'environment' } },
+            audio: false
+          });
+          qrVideo.srcObject = qrStream;
+          await qrVideo.play();
+          qrStatus.textContent = 'Apunta al código QR de Lens Cast';
+          qrScanTimer = requestAnimationFrame(scanQrFrame);
+        } catch (err) {
+          qrStatus.textContent = 'Permiso de cámara denegado. Usa "Escanear desde una foto" o habilita la cámara en Ajustes.';
+        }
+      }
+
+      openQrBtn.addEventListener('click', openQrModal);
+      closeQrBtn.addEventListener('click', closeQrModal);
+      qrModal.addEventListener('click', (e) => {
+        if (e.target === qrModal) closeQrModal();
+      });
+
+      qrFileBtn.addEventListener('click', () => qrFileInput.click());
+      qrFileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            if (typeof window.jsQR !== 'function') {
+              qrStatus.textContent = 'No se pudo cargar el lector QR. Verifica tu conexión.';
+              return;
+            }
+            qrCanvas.width = img.naturalWidth || img.width;
+            qrCanvas.height = img.naturalHeight || img.height;
+            const ctx = qrCanvas.getContext('2d', { willReadFrequently: true });
+            ctx.drawImage(img, 0, 0);
+            const imgData = ctx.getImageData(0, 0, qrCanvas.width, qrCanvas.height);
+            const code = window.jsQR(imgData.data, qrCanvas.width, qrCanvas.height);
+            if (code && code.data) {
+              applyScannedQr(code.data);
+            } else {
+              qrStatus.textContent = 'No se detectó ningún código QR en la imagen.';
+            }
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+        qrFileInput.value = '';
       });
 
       // Inicialización
