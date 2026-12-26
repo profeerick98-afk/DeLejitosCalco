@@ -14,7 +14,6 @@
       --text: #f3f4f6;
       --muted: #9ca3af;
       --sky: #38bdf8;
-      --sky-soft: rgba(56, 189, 248, 0.2);
       --sky-thumb: #8fd3f4;
       --emerald: #34d399;
       --amber: #fbbf24;
@@ -40,24 +39,12 @@
       -webkit-user-select: none;
     }
 
-    button, input, select {
-      font-family: inherit;
-    }
+    button, input, select { font-family: inherit; }
+    .hidden { display: none !important; }
 
-    .hidden {
-      display: none !important;
-    }
-
-    .subtle-scroll::-webkit-scrollbar {
-      width: 6px;
-    }
-    .subtle-scroll::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    .subtle-scroll::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.2);
-      border-radius: 9999px;
-    }
+    .subtle-scroll::-webkit-scrollbar { width: 6px; }
+    .subtle-scroll::-webkit-scrollbar-track { background: transparent; }
+    .subtle-scroll::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 9999px; }
 
     /* ==================== PANTALLA 1: CONEXIÓN ==================== */
     .connect-screen {
@@ -71,7 +58,6 @@
       background: linear-gradient(180deg, #0f1419 0%, #0b0d10 55%, #080a0d 100%);
       overflow-y: auto;
     }
-
     .connect-card {
       width: 100%;
       max-width: 420px;
@@ -85,452 +71,181 @@
       gap: 18px;
       margin: auto;
     }
-
-    .brand-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
+    .brand-row { display: flex; align-items: center; gap: 12px; }
     .brand-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
+      width: 44px; height: 44px; border-radius: 12px;
       background: rgba(14, 165, 233, 0.2);
       border: 1px solid rgba(56, 189, 248, 0.35);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #7dd3fc;
-      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      color: #7dd3fc; flex-shrink: 0;
     }
-
-    .brand-title {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 700;
-      color: #fff;
-      line-height: 1.2;
-    }
-
-    .brand-sub {
-      margin: 2px 0 0;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .field-label {
-      display: block;
-      font-size: 12px;
-      font-weight: 500;
-      color: #d1d5db;
-      margin-bottom: 6px;
-    }
-
-    .url-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
+    .brand-title { margin: 0; font-size: 18px; font-weight: 700; color: #fff; line-height: 1.2; }
+    .brand-sub { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+    .field-label { display: block; font-size: 12px; font-weight: 500; color: #d1d5db; margin-bottom: 6px; }
+    .url-row { display: flex; align-items: center; gap: 8px; }
     .text-input, .select-input {
-      width: 100%;
-      border-radius: 12px;
-      background: rgba(0, 0, 0, 0.5);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      padding: 10px 14px;
-      font-size: 14px;
-      color: #fff;
-      outline: none;
+      width: 100%; border-radius: 12px; background: rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.16); padding: 10px 14px;
+      font-size: 14px; color: #fff; outline: none;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    .text-input::placeholder {
-      color: #6b7280;
-    }
+    .text-input::placeholder { color: #6b7280; }
     .text-input:focus, .select-input:focus {
       border-color: rgba(56, 189, 248, 0.75);
       box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
     }
-
     .qr-btn {
-      flex-shrink: 0;
-      height: 42px;
-      padding: 0 12px;
-      border-radius: 12px;
-      background: rgba(14, 165, 233, 0.2);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      color: #bae6fd;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background-color 0.15s ease, transform 0.1s ease;
+      flex-shrink: 0; height: 42px; padding: 0 12px; border-radius: 12px;
+      background: rgba(14, 165, 233, 0.2); border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #bae6fd; display: flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 600; cursor: pointer;
     }
     .qr-btn:hover { background: rgba(14, 165, 233, 0.3); }
     .qr-btn:active { transform: scale(0.95); }
-
-    .error-msg {
-      margin: 6px 0 0;
-      font-size: 12px;
-      color: var(--rose);
-    }
-
-    .mode-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-    @media (min-width: 420px) {
-      .mode-grid {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
-
+    .error-msg { margin: 6px 0 0; font-size: 12px; color: var(--rose); }
+    .mode-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    @media (min-width: 420px) { .mode-grid { grid-template-columns: repeat(4, 1fr); } }
     .mode-pill {
-      border-radius: 10px;
-      padding: 8px 6px;
-      font-size: 12px;
-      font-weight: 500;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.05);
-      color: #d1d5db;
-      cursor: pointer;
-      transition: all 0.15s ease;
+      border-radius: 10px; padding: 8px 6px; font-size: 12px; font-weight: 500;
+      border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.05);
+      color: #d1d5db; cursor: pointer;
     }
     .mode-pill.active {
-      border-color: rgba(56, 189, 248, 0.7);
-      background: rgba(14, 165, 233, 0.22);
-      color: #bae6fd;
+      border-color: rgba(56, 189, 248, 0.7); background: rgba(14, 165, 233, 0.22); color: #bae6fd;
     }
-
     .btn-primary {
-      width: 100%;
-      border: none;
-      border-radius: 12px;
-      background: #0ea5e9;
-      color: #082f49;
-      font-weight: 700;
-      font-size: 14px;
-      padding: 12px 16px;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.25);
-      transition: background-color 0.15s ease, transform 0.1s ease;
+      width: 100%; border: none; border-radius: 12px; background: #0ea5e9;
+      color: #082f49; font-weight: 700; font-size: 14px; padding: 12px 16px;
+      cursor: pointer; box-shadow: 0 8px 20px rgba(14, 165, 233, 0.25);
     }
     .btn-primary:hover { background: #38bdf8; }
     .btn-primary:active { transform: scale(0.985); }
-
     .btn-secondary {
-      width: 100%;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #f3f4f6;
-      font-weight: 500;
-      font-size: 14px;
-      padding: 10px 14px;
-      cursor: pointer;
-      transition: background-color 0.15s ease;
+      width: 100%; border-radius: 12px; background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16); color: #f3f4f6;
+      font-weight: 500; font-size: 14px; padding: 10px 14px; cursor: pointer;
     }
     .btn-secondary:hover { background: rgba(255, 255, 255, 0.14); }
-
     .recent-wrap {
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      padding-top: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 12px;
+      display: flex; flex-direction: column; gap: 8px;
     }
-    .recent-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .recent-title {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-    .link-btn {
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-size: 11px;
-      cursor: pointer;
-      padding: 2px 4px;
-    }
+    .recent-head { display: flex; align-items: center; justify-content: space-between; }
+    .recent-title { font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    .link-btn { background: none; border: none; color: var(--muted); font-size: 11px; cursor: pointer; padding: 2px 4px; }
     .link-btn:hover { color: #e5e7eb; }
-    .recent-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+    .recent-list { display: flex; flex-direction: column; gap: 6px; }
     .recent-item {
-      width: 100%;
-      text-align: left;
-      padding: 8px 12px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: #e5e7eb;
-      font-size: 12px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      cursor: pointer;
+      width: 100%; text-align: left; padding: 8px 12px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #e5e7eb; font-size: 12px; white-space: nowrap; overflow: hidden;
+      text-overflow: ellipsis; cursor: pointer;
     }
     .recent-item:hover { background: rgba(255, 255, 255, 0.1); }
 
-    /* ==================== MODAL GENÉRICO / QR / CONFIG ==================== */
+    /* ==================== MODALES ==================== */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
+      position: fixed; inset: 0; z-index: 60;
+      display: flex; align-items: center; justify-content: center; padding: 16px;
       background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
     }
-
     .modal-card {
-      width: 100%;
-      max-width: 420px;
-      max-height: 88vh;
-      display: flex;
-      flex-direction: column;
-      border-radius: 18px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: var(--panel);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
-      overflow: hidden;
+      width: 100%; max-width: 420px; max-height: 88vh;
+      display: flex; flex-direction: column; border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.16); background: var(--panel);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75); overflow: hidden;
     }
-
     .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 18px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 18px; border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
-    .modal-header h2 {
-      margin: 0;
-      font-size: 15px;
-      font-weight: 600;
-      color: #fff;
-    }
+    .modal-header h2 { margin: 0; font-size: 15px; font-weight: 600; color: #fff; }
     .icon-close {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      border: none;
-      background: transparent;
-      color: #d1d5db;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
+      width: 32px; height: 32px; border-radius: 8px; border: none; background: transparent;
+      color: #d1d5db; display: flex; align-items: center; justify-content: center; cursor: pointer;
     }
     .icon-close:hover { background: rgba(255, 255, 255, 0.1); }
-
     .modal-body {
-      overflow-y: auto;
-      padding: 16px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-      font-size: 14px;
+      overflow-y: auto; padding: 16px 18px;
+      display: flex; flex-direction: column; gap: 18px; font-size: 14px;
     }
-
     .qr-viewport {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      border-radius: 14px;
-      overflow: hidden;
-      background: #000;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      position: relative; width: 100%; aspect-ratio: 1 / 1; border-radius: 14px;
+      overflow: hidden; background: #000; border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex; align-items: center; justify-content: center;
     }
-    .qr-viewport video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+    .qr-viewport video { width: 100%; height: 100%; object-fit: cover; }
     .qr-frame {
-      pointer-events: none;
-      position: absolute;
-      inset: 30px;
-      border-radius: 14px;
+      pointer-events: none; position: absolute; inset: 30px; border-radius: 14px;
       border: 2px solid rgba(56, 189, 248, 0.85);
       box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.45);
     }
     .qr-status {
-      position: absolute;
-      bottom: 8px;
-      left: 8px;
-      right: 8px;
-      margin: 0;
-      text-align: center;
-      font-size: 11px;
-      color: #f3f4f6;
-      background: rgba(0, 0, 0, 0.68);
-      border-radius: 8px;
-      padding: 5px 8px;
+      position: absolute; bottom: 8px; left: 8px; right: 8px; margin: 0;
+      text-align: center; font-size: 11px; color: #f3f4f6;
+      background: rgba(0, 0, 0, 0.68); border-radius: 8px; padding: 5px 8px;
     }
 
     /* ==================== PANTALLA 2: MESA DE CALCO ==================== */
-    .app-screen {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: #000;
-    }
-
+    .app-screen { position: fixed; inset: 0; width: 100%; height: 100%; overflow: hidden; background: #000; }
     .vista-container {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      transform-origin: center center;
-      will-change: transform;
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      transform-origin: center center; will-change: transform;
     }
-
     .camera-layer {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      background: #0a0a0c;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      background: #0a0a0c; display: flex; align-items: center; justify-content: center; overflow: hidden;
     }
-    .camera-media {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      pointer-events: none;
-      border: 0;
-    }
-    .demo-bg-canvas {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      pointer-events: none;
-    }
-
-    .trace-stage {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      pointer-events: auto;
-    }
+    .camera-media { width: 100%; height: 100%; object-fit: contain; pointer-events: none; border: 0; }
+    .demo-bg-canvas { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+    .trace-stage { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: auto; }
     .trace-canvas {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform-origin: center center;
-      will-change: transform, opacity;
-      pointer-events: none;
+      position: absolute; top: 50%; left: 50%;
+      transform-origin: center center; will-change: transform, opacity; pointer-events: none;
     }
-
-    .grid-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 10;
-    }
+    .grid-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; }
 
     /* Aviso de conexión */
     .stream-banner {
-      position: absolute;
-      top: 66px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 30;
-      max-width: calc(100vw - 24px);
-      width: max-content;
-      border-radius: 12px;
-      border: 1px solid rgba(251, 191, 36, 0.35);
-      background: rgba(24, 20, 12, 0.92);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      padding: 8px 12px;
-      font-size: 12px;
-      color: #fef3c7;
+      position: absolute; top: 66px; left: 50%; transform: translateX(-50%); z-index: 30;
+      max-width: calc(100vw - 24px); width: max-content; border-radius: 12px;
+      border: 1px solid rgba(251, 191, 36, 0.35); background: rgba(24, 20, 12, 0.92);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      padding: 8px 12px; font-size: 12px; color: #fef3c7;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
+      display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
     }
-    .banner-btn {
-      border: none;
-      border-radius: 8px;
-      padding: 5px 10px;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-    }
+    .banner-btn { border: none; border-radius: 8px; padding: 5px 10px; font-size: 11px; font-weight: 600; cursor: pointer; }
     .banner-btn-sky { background: rgba(56, 189, 248, 0.22); color: #bae6fd; }
     .banner-btn-amber { background: rgba(251, 191, 36, 0.22); color: #fde68a; }
 
-    /* Barra superior */
+    /* Barra superior (sin separadores, botones anchos, encaja perfecto en 360 px) */
     .toolbar-wrap {
-      position: absolute;
-      top: 10px;
-      left: 8px;
-      right: 8px;
-      z-index: 30;
-      display: flex;
-      justify-content: center;
-      pointer-events: none;
+      position: absolute; top: 10px; left: 6px; right: 6px; z-index: 30;
+      display: flex; justify-content: center; pointer-events: none;
     }
     .toolbar {
       pointer-events: auto;
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
       align-items: center;
       width: 100%;
       max-width: 560px;
-      padding: 4px 6px;
+      padding: 4px;
       border-radius: 9999px;
       background: rgba(0, 0, 0, 0.58);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
       border: 1px solid var(--border-strong);
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
       gap: 2px;
     }
-
     .toolbar-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 40px;
-      min-width: 30px;
-      flex: 1 1 0;
-      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      width: 100%; height: 42px; border-radius: 9999px;
       color: var(--text);
       transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
-      cursor: pointer;
-      background: transparent;
-      border: none;
-      padding: 0;
+      cursor: pointer; background: transparent; border: none; padding: 0;
     }
     .toolbar-btn:hover { background: rgba(255, 255, 255, 0.12); }
     .toolbar-btn:active { transform: scale(0.92); }
@@ -538,97 +253,42 @@
     .toolbar-btn.active-lock { background: rgba(245, 158, 11, 0.3); color: var(--amber); }
     .toolbar-btn.lock-disabled { opacity: 0.35; }
 
-    .toolbar-divider {
-      width: 1px;
-      height: 22px;
-      background: rgba(255, 255, 255, 0.2);
-      flex-shrink: 0;
-    }
-
     /* Botón flotante "Ver dibujo" */
     .peek-btn {
-      position: absolute;
-      left: 12px;
-      top: 38%;
-      z-index: 30;
-      border-radius: 12px;
-      background: rgba(0, 0, 0, 0.62);
+      position: absolute; left: 12px; top: 38%; z-index: 30;
+      border-radius: 12px; background: rgba(0, 0, 0, 0.62);
       border: 1px solid var(--border-strong);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      padding: 10px 15px;
-      font-size: 13px;
-      font-weight: 500;
-      color: #fff;
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      padding: 10px 15px; font-size: 13px; font-weight: 500; color: #fff;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
-      cursor: grab;
-      touch-action: none;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
+      cursor: grab; touch-action: none;
+      display: flex; align-items: center; gap: 8px;
     }
-    .peek-btn.peeking {
-      border-color: rgba(52, 211, 153, 0.8);
-      background: rgba(6, 40, 28, 0.82);
-    }
-    .peek-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.45);
-    }
-    .peek-btn.peeking .peek-dot {
-      background: var(--emerald);
-    }
+    .peek-btn.peeking { border-color: rgba(52, 211, 153, 0.8); background: rgba(6, 40, 28, 0.82); }
+    .peek-dot { width: 8px; height: 8px; border-radius: 9999px; background: rgba(255, 255, 255, 0.45); }
+    .peek-btn.peeking .peek-dot { background: var(--emerald); }
 
     /* Menú desplegable inferior */
     .drawer-wrap {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 30;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      pointer-events: none;
-      transition: transform 0.2s ease-out;
+      position: absolute; bottom: 0; left: 0; right: 0; z-index: 30;
+      display: flex; flex-direction: column; align-items: center;
+      pointer-events: none; transition: transform 0.2s ease-out;
     }
-
     .drawer-toggle {
-      pointer-events: auto;
-      margin-bottom: 6px;
-      width: 80px;
-      height: 32px;
-      border-radius: 10px;
-      background: rgba(0, 0, 0, 0.68);
+      pointer-events: auto; margin-bottom: 6px; width: 80px; height: 32px;
+      border-radius: 10px; background: rgba(0, 0, 0, 0.68);
       border: 1px solid rgba(255, 255, 255, 0.22);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
-      cursor: pointer;
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45); cursor: pointer;
     }
-    .drawer-toggle svg {
-      transition: transform 0.2s ease;
-    }
-
+    .drawer-toggle svg { transition: transform 0.2s ease; }
     .drawer-panel {
-      pointer-events: auto;
-      width: 100%;
-      max-width: 560px;
+      pointer-events: auto; width: 100%; max-width: 560px;
       background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
       border-top: 1px solid rgba(255, 255, 255, 0.16);
-      padding: 14px 16px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+      padding: 14px 16px 12px; display: flex; flex-direction: column; gap: 12px;
       box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.55);
     }
     @media (min-width: 560px) {
@@ -638,251 +298,104 @@
         border-radius: 16px 16px 0 0;
       }
     }
-
-    .slider-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      transition: opacity 0.15s ease;
-    }
-    .slider-row.lock-disabled {
-      opacity: 0.4;
-    }
-    .slider-label {
-      width: 60px;
-      font-size: 13px;
-      font-weight: 500;
-      color: #f3f4f6;
-      flex-shrink: 0;
-    }
-    .slider-val {
-      width: 48px;
-      text-align: right;
-      font-size: 13px;
-      color: #e5e7eb;
-      font-variant-numeric: tabular-nums;
-      flex-shrink: 0;
-    }
+    .slider-row { display: flex; align-items: center; gap: 12px; transition: opacity 0.15s ease; }
+    .slider-row.lock-disabled { opacity: 0.4; }
+    .slider-label { width: 60px; font-size: 13px; font-weight: 500; color: #f3f4f6; flex-shrink: 0; }
+    .slider-val { width: 48px; text-align: right; font-size: 13px; color: #e5e7eb; font-variant-numeric: tabular-nums; flex-shrink: 0; }
 
     input[type="range"].calco-slider {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 6px;
-      border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.25);
-      outline: none;
-      cursor: pointer;
+      -webkit-appearance: none; appearance: none; width: 100%; height: 6px;
+      border-radius: 9999px; background: rgba(255, 255, 255, 0.25); outline: none; cursor: pointer;
     }
-    input[type="range"].calco-slider:disabled {
-      cursor: not-allowed;
-    }
+    input[type="range"].calco-slider:disabled { cursor: not-allowed; }
     input[type="range"].calco-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 20px;
-      height: 20px;
-      border-radius: 9999px;
-      background: var(--sky-thumb);
-      border: 2px solid #e0f2fe;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
-      cursor: pointer;
+      -webkit-appearance: none; appearance: none; width: 20px; height: 20px;
+      border-radius: 9999px; background: var(--sky-thumb); border: 2px solid #e0f2fe;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55); cursor: pointer;
     }
     input[type="range"].calco-slider::-moz-range-thumb {
-      width: 20px;
-      height: 20px;
-      border-radius: 9999px;
-      background: var(--sky-thumb);
-      border: 2px solid #e0f2fe;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
-      cursor: pointer;
+      width: 20px; height: 20px; border-radius: 9999px; background: var(--sky-thumb);
+      border: 2px solid #e0f2fe; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55); cursor: pointer;
     }
 
-    .dpad-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding-top: 2px;
-      transition: opacity 0.15s ease;
-    }
-    .dpad-row.lock-disabled {
-      opacity: 0.35;
-    }
+    .dpad-row { display: flex; align-items: center; gap: 10px; padding-top: 2px; transition: opacity 0.15s ease; }
+    .dpad-row.lock-disabled { opacity: 0.35; }
     .dpad-btn {
-      flex: 1 1 0;
-      height: 48px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      border: none;
-      cursor: pointer;
+      flex: 1 1 0; height: 48px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; border: none; cursor: pointer;
       box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
-      transition: transform 0.08s ease, filter 0.12s ease;
     }
-    .dpad-btn:active {
-      transform: scale(0.94);
-      filter: brightness(1.12);
-    }
+    .dpad-btn:active { transform: scale(0.94); filter: brightness(1.12); }
 
-    .status-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 11px;
-      color: #d1d5db;
-      gap: 8px;
-    }
-    .conn-badge {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      max-width: 48%;
-      overflow: hidden;
-    }
-    .conn-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 9999px;
-      background: var(--emerald);
-      flex-shrink: 0;
-    }
+    .status-bar { display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: #d1d5db; gap: 8px; }
+    .conn-badge { display: flex; align-items: center; gap: 6px; max-width: 48%; overflow: hidden; }
+    .conn-dot { width: 8px; height: 8px; border-radius: 9999px; background: var(--emerald); flex-shrink: 0; }
     .conn-dot.amber { background: var(--amber); }
     .conn-dot.rose { background: var(--rose); }
     .conn-dot.sky { background: var(--sky); }
-    .conn-text {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .status-text {
-      color: #7dd3fc;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 50%;
-      text-align: right;
-    }
+    .conn-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .status-text { color: #7dd3fc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 50%; text-align: right; }
 
-    /* Ajustes */
-    .settings-section {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .settings-section + .settings-section {
-      padding-top: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-    }
-    .settings-heading {
-      margin: 0;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #7dd3fc;
-    }
-    .setting-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
-      color: #d1d5db;
-      margin-bottom: 4px;
-    }
-    .setting-val {
-      color: #bae6fd;
-      font-variant-numeric: tabular-nums;
-    }
-    .scale-ticks {
-      display: flex;
-      justify-content: space-between;
-      font-size: 10px;
-      color: #6b7280;
-      margin-top: 4px;
-    }
-    .switch-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-      padding: 4px 0;
-      color: #e5e7eb;
-      font-size: 13px;
-    }
-    .switch {
-      position: relative;
-      width: 44px;
-      height: 24px;
-      flex-shrink: 0;
-    }
-    .switch input {
-      opacity: 0;
-      width: 0;
-      height: 0;
-      position: absolute;
-    }
-    .switch-track {
-      position: absolute;
-      inset: 0;
-      border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.18);
-      transition: background-color 0.15s ease;
-    }
+    /* Configuraciones */
+    .settings-section { display: flex; flex-direction: column; gap: 12px; }
+    .settings-section + .settings-section { padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+    .settings-heading { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #7dd3fc; }
+    .setting-meta { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: #d1d5db; margin-bottom: 4px; }
+    .setting-val { color: #bae6fd; font-variant-numeric: tabular-nums; }
+    .scale-ticks { display: flex; justify-content: space-between; font-size: 10px; color: #6b7280; margin-top: 4px; }
+
+    .switch-row { display: flex; align-items: center; justify-content: space-between; cursor: pointer; padding: 4px 0; color: #e5e7eb; font-size: 13px; }
+    .switch { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+    .switch-track { position: absolute; inset: 0; border-radius: 9999px; background: rgba(255, 255, 255, 0.18); transition: background-color 0.15s ease; }
     .switch-track::after {
-      content: '';
-      position: absolute;
-      top: 2px;
-      left: 2px;
-      width: 20px;
-      height: 20px;
-      border-radius: 9999px;
-      background: #fff;
-      transition: transform 0.15s ease;
+      content: ''; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px;
+      border-radius: 9999px; background: #fff; transition: transform 0.15s ease;
     }
-    .switch input:checked + .switch-track {
-      background: #38bdf8;
+    .switch input:checked + .switch-track { background: #38bdf8; }
+    .switch input:checked + .switch-track::after { transform: translateX(20px); }
+
+    .color-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .color-pill {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 6px; border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      color: #e5e7eb; font-size: 12px; cursor: pointer;
     }
-    .switch input:checked + .switch-track::after {
-      transform: translateX(20px);
+    .color-pill.active {
+      border-color: rgba(56, 189, 248, 0.8);
+      background: rgba(56, 189, 248, 0.18);
+      color: #fff;
+    }
+    .swatch {
+      width: 12px; height: 12px; border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.4); flex-shrink: 0;
     }
 
-    .settings-actions {
-      display: flex;
-      gap: 8px;
-    }
+    .settings-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .btn-small {
-      flex: 1;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 500;
-      padding: 9px 10px;
-      cursor: pointer;
+      border-radius: 10px; background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15); color: #fff;
+      font-size: 12px; font-weight: 500; padding: 10px 10px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
     }
     .btn-small:hover { background: rgba(255, 255, 255, 0.16); }
+    .btn-small.primary {
+      background: rgba(14, 165, 233, 0.24);
+      border-color: rgba(56, 189, 248, 0.5);
+      color: #bae6fd;
+    }
+    .btn-small.full { grid-column: 1 / -1; }
 
     .toast {
-      position: fixed;
-      top: 64px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 70;
-      border-radius: 9999px;
-      background: rgba(0, 0, 0, 0.85);
+      position: fixed; top: 64px; left: 50%; transform: translateX(-50%); z-index: 70;
+      border-radius: 9999px; background: rgba(0, 0, 0, 0.85);
       border: 1px solid rgba(255, 255, 255, 0.2);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      padding: 7px 16px;
-      font-size: 12px;
-      font-weight: 500;
-      color: #fff;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
-      pointer-events: none;
-      white-space: nowrap;
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      padding: 7px 16px; font-size: 12px; font-weight: 500; color: #fff;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5); pointer-events: none; white-space: nowrap;
     }
   </style>
 </head>
@@ -982,7 +495,6 @@
   <!-- ===================== PANTALLA 2: MESA DE CALCO ===================== -->
   <div id="appScreen" class="app-screen hidden">
 
-    <!-- Contenedor conjunto "Vista" (cámara + imagen de calco + cuadrícula escalan y se mueven juntas) -->
     <div id="vistaContainer" class="vista-container">
       <div id="cameraLayer" class="camera-layer">
         <img id="remoteImg" alt="Transmisión remota" class="camera-media hidden" />
@@ -995,89 +507,74 @@
         <canvas id="traceCanvas" class="trace-canvas"></canvas>
       </div>
 
-      <!-- La cuadrícula ahora vive dentro de vistaContainer para coincidir siempre con el papel -->
       <canvas id="gridCanvas" class="grid-canvas"></canvas>
     </div>
 
     <!-- Aviso de conexión -->
     <div id="streamBanner" class="stream-banner hidden">
-      <span id="streamBannerText" style="flex:1;min-width:160px;line-height:1.35;">Conectando...</span>
+      <span id="streamBannerText" style="flex:1;min-width:150px;line-height:1.35;">Conectando...</span>
       <button type="button" id="bannerRetryBtn" class="banner-btn banner-btn-sky hidden">Reintentar</button>
-      <button type="button" id="bannerIframeBtn" class="banner-btn banner-btn-sky">Modo web</button>
+      <button type="button" id="bannerIframeBtn" class="banner-btn banner-btn-sky hidden">Modo web</button>
       <button type="button" id="bannerDemoBtn" class="banner-btn banner-btn-amber">Usar demo</button>
     </div>
 
-    <!-- Barra superior -->
+    <!-- Barra superior: 8 botones anchos sin separadores (entra holgado en 360 px) -->
     <header class="toolbar-wrap">
       <nav aria-label="Herramientas principales" class="toolbar">
         <!-- 1. Escoger imagen -->
         <button type="button" id="btnPickImage" class="toolbar-btn" title="Escoger imagen para calcar" aria-label="Escoger imagen">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
             <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
             <circle cx="12" cy="13" r="3"/>
           </svg>
         </button>
         <input id="imageFileInput" type="file" accept="image/*" class="hidden" />
 
-        <div class="toolbar-divider"></div>
-
-        <!-- 2. Bloquear pantalla (bloquea todo lo que mueva la alineación) -->
-        <button type="button" id="btnLock" class="toolbar-btn" title="Bloquear alineación" aria-label="Bloquear pantalla">
-          <svg id="iconLockOpen" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <!-- 2. Candado -->
+        <button type="button" id="btnLock" class="toolbar-btn" title="Bloquear alineación e imagen" aria-label="Bloquear pantalla">
+          <svg id="iconLockOpen" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
             <rect x="4" y="11" width="16" height="10" rx="2"/>
             <path d="M8 11V7a4 4 0 0 1 7.6-1.7"/>
           </svg>
-          <svg id="iconLockClosed" class="hidden" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg id="iconLockClosed" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="4" y="11" width="16" height="10" rx="2"/>
             <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
           </svg>
         </button>
 
-        <div class="toolbar-divider"></div>
-
         <!-- 3. Girar 90° -->
         <button type="button" id="btnRotate" class="toolbar-btn" title="Girar imagen 90 grados" aria-label="Girar 90 grados">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 12a9 9 0 1 1-3-6.7L21 8"/>
             <path d="M21 3v5h-5"/>
           </svg>
         </button>
 
-        <div class="toolbar-divider"></div>
-
         <!-- 4. Espejo -->
         <button type="button" id="btnMirror" class="toolbar-btn" title="Espejo horizontal" aria-label="Espejo">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3v18"/>
-            <path d="m7 9-4 3 4 3"/>
-            <path d="m17 9 4 3-4 3"/>
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v18"/><path d="m7 9-4 3 4 3"/><path d="m17 9 4 3-4 3"/>
           </svg>
         </button>
 
-        <div class="toolbar-divider"></div>
-
         <!-- 5. Intermitente -->
         <button type="button" id="btnBlink" class="toolbar-btn" title="Intermitente (parpadear imagen)" aria-label="Intermitente">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
             <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
           </svg>
         </button>
 
-        <div class="toolbar-divider"></div>
-
         <!-- 6. Cuadrícula -->
-        <button type="button" id="btnGrid" class="toolbar-btn" title="Mostrar u ocultar cuadrícula cuadrada" aria-label="Cuadrícula">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <button type="button" id="btnGrid" class="toolbar-btn" title="Mostrar u ocultar cuadrícula" aria-label="Cuadrícula">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="3" width="18" height="18" rx="2"/>
             <path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>
           </svg>
         </button>
 
-        <div class="toolbar-divider"></div>
-
-        <!-- 7. Centrar imagen -->
+        <!-- 7. Centrar -->
         <button type="button" id="btnCenter" class="toolbar-btn" title="Centrar imagen" aria-label="Centrar imagen">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="6"/>
             <line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/>
             <line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/>
@@ -1085,22 +582,9 @@
           </svg>
         </button>
 
-        <div class="toolbar-divider"></div>
-
-        <!-- 8. Captura -->
-        <button type="button" id="btnCapture" class="toolbar-btn" title="Tomar captura de pantalla" aria-label="Tomar captura">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-            <polyline points="7 10 12 15 17 10"/>
-            <line x1="12" y1="15" x2="12" y2="3"/>
-          </svg>
-        </button>
-
-        <div class="toolbar-divider"></div>
-
-        <!-- 9. Configuraciones -->
+        <!-- 8. Configuraciones -->
         <button type="button" id="btnSettings" class="toolbar-btn" title="Configuraciones" aria-label="Configuraciones">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="3"/>
             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
           </svg>
@@ -1108,14 +592,9 @@
       </nav>
     </header>
 
-    <!-- Botón flotante arrastrable "Ver dibujo" (mantener presionado o toque corto) -->
-    <button
-      type="button"
-      id="peekBtn"
-      class="peek-btn"
-      title="Mantén presionado para ver tu dibujo, toca para alternar, o arrastra arriba/abajo para reubicar."
-    >
-      <span id="peekDot" class="peek-dot"></span>
+    <!-- Botón flotante "Ver dibujo" -->
+    <button type="button" id="peekBtn" class="peek-btn">
+      <span class="peek-dot"></span>
       <span id="peekLabel">Ver dibujo</span>
     </button>
 
@@ -1141,16 +620,16 @@
         </div>
 
         <div id="dpadRow" class="dpad-row">
-          <button type="button" id="panLeft" class="dpad-btn" style="background-color:#f59e0b;" title="Mover vista a la izquierda" aria-label="Izquierda">
+          <button type="button" id="panLeft" class="dpad-btn" style="background-color:#f59e0b;" title="Izquierda" aria-label="Izquierda">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M13 5l-7 7 7 7v-4h6v-6h-6V5z"/></svg>
           </button>
-          <button type="button" id="panUp" class="dpad-btn" style="background-color:#4d9a08;" title="Mover vista arriba" aria-label="Arriba">
+          <button type="button" id="panUp" class="dpad-btn" style="background-color:#4d9a08;" title="Arriba" aria-label="Arriba">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M5 11l7-7 7 7h-4v6H9v-6H5z"/></svg>
           </button>
-          <button type="button" id="panDown" class="dpad-btn" style="background-color:#c92a00;" title="Mover vista abajo" aria-label="Abajo">
+          <button type="button" id="panDown" class="dpad-btn" style="background-color:#c92a00;" title="Abajo" aria-label="Abajo">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13l-7 7-7-7h4V7h6v6h4z"/></svg>
           </button>
-          <button type="button" id="panRight" class="dpad-btn" style="background-color:#0077e6;" title="Mover vista a la derecha" aria-label="Derecha">
+          <button type="button" id="panRight" class="dpad-btn" style="background-color:#0077e6;" title="Derecha" aria-label="Derecha">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M11 19l7-7-7-7v4H5v6h6v4z"/></svg>
           </button>
         </div>
@@ -1178,6 +657,15 @@
         </div>
 
         <div class="modal-body subtle-scroll">
+          <!-- Acciones rápidas (Captura movida aquí + Reconectar) -->
+          <section class="settings-section">
+            <h3 class="settings-heading">Acciones</h3>
+            <div class="settings-actions">
+              <button type="button" id="btnCapture" class="btn-small primary">Tomar captura</button>
+              <button type="button" id="btnReconnectStream" class="btn-small">Reconectar</button>
+            </div>
+          </section>
+
           <section class="settings-section">
             <h3 class="settings-heading">Imagen de calco</h3>
             <div>
@@ -1190,6 +678,11 @@
                 <option value="threshold">Blanco y negro (umbral)</option>
               </select>
             </div>
+
+            <label class="switch-row">
+              <span>Quitar fondo blanco</span>
+              <span class="switch"><input id="toggleRemoveWhite" type="checkbox" checked /><span class="switch-track"></span></span>
+            </label>
 
             <label class="switch-row">
               <span>Negativo (invertir colores)</span>
@@ -1215,6 +708,17 @@
 
           <section class="settings-section">
             <h3 class="settings-heading">Cuadrícula cuadrada</h3>
+
+            <div>
+              <span class="field-label">Color de la cuadrícula</span>
+              <div class="color-row" id="gridColorGroup">
+                <button type="button" data-color="black" class="color-pill active"><span class="swatch" style="background:#000000;"></span>Negro</button>
+                <button type="button" data-color="white" class="color-pill"><span class="swatch" style="background:#ffffff;"></span>Blanco</button>
+                <button type="button" data-color="red" class="color-pill"><span class="swatch" style="background:#ef4444;"></span>Rojo</button>
+                <button type="button" data-color="blue" class="color-pill"><span class="swatch" style="background:#3b82f6;"></span>Azul</button>
+              </div>
+            </div>
+
             <div>
               <div class="setting-meta">
                 <span>Cuadros a lo ancho (horizontal)</span>
@@ -1271,15 +775,30 @@
       'use strict';
 
       const STORAGE_RECENT = 'calco_remoto_recent_urls';
-      const STORAGE_SETTINGS = 'calco_remoto_settings_v1';
+      const STORAGE_SETTINGS = 'calco_remoto_settings_v2';
+      const IDB_NAME = 'delejitos_calco_db';
+      const IDB_STORE = 'session';
+      const IDB_IMAGE_KEY = 'trace_image';
       const CONNECT_TIMEOUT_MS = 10000;
+      const RETRY_DELAYS_MS = [2000, 4000, 8000];
+
+      const GRID_RGB = {
+        black: '0, 0, 0',
+        white: '255, 255, 255',
+        red: '239, 68, 68',
+        blue: '59, 130, 246'
+      };
 
       // -------------------- Estado global --------------------
       const state = {
         connected: false,
+        inSession: false,
         demoMode: false,
         streamUrl: '',
+        connectedUrl: '',
         streamMode: 'auto',
+        hasConnectedOnce: false,
+        activeKind: 'none', // 'demo' | 'img' | 'video' | 'iframe' | 'none'
 
         // Controles superiores
         locked: false,
@@ -1289,27 +808,29 @@
         blinkVisible: true,
         gridVisible: false,
 
-        // Controles inferiores
+        // Controles inferiores (Vista proporcional al viewport)
         opacity: 0.5,
         vistaZoom: 1.0,
-        vistaX: 0,
-        vistaY: 0,
+        vistaRelX: 0,
+        vistaRelY: 0,
         drawerOpen: true,
 
-        // Transformación de la imagen de calco
-        imgX: 0,
-        imgY: 0,
+        // Posición y tamaño del calco proporcionales al área visible del video (o ventana)
+        imgRelX: 0,
+        imgRelY: 0,
         imgScale: 1.0,
 
         // Ver dibujo
         peeking: false,
         peekTop: null,
 
-        // Configuraciones persistentes
+        // Configuraciones
         filter: 'none',
+        removeWhiteBg: true,
         negative: false,
         threshold: 50,
         blinkInterval: 0.8,
+        gridColor: 'black',
         gridCols: 5,
         gridWidth: 1.5,
         gridOpacity: 0.6,
@@ -1322,6 +843,8 @@
       let statusTimer = null;
       let toastTimer = null;
       let connectTimeoutTimer = null;
+      let reconnectTimer = null;
+      let retryIndex = 0;
       let wakeLockSentinel = null;
 
       // -------------------- Referencias DOM --------------------
@@ -1359,7 +882,6 @@
       const btnBlink = document.getElementById('btnBlink');
       const btnGrid = document.getElementById('btnGrid');
       const btnCenter = document.getElementById('btnCenter');
-      const btnCapture = document.getElementById('btnCapture');
       const btnSettings = document.getElementById('btnSettings');
 
       const peekBtn = document.getElementById('peekBtn');
@@ -1388,7 +910,10 @@
 
       const settingsModal = document.getElementById('settingsModal');
       const closeSettingsBtn = document.getElementById('closeSettingsBtn');
+      const btnCapture = document.getElementById('btnCapture');
+      const btnReconnectStream = document.getElementById('btnReconnectStream');
       const filterSelect = document.getElementById('filterSelect');
+      const toggleRemoveWhite = document.getElementById('toggleRemoveWhite');
       const toggleNegative = document.getElementById('toggleNegative');
       const sliderThreshold = document.getElementById('sliderThreshold');
       const valThreshold = document.getElementById('valThreshold');
@@ -1407,15 +932,78 @@
       const btnResetVista = document.getElementById('btnResetVista');
       const toast = document.getElementById('toast');
 
-      // -------------------- Wake Lock (mantener pantalla encendida) --------------------
+      // -------------------- IndexedDB (guardar imagen de calco) --------------------
+      function openIdb() {
+        return new Promise((resolve, reject) => {
+          if (typeof indexedDB === 'undefined') {
+            reject(new Error('IndexedDB no disponible'));
+            return;
+          }
+          try {
+            const req = indexedDB.open(IDB_NAME, 1);
+            req.onupgradeneeded = () => {
+              const db = req.result;
+              if (!db.objectStoreNames.contains(IDB_STORE)) {
+                db.createObjectStore(IDB_STORE);
+              }
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error || new Error('Error abriendo IndexedDB'));
+          } catch (err) {
+            reject(err);
+          }
+        });
+      }
+
+      async function saveImageToIdb(blobOrFile) {
+        try {
+          const db = await openIdb();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(IDB_STORE, 'readwrite');
+            tx.objectStore(IDB_STORE).put(blobOrFile, IDB_IMAGE_KEY);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          });
+          db.close();
+        } catch (err) {
+          // Si el almacenamiento falla, la app sigue funcionando normalmente
+        }
+      }
+
+      async function loadImageFromIdb() {
+        try {
+          const db = await openIdb();
+          const blob = await new Promise((resolve, reject) => {
+            const tx = db.transaction(IDB_STORE, 'readonly');
+            const req = tx.objectStore(IDB_STORE).get(IDB_IMAGE_KEY);
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => reject(req.error);
+          });
+          db.close();
+          if (!blob) return null;
+          return await new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onload = () => {
+              const img = new Image();
+              img.onload = () => resolve(img);
+              img.onerror = () => resolve(null);
+              img.src = reader.result;
+            };
+            reader.onerror = () => resolve(null);
+            reader.readAsDataURL(blob);
+          });
+        } catch (err) {
+          return null;
+        }
+      }
+
+      // -------------------- Wake Lock --------------------
       async function requestWakeLock() {
         if (!('wakeLock' in navigator) || !state.connected) return;
         try {
           if (wakeLockSentinel && !wakeLockSentinel.released) return;
           wakeLockSentinel = await navigator.wakeLock.request('screen');
-          wakeLockSentinel.addEventListener('release', () => {
-            wakeLockSentinel = null;
-          });
+          wakeLockSentinel.addEventListener('release', () => { wakeLockSentinel = null; });
         } catch (err) {
           wakeLockSentinel = null;
         }
@@ -1429,24 +1017,37 @@
       }
 
       document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible' && state.connected) {
-          requestWakeLock();
-        }
+        if (document.visibilityState === 'visible' && state.connected) requestWakeLock();
       });
 
       // -------------------- Persistencia en localStorage --------------------
       function saveSettings() {
         try {
           const payload = {
+            inSession: state.inSession,
+            demoMode: state.demoMode,
+            streamUrl: state.streamUrl,
+            connectedUrl: state.connectedUrl,
             streamMode: state.streamMode,
+            locked: state.locked,
+            rotation: state.rotation,
+            mirrored: state.mirrored,
+            imgRelX: state.imgRelX,
+            imgRelY: state.imgRelY,
+            imgScale: state.imgScale,
+            vistaZoom: state.vistaZoom,
+            vistaRelX: state.vistaRelX,
+            vistaRelY: state.vistaRelY,
             opacity: state.opacity,
             gridVisible: state.gridVisible,
             drawerOpen: state.drawerOpen,
             peekTop: state.peekTop,
             filter: state.filter,
+            removeWhiteBg: state.removeWhiteBg,
             negative: state.negative,
             threshold: state.threshold,
             blinkInterval: state.blinkInterval,
+            gridColor: state.gridColor,
             gridCols: state.gridCols,
             gridWidth: state.gridWidth,
             gridOpacity: state.gridOpacity,
@@ -1463,15 +1064,30 @@
           if (!raw) return;
           const p = JSON.parse(raw);
           if (!p || typeof p !== 'object') return;
+          if (typeof p.inSession === 'boolean') state.inSession = p.inSession;
+          if (typeof p.demoMode === 'boolean') state.demoMode = p.demoMode;
+          if (typeof p.streamUrl === 'string') state.streamUrl = p.streamUrl;
+          if (typeof p.connectedUrl === 'string') state.connectedUrl = p.connectedUrl;
           if (typeof p.streamMode === 'string') state.streamMode = p.streamMode;
+          if (typeof p.locked === 'boolean') state.locked = p.locked;
+          if (typeof p.rotation === 'number') state.rotation = ((p.rotation % 360) + 360) % 360;
+          if (typeof p.mirrored === 'boolean') state.mirrored = p.mirrored;
+          if (typeof p.imgRelX === 'number' && Number.isFinite(p.imgRelX)) state.imgRelX = p.imgRelX;
+          if (typeof p.imgRelY === 'number' && Number.isFinite(p.imgRelY)) state.imgRelY = p.imgRelY;
+          if (typeof p.imgScale === 'number' && p.imgScale > 0 && Number.isFinite(p.imgScale)) state.imgScale = p.imgScale;
+          if (typeof p.vistaZoom === 'number' && p.vistaZoom >= 1 && p.vistaZoom <= 4) state.vistaZoom = p.vistaZoom;
+          if (typeof p.vistaRelX === 'number' && Number.isFinite(p.vistaRelX)) state.vistaRelX = p.vistaRelX;
+          if (typeof p.vistaRelY === 'number' && Number.isFinite(p.vistaRelY)) state.vistaRelY = p.vistaRelY;
           if (typeof p.opacity === 'number') state.opacity = Math.max(0, Math.min(1, p.opacity));
           if (typeof p.gridVisible === 'boolean') state.gridVisible = p.gridVisible;
           if (typeof p.drawerOpen === 'boolean') state.drawerOpen = p.drawerOpen;
           if (typeof p.peekTop === 'number') state.peekTop = p.peekTop;
           if (typeof p.filter === 'string') state.filter = p.filter;
+          if (typeof p.removeWhiteBg === 'boolean') state.removeWhiteBg = p.removeWhiteBg;
           if (typeof p.negative === 'boolean') state.negative = p.negative;
           if (typeof p.threshold === 'number') state.threshold = Math.max(1, Math.min(100, p.threshold));
           if (typeof p.blinkInterval === 'number') state.blinkInterval = Math.max(0.2, Math.min(5, p.blinkInterval));
+          if (typeof p.gridColor === 'string' && GRID_RGB[p.gridColor]) state.gridColor = p.gridColor;
           if (typeof p.gridCols === 'number') state.gridCols = Math.max(2, Math.min(12, Math.round(p.gridCols)));
           if (typeof p.gridWidth === 'number') state.gridWidth = Math.max(0.5, Math.min(5, p.gridWidth));
           if (typeof p.gridOpacity === 'number') state.gridOpacity = Math.max(0.05, Math.min(1, p.gridOpacity));
@@ -1486,6 +1102,7 @@
         valOpacity.textContent = opPct + ' %';
 
         filterSelect.value = state.filter;
+        toggleRemoveWhite.checked = state.removeWhiteBg;
         toggleNegative.checked = state.negative;
         sliderThreshold.value = state.threshold;
         valThreshold.textContent = state.threshold + ' %';
@@ -1503,6 +1120,11 @@
         toggleCenterCross.checked = state.centerCross;
 
         btnGrid.classList.toggle('active', state.gridVisible);
+        btnMirror.classList.toggle('active', state.mirrored);
+
+        document.querySelectorAll('#gridColorGroup .color-pill').forEach(b => {
+          b.classList.toggle('active', b.dataset.color === state.gridColor);
+        });
 
         if (state.peekTop !== null) {
           const clamped = Math.max(64, Math.min(Math.max(64, window.innerHeight - 100), state.peekTop));
@@ -1513,9 +1135,13 @@
         document.querySelectorAll('.mode-pill').forEach(b => {
           b.classList.toggle('active', b.dataset.mode === selectedMode);
         });
+
+        if (state.streamUrl) {
+          streamUrlInput.value = state.streamUrl;
+        }
       }
 
-      // -------------------- Historial reciente --------------------
+      // -------------------- Historial --------------------
       function loadRecentUrls() {
         try {
           const raw = localStorage.getItem(STORAGE_RECENT);
@@ -1537,10 +1163,7 @@
       function renderRecentUrls() {
         const list = loadRecentUrls();
         recentList.innerHTML = '';
-        if (!list.length) {
-          recentContainer.classList.add('hidden');
-          return;
-        }
+        if (!list.length) { recentContainer.classList.add('hidden'); return; }
         recentContainer.classList.remove('hidden');
         list.forEach(url => {
           const btn = document.createElement('button');
@@ -1555,7 +1178,7 @@
         });
       }
 
-      // -------------------- Utilidades UI --------------------
+      // -------------------- UI helpers --------------------
       function setConnDot(color) {
         connDot.className = 'conn-dot' + (color ? ' ' + color : '');
       }
@@ -1564,13 +1187,9 @@
         statusMsg.textContent = text;
         clearTimeout(statusTimer);
         statusTimer = setTimeout(() => {
-          if (state.locked) {
-            statusMsg.textContent = 'Todo bloqueado';
-          } else if (state.peeking) {
-            statusMsg.textContent = 'Mostrando dibujo';
-          } else {
-            statusMsg.textContent = state.demoMode ? 'Listo para calcar (demo)' : 'Listo para calcar';
-          }
+          if (state.locked) statusMsg.textContent = 'Todo bloqueado';
+          else if (state.peeking) statusMsg.textContent = 'Mostrando dibujo';
+          else statusMsg.textContent = state.demoMode ? 'Listo para calcar (demo)' : 'Listo para calcar';
         }, 2400);
       }
 
@@ -1578,17 +1197,15 @@
         toast.textContent = text;
         toast.classList.remove('hidden');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          toast.classList.add('hidden');
-        }, 2200);
+        toastTimer = setTimeout(() => { toast.classList.add('hidden'); }, 2200);
       }
 
-      // Estado visual del candado (bloquea imagen, Vista, flechas, girar, espejo, centrar)
       function applyLockUI() {
         btnLock.classList.toggle('active-lock', state.locked);
         iconLockOpen.classList.toggle('hidden', state.locked);
         iconLockClosed.classList.toggle('hidden', !state.locked);
 
+        btnPickImage.classList.toggle('lock-disabled', state.locked);
         btnRotate.classList.toggle('lock-disabled', state.locked);
         btnMirror.classList.toggle('lock-disabled', state.locked);
         btnCenter.classList.toggle('lock-disabled', state.locked);
@@ -1606,11 +1223,50 @@
         return false;
       }
 
+      // -------------------- Modo fusión (fondo blanco transparente) --------------------
+      function getTraceBlendMode() {
+        if (!state.removeWhiteBg) return 'normal';
+        return state.negative ? 'screen' : 'multiply';
+      }
+
+      function getCanvasCompositeOp() {
+        if (!state.removeWhiteBg) return 'source-over';
+        return state.negative ? 'screen' : 'multiply';
+      }
+
+      // -------------------- Rectángulo proporcional (contain) del video o ventana --------------------
+      function computeContainRect(containerW, containerH, mediaW, mediaH) {
+        if (!mediaW || !mediaH) {
+          return { x: 0, y: 0, w: containerW, h: containerH };
+        }
+        const scale = Math.min(containerW / mediaW, containerH / mediaH);
+        const w = mediaW * scale;
+        const h = mediaH * scale;
+        return {
+          x: (containerW - w) / 2,
+          y: (containerH - h) / 2,
+          w,
+          h
+        };
+      }
+
+      function getReferenceRect() {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        if (state.activeKind === 'img' && remoteImg.naturalWidth > 0 && remoteImg.naturalHeight > 0) {
+          return computeContainRect(vw, vh, remoteImg.naturalWidth, remoteImg.naturalHeight);
+        }
+        if (state.activeKind === 'video' && remoteVideo.videoWidth > 0 && remoteVideo.videoHeight > 0) {
+          return computeContainRect(vw, vh, remoteVideo.videoWidth, remoteVideo.videoHeight);
+        }
+        // En modo demo, web (iframe) o antes de conocer las dimensiones del video: la ventana
+        return { x: 0, y: 0, w: vw, h: vh };
+      }
+
       // -------------------- Imagen y fondo demo --------------------
       function createSampleTraceCanvas() {
         const c = document.createElement('canvas');
-        c.width = 720;
-        c.height = 960;
+        c.width = 720; c.height = 960;
         const ctx = c.getContext('2d');
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(0, 0, c.width, c.height);
@@ -1619,23 +1275,13 @@
         ctx.translate(360, 480);
 
         ctx.fillStyle = '#262b33';
-        ctx.beginPath();
-        ctx.ellipse(0, -85, 225, 275, 0, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.ellipse(0, -85, 225, 275, 0, 0, Math.PI * 2); ctx.fill();
 
-        ctx.fillStyle = '#f2dcd2';
-        ctx.strokeStyle = '#1d2228';
-        ctx.lineWidth = 6;
+        ctx.fillStyle = '#f2dcd2'; ctx.strokeStyle = '#1d2228'; ctx.lineWidth = 6;
         ctx.beginPath();
-        ctx.moveTo(-72, 175);
-        ctx.lineTo(-78, 290);
-        ctx.lineTo(-220, 390);
-        ctx.lineTo(220, 390);
-        ctx.lineTo(78, 290);
-        ctx.lineTo(72, 175);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
+        ctx.moveTo(-72, 175); ctx.lineTo(-78, 290); ctx.lineTo(-220, 390);
+        ctx.lineTo(220, 390); ctx.lineTo(78, 290); ctx.lineTo(72, 175);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
 
         ctx.fillStyle = '#f7e5dc';
         ctx.beginPath();
@@ -1643,8 +1289,7 @@
         ctx.bezierCurveTo(-162, 110, -85, 200, 0, 212);
         ctx.bezierCurveTo(85, 200, 162, 110, 155, -70);
         ctx.bezierCurveTo(150, -210, -150, -210, -155, -70);
-        ctx.fill();
-        ctx.stroke();
+        ctx.fill(); ctx.stroke();
 
         ctx.fillStyle = '#1f242b';
         ctx.beginPath();
@@ -1657,63 +1302,35 @@
         ctx.quadraticCurveTo(-142, -130, -168, -80);
         ctx.fill();
 
-        ctx.strokeStyle = '#1f242b';
-        ctx.lineWidth = 10;
-        ctx.lineCap = 'round';
+        ctx.strokeStyle = '#1f242b'; ctx.lineWidth = 10; ctx.lineCap = 'round';
         ctx.beginPath();
-        ctx.moveTo(-110, -34);
-        ctx.quadraticCurveTo(-68, -56, -26, -34);
-        ctx.moveTo(26, -34);
-        ctx.quadraticCurveTo(68, -56, 110, -34);
+        ctx.moveTo(-110, -34); ctx.quadraticCurveTo(-68, -56, -26, -34);
+        ctx.moveTo(26, -34); ctx.quadraticCurveTo(68, -56, 110, -34);
         ctx.stroke();
 
         [-68, 68].forEach((ex) => {
-          ctx.fillStyle = '#ffffff';
-          ctx.strokeStyle = '#1a1e24';
-          ctx.lineWidth = 6;
+          ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#1a1e24'; ctx.lineWidth = 6;
           ctx.beginPath();
-          ctx.moveTo(ex - 42, 4);
-          ctx.quadraticCurveTo(ex, -28, ex + 42, 4);
+          ctx.moveTo(ex - 42, 4); ctx.quadraticCurveTo(ex, -28, ex + 42, 4);
           ctx.quadraticCurveTo(ex, 28, ex - 42, 4);
-          ctx.fill();
-          ctx.stroke();
+          ctx.fill(); ctx.stroke();
 
-          ctx.fillStyle = '#3b4a5e';
-          ctx.beginPath();
-          ctx.arc(ex, 4, 17, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillStyle = '#101418';
-          ctx.beginPath();
-          ctx.arc(ex, 4, 9, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillStyle = '#ffffff';
-          ctx.beginPath();
-          ctx.arc(ex - 5, -2, 4.5, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.fillStyle = '#3b4a5e'; ctx.beginPath(); ctx.arc(ex, 4, 17, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#101418'; ctx.beginPath(); ctx.arc(ex, 4, 9, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(ex - 5, -2, 4.5, 0, Math.PI * 2); ctx.fill();
         });
 
-        ctx.strokeStyle = '#2d333b';
-        ctx.lineWidth = 5;
+        ctx.strokeStyle = '#2d333b'; ctx.lineWidth = 5;
         ctx.beginPath();
-        ctx.moveTo(4, 10);
-        ctx.quadraticCurveTo(10, 62, 16, 84);
-        ctx.quadraticCurveTo(0, 96, -14, 86);
-        ctx.stroke();
+        ctx.moveTo(4, 10); ctx.quadraticCurveTo(10, 62, 16, 84);
+        ctx.quadraticCurveTo(0, 96, -14, 86); ctx.stroke();
 
-        ctx.strokeStyle = '#22262c';
-        ctx.fillStyle = '#d98c84';
-        ctx.lineWidth = 5;
+        ctx.strokeStyle = '#22262c'; ctx.fillStyle = '#d98c84'; ctx.lineWidth = 5;
         ctx.beginPath();
-        ctx.moveTo(-48, 134);
-        ctx.quadraticCurveTo(-18, 120, 0, 128);
-        ctx.quadraticCurveTo(18, 120, 48, 134);
-        ctx.quadraticCurveTo(0, 162, -48, 134);
-        ctx.fill();
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.moveTo(-44, 134);
-        ctx.quadraticCurveTo(0, 142, 44, 134);
-        ctx.stroke();
+        ctx.moveTo(-48, 134); ctx.quadraticCurveTo(-18, 120, 0, 128);
+        ctx.quadraticCurveTo(18, 120, 48, 134); ctx.quadraticCurveTo(0, 162, -48, 134);
+        ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(-44, 134); ctx.quadraticCurveTo(0, 142, 44, 134); ctx.stroke();
 
         ctx.restore();
         return c;
@@ -1741,30 +1358,21 @@
         const py = (h - ph) / 2;
 
         ctx.save();
-        ctx.shadowColor = 'rgba(0,0,0,0.55)';
-        ctx.shadowBlur = 24;
-        ctx.shadowOffsetY = 8;
-        ctx.fillStyle = '#ece8df';
-        ctx.fillRect(px, py, pw, ph);
+        ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 8;
+        ctx.fillStyle = '#ece8df'; ctx.fillRect(px, py, pw, ph);
         ctx.restore();
 
         ctx.save();
         ctx.translate(px + pw * 0.82, py + ph * 0.78);
         ctx.rotate(-0.48);
-        ctx.fillStyle = '#d9a441';
-        ctx.fillRect(-10, -140, 20, 220);
-        ctx.fillStyle = '#c48f2e';
-        ctx.fillRect(-10, -140, 7, 220);
+        ctx.fillStyle = '#d9a441'; ctx.fillRect(-10, -140, 20, 220);
+        ctx.fillStyle = '#c48f2e'; ctx.fillRect(-10, -140, 7, 220);
         ctx.fillStyle = '#e5c69d';
-        ctx.beginPath();
-        ctx.moveTo(-10, 80); ctx.lineTo(10, 80); ctx.lineTo(0, 114); ctx.closePath(); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(-10, 80); ctx.lineTo(10, 80); ctx.lineTo(0, 114); ctx.closePath(); ctx.fill();
         ctx.fillStyle = '#222';
-        ctx.beginPath();
-        ctx.moveTo(-3.5, 102); ctx.lineTo(3.5, 102); ctx.lineTo(0, 114); ctx.closePath(); ctx.fill();
-        ctx.fillStyle = '#d47e85';
-        ctx.fillRect(-10, -162, 20, 22);
-        ctx.fillStyle = '#b4b8bd';
-        ctx.fillRect(-10, -148, 20, 10);
+        ctx.beginPath(); ctx.moveTo(-3.5, 102); ctx.lineTo(3.5, 102); ctx.lineTo(0, 114); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#d47e85'; ctx.fillRect(-10, -162, 20, 22);
+        ctx.fillStyle = '#b4b8bd'; ctx.fillRect(-10, -148, 20, 10);
         ctx.restore();
 
         ctx.fillStyle = 'rgba(60, 55, 48, 0.35)';
@@ -1773,7 +1381,7 @@
         ctx.fillText('Hoja simulada (Modo Demo)', px + pw / 2, py + ph - 18);
       }
 
-      // -------------------- Procesamiento de filtros (hasta 2048 px) --------------------
+      // -------------------- Filtros (hasta 2048 px) --------------------
       function renderProcessedTraceCanvas() {
         if (!sourceImage) return;
         const maxDim = 2048;
@@ -1808,15 +1416,9 @@
           for (let y = 1; y < ch - 1; y++) {
             for (let x = 1; x < cw - 1; x++) {
               const i = y * cw + x;
-              const gx =
-                -gray[i - cw - 1] + gray[i - cw + 1] +
-                -2 * gray[i - 1] + 2 * gray[i + 1] +
-                -gray[i + cw - 1] + gray[i + cw + 1];
-              const gy =
-                -gray[i - cw - 1] - 2 * gray[i - cw] - gray[i - cw + 1] +
-                gray[i + cw - 1] + 2 * gray[i + cw] + gray[i + cw + 1];
-              const mag = Math.sqrt(gx * gx + gy * gy);
-              let v = mag > sens ? 0 : 255;
+              const gx = -gray[i - cw - 1] + gray[i - cw + 1] - 2 * gray[i - 1] + 2 * gray[i + 1] - gray[i + cw - 1] + gray[i + cw + 1];
+              const gy = -gray[i - cw - 1] - 2 * gray[i - cw] - gray[i - cw + 1] + gray[i + cw - 1] + 2 * gray[i + cw] + gray[i + cw + 1];
+              let v = Math.sqrt(gx * gx + gy * gy) > sens ? 0 : 255;
               if (state.negative) v = 255 - v;
               const p = i * 4;
               d[p] = v; d[p + 1] = v; d[p + 2] = v;
@@ -1839,9 +1441,7 @@
               const v = l >= threshVal ? 255 : 0;
               r = g = b = v;
             }
-            if (state.negative) {
-              r = 255 - r; g = 255 - g; b = 255 - b;
-            }
+            if (state.negative) { r = 255 - r; g = 255 - g; b = 255 - b; }
             d[i] = r; d[i + 1] = g; d[i + 2] = b;
           }
         }
@@ -1850,50 +1450,57 @@
         applyTraceTransform();
       }
 
-      // -------------------- Transformaciones (intercambia ancho/alto al girar 90°/270°) --------------------
-      function getTraceFitScale(vw, vh, cw, ch) {
+      // -------------------- Transformaciones proporcionales --------------------
+      function getTraceFitScale(refW, refH, cw, ch) {
         const rotated = state.rotation === 90 || state.rotation === 270;
         const effW = rotated ? ch : cw;
         const effH = rotated ? cw : ch;
-        return Math.min((vw * 0.92) / effW, (vh * 0.85) / effH);
+        return Math.min((refW * 0.92) / effW, (refH * 0.85) / effH);
       }
 
       function applyTraceTransform() {
         const vw = window.innerWidth;
         const vh = window.innerHeight;
+        const ref = getReferenceRect();
         const cw = traceCanvas.width || 1;
         const ch = traceCanvas.height || 1;
 
-        const fitScale = getTraceFitScale(vw, vh, cw, ch);
+        const fitScale = getTraceFitScale(ref.w, ref.h, cw, ch);
         const s = fitScale * state.imgScale;
         const sx = state.mirrored ? -s : s;
 
+        const refCenterX = ref.x + ref.w / 2;
+        const refCenterY = ref.y + ref.h / 2;
+        const tx = (refCenterX - vw / 2) + state.imgRelX * ref.w;
+        const ty = (refCenterY - vh / 2) + state.imgRelY * ref.h;
+
         traceCanvas.style.transform =
-          `translate(-50%, -50%) translate(${state.imgX}px, ${state.imgY}px) rotate(${state.rotation}deg) scale(${sx}, ${s})`;
+          `translate(-50%, -50%) translate(${tx}px, ${ty}px) rotate(${state.rotation}deg) scale(${sx}, ${s})`;
+        traceCanvas.style.mixBlendMode = getTraceBlendMode();
 
         const visible = !state.peeking && (!state.blinking || state.blinkVisible);
         traceCanvas.style.opacity = visible ? String(state.opacity) : '0';
       }
 
-      function clampVistaPan() {
-        const vw = window.innerWidth;
-        const vh = window.innerHeight;
-        const maxX = ((state.vistaZoom - 1) * vw) / 2;
-        const maxY = ((state.vistaZoom - 1) * vh) / 2;
-        state.vistaX = Math.max(-maxX, Math.min(maxX, state.vistaX));
-        state.vistaY = Math.max(-maxY, Math.min(maxY, state.vistaY));
+      function clampVistaRel() {
+        const maxRel = (state.vistaZoom - 1) / 2;
+        state.vistaRelX = Math.max(-maxRel, Math.min(maxRel, state.vistaRelX));
+        state.vistaRelY = Math.max(-maxRel, Math.min(maxRel, state.vistaRelY));
       }
 
       function applyVistaTransform() {
-        clampVistaPan();
-        vistaContainer.style.transform =
-          `translate(${state.vistaX}px, ${state.vistaY}px) scale(${state.vistaZoom})`;
+        clampVistaRel();
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const vx = state.vistaRelX * vw;
+        const vy = state.vistaRelY * vh;
+        vistaContainer.style.transform = `translate(${vx}px, ${vy}px) scale(${state.vistaZoom})`;
         valVista.textContent = state.vistaZoom.toFixed(1) + '×';
         sliderVista.value = Math.round(state.vistaZoom * 100);
         if (state.gridVisible) drawGrid();
       }
 
-      // -------------------- Cuadrícula cuadrada (vive dentro de vistaContainer) --------------------
+      // -------------------- Cuadrícula cuadrada (negro/blanco/rojo/azul) --------------------
       function drawGrid() {
         const w = window.innerWidth;
         const h = window.innerHeight;
@@ -1909,28 +1516,26 @@
         const cols = Math.max(2, Math.min(12, state.gridCols));
         const cell = w / cols;
         const rows = Math.ceil(h / cell);
-        // Mantener grosor visual limpio al ampliar Vista
         const lw = Math.max(0.4, state.gridWidth / Math.max(1, state.vistaZoom * 0.85));
+        const rgb = GRID_RGB[state.gridColor] || GRID_RGB.black;
 
         ctx.save();
-        ctx.strokeStyle = `rgba(255, 255, 255, ${state.gridOpacity})`;
+        ctx.strokeStyle = `rgba(${rgb}, ${state.gridOpacity})`;
         ctx.lineWidth = lw;
         ctx.beginPath();
         for (let c = 0; c <= cols; c++) {
           const x = c * cell;
-          ctx.moveTo(x, 0);
-          ctx.lineTo(x, h);
+          ctx.moveTo(x, 0); ctx.lineTo(x, h);
         }
         for (let r = 0; r <= rows; r++) {
           const y = r * cell;
-          ctx.moveTo(0, y);
-          ctx.lineTo(w, y);
+          ctx.moveTo(0, y); ctx.lineTo(w, y);
         }
         ctx.stroke();
 
         if (state.diagonals) {
-          ctx.strokeStyle = `rgba(143, 211, 244, ${Math.min(1, state.gridOpacity * 0.8)})`;
-          ctx.lineWidth = Math.max(0.4, lw * 0.8);
+          ctx.strokeStyle = `rgba(${rgb}, ${Math.min(1, state.gridOpacity * 0.85)})`;
+          ctx.lineWidth = Math.max(0.4, lw * 0.85);
           ctx.beginPath();
           ctx.moveTo(0, 0); ctx.lineTo(w, h);
           ctx.moveTo(w, 0); ctx.lineTo(0, h);
@@ -1941,15 +1546,16 @@
           const cx = w / 2;
           const cy = h / 2;
           const arm = Math.min(w, h) * 0.08;
-          ctx.strokeStyle = `rgba(248, 113, 113, ${Math.max(0.5, state.gridOpacity)})`;
-          ctx.lineWidth = Math.max(1.2, lw + 0.4);
+          const crossRgb = state.gridColor === 'red' ? '245, 158, 11' : '239, 68, 68';
+          ctx.strokeStyle = `rgba(${crossRgb}, ${Math.max(0.65, state.gridOpacity)})`;
+          ctx.lineWidth = Math.max(1.2, lw + 0.5);
           ctx.beginPath();
           ctx.moveTo(cx - arm, cy); ctx.lineTo(cx + arm, cy);
           ctx.moveTo(cx, cy - arm); ctx.lineTo(cx, cy + arm);
           ctx.stroke();
           ctx.beginPath();
           ctx.arc(cx, cy, Math.max(2.5, 4 / state.vistaZoom), 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(248, 113, 113, ${Math.max(0.6, state.gridOpacity)})`;
+          ctx.fillStyle = `rgba(${crossRgb}, ${Math.max(0.7, state.gridOpacity)})`;
           ctx.fill();
         }
         ctx.restore();
@@ -1957,15 +1563,8 @@
 
       // -------------------- Parpadeo --------------------
       function restartBlinkLoop() {
-        if (blinkTimer) {
-          clearInterval(blinkTimer);
-          blinkTimer = null;
-        }
-        if (!state.blinking) {
-          state.blinkVisible = true;
-          applyTraceTransform();
-          return;
-        }
+        if (blinkTimer) { clearInterval(blinkTimer); blinkTimer = null; }
+        if (!state.blinking) { state.blinkVisible = true; applyTraceTransform(); return; }
         state.blinkVisible = true;
         applyTraceTransform();
         blinkTimer = setInterval(() => {
@@ -1974,16 +1573,14 @@
         }, Math.max(200, state.blinkInterval * 1000));
       }
 
-      // -------------------- Conexión remota con timeout y estado honesto --------------------
-      function clearConnectTimeout() {
-        if (connectTimeoutTimer) {
-          clearTimeout(connectTimeoutTimer);
-          connectTimeoutTimer = null;
-        }
+      // -------------------- Conexión y reconexión en la MISMA dirección (2, 4 y 8 s) --------------------
+      function clearConnectTimers() {
+        if (connectTimeoutTimer) { clearTimeout(connectTimeoutTimer); connectTimeoutTimer = null; }
+        if (reconnectTimer) { clearTimeout(reconnectTimer); reconnectTimer = null; }
       }
 
       function stopRemoteStreams() {
-        clearConnectTimeout();
+        clearConnectTimers();
 
         remoteImg.onload = null;
         remoteImg.onerror = null;
@@ -2003,55 +1600,192 @@
         demoBgCanvas.classList.add('hidden');
         streamBanner.classList.add('hidden');
         bannerRetryBtn.classList.add('hidden');
+        bannerIframeBtn.classList.add('hidden');
       }
 
-      function showTimeoutError(label) {
-        setConnDot('rose');
-        streamBannerText.textContent = 'Tiempo de espera agotado (' + label + '). Revisa el Wi-Fi o prueba "Modo web".';
-        bannerRetryBtn.classList.remove('hidden');
-        streamBanner.classList.remove('hidden');
-        showStatus('Sin respuesta remota');
-      }
-
-      function loadIframeUrl(targetUrl) {
-        stopRemoteStreams();
-        remoteIframe.classList.remove('hidden');
-        // Honestidad: un iframe dispara onload incluso en páginas de error, por eso no se marca "conectado" en verde.
-        setConnDot('sky');
-        connLabel.textContent = targetUrl.replace(/^https?:\/\//i, '');
-        streamBannerText.textContent = 'Cargando vista web (verifica que la imagen aparezca).';
-        bannerRetryBtn.classList.remove('hidden');
-        streamBanner.classList.remove('hidden');
-        showStatus('Vista web abierta');
-
-        connectTimeoutTimer = setTimeout(() => {
-          streamBannerText.textContent = 'Vista web abierta. Si no ves cámara, verifica la dirección o el Wi-Fi.';
-          bannerRetryBtn.classList.remove('hidden');
-        }, CONNECT_TIMEOUT_MS);
-
-        remoteIframe.onload = () => {
-          clearConnectTimeout();
-          setConnDot('amber');
-          streamBannerText.textContent = 'Página cargada (no se puede confirmar el video automáticamente).';
+      function scheduleSameUrlReconnect(targetUrl, kind) {
+        clearConnectTimers();
+        if (retryIndex >= RETRY_DELAYS_MS.length) {
+          setConnDot('rose');
+          streamBannerText.textContent = 'Se perdió la conexión con ' + targetUrl + '.';
           bannerRetryBtn.classList.remove('hidden');
           streamBanner.classList.remove('hidden');
-        };
-        remoteIframe.src = targetUrl;
+          showStatus('Conexión perdida');
+          return;
+        }
+        const delay = RETRY_DELAYS_MS[retryIndex++];
+        const secs = Math.round(delay / 1000);
+        setConnDot('amber');
+        streamBannerText.textContent = `Conexión perdida. Reintentando en ${secs} s (${retryIndex}/3)...`;
+        bannerRetryBtn.classList.remove('hidden');
+        streamBanner.classList.remove('hidden');
+        showStatus(`Reintentando en ${secs} s`);
+
+        reconnectTimer = setTimeout(() => {
+          connectExactUrl(targetUrl, kind, true);
+        }, delay);
       }
 
-      function tryMjpegSequence(candidates, originalUrl, allowIframeFallback) {
+      function connectExactUrl(targetUrl, kind, isRetry) {
+        clearConnectTimers();
+        state.connectedUrl = targetUrl;
+        state.activeKind = kind;
+
+        if (!isRetry) {
+          retryIndex = 0;
+        }
+
+        if (kind === 'iframe') {
+          remoteImg.classList.add('hidden');
+          remoteVideo.classList.add('hidden');
+          remoteIframe.classList.remove('hidden');
+          setConnDot('sky');
+          connLabel.textContent = targetUrl.replace(/^https?:\/\//i, '');
+          settingsStreamInfo.textContent = 'Vista web: ' + targetUrl;
+          streamBannerText.textContent = 'Cargando vista web (verifica que el video aparezca).';
+          bannerRetryBtn.classList.remove('hidden');
+          bannerIframeBtn.classList.add('hidden');
+          streamBanner.classList.remove('hidden');
+
+          connectTimeoutTimer = setTimeout(() => {
+            streamBannerText.textContent = 'Vista web abierta. Si no ves cámara, verifica la dirección o el Wi-Fi.';
+            bannerRetryBtn.classList.remove('hidden');
+          }, CONNECT_TIMEOUT_MS);
+
+          remoteIframe.onload = () => {
+            clearConnectTimers();
+            setConnDot('amber');
+            streamBannerText.textContent = 'Página cargada (no se puede confirmar el video automáticamente).';
+            bannerRetryBtn.classList.remove('hidden');
+            streamBanner.classList.remove('hidden');
+          };
+          remoteIframe.src = targetUrl;
+          return;
+        }
+
+        if (kind === 'video') {
+          remoteImg.classList.add('hidden');
+          remoteIframe.classList.add('hidden');
+          remoteVideo.classList.remove('hidden');
+          setConnDot('amber');
+          connLabel.textContent = targetUrl.replace(/^https?:\/\//i, '');
+          settingsStreamInfo.textContent = 'Dirección: ' + targetUrl;
+          streamBannerText.textContent = isRetry ? 'Reconectando video...' : 'Conectando video: ' + targetUrl;
+          bannerRetryBtn.classList.add('hidden');
+          bannerIframeBtn.classList.add('hidden');
+          streamBanner.classList.remove('hidden');
+
+          connectTimeoutTimer = setTimeout(() => {
+            remoteVideo.onloadeddata = null;
+            remoteVideo.onerror = null;
+            if (state.hasConnectedOnce) {
+              scheduleSameUrlReconnect(targetUrl, 'video');
+            } else {
+              setConnDot('rose');
+              streamBannerText.textContent = 'Tiempo de espera agotado (' + targetUrl + ').';
+              bannerRetryBtn.classList.remove('hidden');
+              bannerIframeBtn.classList.remove('hidden');
+              streamBanner.classList.remove('hidden');
+              showStatus('Sin respuesta remota');
+            }
+          }, CONNECT_TIMEOUT_MS);
+
+          remoteVideo.onloadeddata = () => {
+            clearConnectTimers();
+            state.hasConnectedOnce = true;
+            retryIndex = 0;
+            setConnDot('');
+            streamBanner.classList.add('hidden');
+            applyTraceTransform();
+            showStatus('Stream conectado');
+          };
+          remoteVideo.onerror = () => {
+            clearConnectTimers();
+            if (state.hasConnectedOnce) {
+              scheduleSameUrlReconnect(targetUrl, 'video');
+            } else {
+              setConnDot('rose');
+              streamBannerText.textContent = 'No se pudo reproducir el video (' + targetUrl + ').';
+              bannerRetryBtn.classList.remove('hidden');
+              bannerIframeBtn.classList.remove('hidden');
+              streamBanner.classList.remove('hidden');
+              showStatus('Sin señal de video');
+            }
+          };
+          remoteVideo.pause();
+          remoteVideo.removeAttribute('src');
+          remoteVideo.load();
+          remoteVideo.src = targetUrl;
+          return;
+        }
+
+        // kind === 'img' (MJPEG)
+        remoteVideo.classList.add('hidden');
+        remoteIframe.classList.add('hidden');
+        remoteImg.classList.remove('hidden');
+        setConnDot('amber');
+        connLabel.textContent = targetUrl.replace(/^https?:\/\//i, '');
+        settingsStreamInfo.textContent = 'Dirección: ' + targetUrl;
+        streamBannerText.textContent = isRetry ? 'Reconectando...' : 'Conectando a: ' + targetUrl;
+        bannerRetryBtn.classList.add('hidden');
+        bannerIframeBtn.classList.add('hidden');
+        streamBanner.classList.remove('hidden');
+
+        connectTimeoutTimer = setTimeout(() => {
+          remoteImg.onload = null;
+          remoteImg.onerror = null;
+          if (state.hasConnectedOnce) {
+            scheduleSameUrlReconnect(targetUrl, 'img');
+          } else {
+            setConnDot('rose');
+            streamBannerText.textContent = 'Tiempo de espera agotado (' + targetUrl + ').';
+            bannerRetryBtn.classList.remove('hidden');
+            bannerIframeBtn.classList.remove('hidden');
+            streamBanner.classList.remove('hidden');
+            showStatus('Sin respuesta remota');
+          }
+        }, CONNECT_TIMEOUT_MS);
+
+        remoteImg.onload = () => {
+          clearConnectTimers();
+          state.hasConnectedOnce = true;
+          retryIndex = 0;
+          setConnDot('');
+          streamBanner.classList.add('hidden');
+          applyTraceTransform();
+          showStatus('Señal recibida');
+        };
+        remoteImg.onerror = () => {
+          clearConnectTimers();
+          if (state.hasConnectedOnce) {
+            scheduleSameUrlReconnect(targetUrl, 'img');
+          } else {
+            setConnDot('rose');
+            streamBannerText.textContent = 'No se pudo cargar MJPEG (' + targetUrl + ').';
+            bannerRetryBtn.classList.remove('hidden');
+            bannerIframeBtn.classList.remove('hidden');
+            streamBanner.classList.remove('hidden');
+            showStatus('Sin señal MJPEG');
+          }
+        };
+        remoteImg.removeAttribute('src');
+        remoteImg.src = targetUrl;
+      }
+
+      // Descubrimiento inicial SOLO antes de haber conectado por primera vez en modo Auto
+      function tryInitialMjpegSequence(candidates, originalUrl, allowIframeFallback) {
         let idx = 0;
         const attempt = () => {
-          clearConnectTimeout();
+          clearConnectTimers();
           if (idx >= candidates.length) {
             if (allowIframeFallback) {
-              loadIframeUrl(originalUrl);
+              connectExactUrl(originalUrl, 'iframe', false);
               return;
             }
             setConnDot('rose');
-            streamBannerText.textContent =
-              'No respondió como MJPEG (' + originalUrl + '). Prueba "Modo web" o revisa Lens Cast.';
+            streamBannerText.textContent = 'No respondió como MJPEG (' + originalUrl + ').';
             bannerRetryBtn.classList.remove('hidden');
+            bannerIframeBtn.classList.remove('hidden');
             streamBanner.classList.remove('hidden');
             showStatus('Sin señal MJPEG');
             return;
@@ -2061,54 +1795,70 @@
           setConnDot('amber');
           streamBannerText.textContent = 'Conectando a: ' + testUrl;
           bannerRetryBtn.classList.add('hidden');
+          bannerIframeBtn.classList.add('hidden');
           streamBanner.classList.remove('hidden');
 
           connectTimeoutTimer = setTimeout(() => {
             remoteImg.onload = null;
             remoteImg.onerror = null;
-            if (idx < candidates.length) {
-              attempt();
-            } else if (allowIframeFallback) {
-              loadIframeUrl(originalUrl);
-            } else {
-              showTimeoutError(testUrl);
-            }
+            attempt();
           }, CONNECT_TIMEOUT_MS);
 
           remoteImg.onload = () => {
-            clearConnectTimeout();
+            clearConnectTimers();
+            state.hasConnectedOnce = true;
+            state.connectedUrl = testUrl;
+            state.activeKind = 'img';
+            retryIndex = 0;
+            saveSettings();
             setConnDot('');
             connLabel.textContent = testUrl.replace(/^https?:\/\//i, '');
             settingsStreamInfo.textContent = 'Conectado a: ' + testUrl;
             streamBanner.classList.add('hidden');
+            applyTraceTransform();
             showStatus('Señal recibida');
+            // Instalar manejador estricto de reconexión a la MISMA dirección
+            remoteImg.onerror = () => {
+              clearConnectTimers();
+              scheduleSameUrlReconnect(state.connectedUrl, 'img');
+            };
           };
           remoteImg.onerror = () => {
-            clearConnectTimeout();
+            clearConnectTimers();
             attempt();
           };
+          remoteImg.removeAttribute('src');
           remoteImg.src = testUrl;
         };
         attempt();
       }
 
-      function enterApp({ url, demo, mode }) {
+      function enterApp({ url, demo, mode, preserveSession }) {
         state.demoMode = demo;
         state.streamUrl = url || '';
         state.streamMode = mode || 'auto';
         state.connected = true;
+        state.inSession = true;
+        state.hasConnectedOnce = false;
+        retryIndex = 0;
+
+        if (!preserveSession) {
+          state.connectedUrl = '';
+        }
 
         connectScreen.classList.add('hidden');
         appScreen.classList.remove('hidden');
 
         requestWakeLock();
         stopRemoteStreams();
+        saveSettings();
 
         if (!sourceImage) {
           sourceImage = createSampleTraceCanvas();
         }
 
         if (demo) {
+          state.activeKind = 'demo';
           demoBgCanvas.classList.remove('hidden');
           drawDemoBackground();
           setConnDot('');
@@ -2116,46 +1866,24 @@
           settingsStreamInfo.textContent = 'Modo demostración activo.';
           showStatus('Listo para calcar (demo)');
         } else {
+          const target = preserveSession && state.connectedUrl ? state.connectedUrl : url;
           setConnDot('amber');
-          connLabel.textContent = url.replace(/^https?:\/\//i, '');
-          settingsStreamInfo.textContent = 'Dirección configurada: ' + url;
+          connLabel.textContent = target.replace(/^https?:\/\//i, '');
+          settingsStreamInfo.textContent = 'Dirección configurada: ' + target;
 
           if (mode === 'iframe') {
-            loadIframeUrl(url);
-          } else if (mode === 'video' || (mode === 'auto' && /\.(m3u8|mp4|webm|ogg)(\?|$)/i.test(url))) {
-            remoteVideo.classList.remove('hidden');
-            streamBannerText.textContent = 'Conectando video: ' + url;
-            bannerRetryBtn.classList.add('hidden');
-            streamBanner.classList.remove('hidden');
-
-            connectTimeoutTimer = setTimeout(() => {
-              remoteVideo.onloadeddata = null;
-              remoteVideo.onerror = null;
-              showTimeoutError(url);
-            }, CONNECT_TIMEOUT_MS);
-
-            remoteVideo.onloadeddata = () => {
-              clearConnectTimeout();
-              setConnDot('');
-              streamBanner.classList.add('hidden');
-              showStatus('Stream conectado');
-            };
-            remoteVideo.onerror = () => {
-              clearConnectTimeout();
-              setConnDot('rose');
-              streamBannerText.textContent = 'No se pudo reproducir el video (' + url + '). Prueba "Modo web" o MJPEG.';
-              bannerRetryBtn.classList.remove('hidden');
-              streamBanner.classList.remove('hidden');
-              showStatus('Sin señal de video');
-            };
-            remoteVideo.src = url;
+            connectExactUrl(target, 'iframe', false);
+          } else if (mode === 'video' || (mode === 'auto' && /\.(m3u8|mp4|webm|ogg)(\?|$)/i.test(target))) {
+            connectExactUrl(target, 'video', false);
+          } else if (preserveSession && state.connectedUrl) {
+            connectExactUrl(state.connectedUrl, 'img', false);
           } else {
             const cleanBase = url.replace(/\/+$/, '');
             const hasPath = /^https?:\/\/[^/]+\/.+/.test(cleanBase);
             const candidates = hasPath || mode === 'mjpeg'
               ? [url]
               : [url, cleanBase + '/stream', cleanBase + '/video', cleanBase + '/mjpeg'];
-            tryMjpegSequence(candidates, url, mode === 'auto');
+            tryInitialMjpegSequence(candidates, url, mode === 'auto');
           }
         }
 
@@ -2191,35 +1919,46 @@
         connectError.classList.add('hidden');
         saveRecentUrl(normalized);
         renderRecentUrls();
-        enterApp({ url: normalized, demo: false, mode: selectedMode });
+        enterApp({ url: normalized, demo: false, mode: selectedMode, preserveSession: false });
       });
 
-      startDemoBtn.addEventListener('click', () => enterApp({ url: '', demo: true, mode: 'auto' }));
-      bannerDemoBtn.addEventListener('click', () => enterApp({ url: '', demo: true, mode: 'auto' }));
+      startDemoBtn.addEventListener('click', () => enterApp({ url: '', demo: true, mode: 'auto', preserveSession: false }));
+      bannerDemoBtn.addEventListener('click', () => enterApp({ url: '', demo: true, mode: 'auto', preserveSession: false }));
       bannerIframeBtn.addEventListener('click', () => {
-        if (state.streamUrl) loadIframeUrl(state.streamUrl);
+        if (state.streamUrl) connectExactUrl(state.streamUrl, 'iframe', false);
       });
       bannerRetryBtn.addEventListener('click', () => {
-        if (state.streamUrl) enterApp({ url: state.streamUrl, demo: false, mode: state.streamMode });
+        if (state.demoMode) return;
+        const target = state.connectedUrl || state.streamUrl;
+        if (!target) return;
+        const kind = state.activeKind !== 'none' && state.activeKind !== 'demo' ? state.activeKind : 'img';
+        retryIndex = 0;
+        connectExactUrl(target, kind, false);
       });
       clearHistoryBtn.addEventListener('click', clearRecentUrls);
 
       // -------------------- Botones superiores --------------------
-      btnPickImage.addEventListener('click', () => imageFileInput.click());
+      btnPickImage.addEventListener('click', () => {
+        if (guardLocked('cambiar la imagen')) return;
+        imageFileInput.click();
+      });
+
       imageFileInput.addEventListener('change', (e) => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
+        saveImageToIdb(file);
         const reader = new FileReader();
         reader.onload = () => {
           const img = new Image();
           img.onload = () => {
             sourceImage = img;
-            state.imgX = 0;
-            state.imgY = 0;
+            state.imgRelX = 0;
+            state.imgRelY = 0;
             state.imgScale = 1.0;
             state.rotation = 0;
+            saveSettings();
             renderProcessedTraceCanvas();
-            showToast('Imagen cargada');
+            showToast('Imagen cargada y guardada');
             showStatus('Imagen lista');
           };
           img.src = reader.result;
@@ -2231,6 +1970,7 @@
       btnLock.addEventListener('click', () => {
         state.locked = !state.locked;
         applyLockUI();
+        saveSettings();
         showToast(state.locked ? 'Todo bloqueado' : 'Controles desbloqueados');
         showStatus(state.locked ? 'Alineación protegida' : 'Puedes ajustar la imagen');
       });
@@ -2238,6 +1978,7 @@
       btnRotate.addEventListener('click', () => {
         if (guardLocked('girar')) return;
         state.rotation = (state.rotation + 90) % 360;
+        saveSettings();
         applyTraceTransform();
         showToast('Rotación ' + state.rotation + '°');
       });
@@ -2246,6 +1987,7 @@
         if (guardLocked('voltear')) return;
         state.mirrored = !state.mirrored;
         btnMirror.classList.toggle('active', state.mirrored);
+        saveSettings();
         applyTraceTransform();
         showToast(state.mirrored ? 'Espejo activado' : 'Espejo desactivado');
       });
@@ -2267,22 +2009,27 @@
 
       btnCenter.addEventListener('click', () => {
         if (guardLocked('centrar')) return;
-        state.imgX = 0;
-        state.imgY = 0;
+        state.imgRelX = 0;
+        state.imgRelY = 0;
         state.imgScale = 1.0;
+        saveSettings();
         applyTraceTransform();
         showToast('Imagen centrada');
         showStatus('Imagen centrada');
       });
 
-      // Captura con canvas separado limpio (evita canvas contaminado por cámara remota)
-      function drawTraceAndGridOnContext(ctx, w, h) {
+      // -------------------- Captura (respeta proporción del video y mezcla multiply/screen) --------------------
+      function drawTraceAndGridOnContext(ctx, w, h, ref) {
         if (!state.peeking && traceCanvas.width > 0) {
-          const fitScale = getTraceFitScale(w, h, traceCanvas.width, traceCanvas.height);
+          const fitScale = getTraceFitScale(ref.w, ref.h, traceCanvas.width, traceCanvas.height);
           const s = fitScale * state.imgScale;
+          const cx = ref.x + ref.w / 2 + state.imgRelX * ref.w;
+          const cy = ref.y + ref.h / 2 + state.imgRelY * ref.h;
+
           ctx.save();
           ctx.globalAlpha = state.opacity;
-          ctx.translate(w / 2 + state.imgX, h / 2 + state.imgY);
+          ctx.globalCompositeOperation = getCanvasCompositeOp();
+          ctx.translate(cx, cy);
           ctx.rotate((state.rotation * Math.PI) / 180);
           ctx.scale(state.mirrored ? -s : s, s);
           ctx.drawImage(traceCanvas, -traceCanvas.width / 2, -traceCanvas.height / 2);
@@ -2296,35 +2043,41 @@
       btnCapture.addEventListener('click', () => {
         const w = window.innerWidth;
         const h = window.innerHeight;
+        const ref = getReferenceRect();
+        const vx = state.vistaRelX * w;
+        const vy = state.vistaRelY * h;
         let dataUrl = null;
         let cameraIncluded = false;
 
-        // 1. Intentar exportar con cámara (demo o stream sin bloqueo)
         const canTryCamera =
           state.demoMode ||
-          (!remoteImg.classList.contains('hidden') && remoteImg.naturalWidth > 0) ||
-          (!remoteVideo.classList.contains('hidden') && remoteVideo.videoWidth > 0);
+          (state.activeKind === 'img' && remoteImg.naturalWidth > 0) ||
+          (state.activeKind === 'video' && remoteVideo.videoWidth > 0);
 
         if (canTryCamera) {
           try {
             const tryCanvas = document.createElement('canvas');
-            tryCanvas.width = w;
-            tryCanvas.height = h;
+            tryCanvas.width = w; tryCanvas.height = h;
             const ctx = tryCanvas.getContext('2d');
             ctx.fillStyle = '#000000';
             ctx.fillRect(0, 0, w, h);
+
             ctx.save();
-            ctx.translate(w / 2 + state.vistaX, h / 2 + state.vistaY);
+            ctx.translate(w / 2 + vx, h / 2 + vy);
             ctx.scale(state.vistaZoom, state.vistaZoom);
             ctx.translate(-w / 2, -h / 2);
+
             if (state.demoMode) {
               ctx.drawImage(demoBgCanvas, 0, 0, w, h);
-            } else if (!remoteImg.classList.contains('hidden')) {
-              ctx.drawImage(remoteImg, 0, 0, w, h);
+            } else if (state.activeKind === 'img') {
+              const r = computeContainRect(w, h, remoteImg.naturalWidth, remoteImg.naturalHeight);
+              ctx.drawImage(remoteImg, r.x, r.y, r.w, r.h);
             } else {
-              ctx.drawImage(remoteVideo, 0, 0, w, h);
+              const r = computeContainRect(w, h, remoteVideo.videoWidth, remoteVideo.videoHeight);
+              ctx.drawImage(remoteVideo, r.x, r.y, r.w, r.h);
             }
-            drawTraceAndGridOnContext(ctx, w, h);
+
+            drawTraceAndGridOnContext(ctx, w, h, ref);
             ctx.restore();
             dataUrl = tryCanvas.toDataURL('image/png');
             cameraIncluded = true;
@@ -2333,20 +2086,20 @@
           }
         }
 
-        // 2. Respaldo en un canvas TOTALMENTE NUEVO (nunca contaminado) solo con calco y cuadrícula
+        // Respaldo limpio en canvas nuevo sin tocar cámara remota
         if (!dataUrl) {
           try {
             const cleanCanvas = document.createElement('canvas');
-            cleanCanvas.width = w;
-            cleanCanvas.height = h;
+            cleanCanvas.width = w; cleanCanvas.height = h;
             const ctx = cleanCanvas.getContext('2d');
-            ctx.fillStyle = '#0b0d10';
+            ctx.fillStyle = state.removeWhiteBg && !state.negative ? '#ffffff' : '#0b0d10';
             ctx.fillRect(0, 0, w, h);
+
             ctx.save();
-            ctx.translate(w / 2 + state.vistaX, h / 2 + state.vistaY);
+            ctx.translate(w / 2 + vx, h / 2 + vy);
             ctx.scale(state.vistaZoom, state.vistaZoom);
             ctx.translate(-w / 2, -h / 2);
-            drawTraceAndGridOnContext(ctx, w, h);
+            drawTraceAndGridOnContext(ctx, w, h, ref);
             ctx.restore();
             dataUrl = cleanCanvas.toDataURL('image/png');
           } catch (err) {
@@ -2371,16 +2124,41 @@
         if (e.target === settingsModal) settingsModal.classList.add('hidden');
       });
 
+      btnReconnectStream.addEventListener('click', () => {
+        settingsModal.classList.add('hidden');
+        if (state.demoMode) {
+          showToast('Modo demo activo');
+          return;
+        }
+        const target = state.connectedUrl || state.streamUrl;
+        if (!target) {
+          showToast('No hay dirección configurada');
+          return;
+        }
+        const kind = state.activeKind !== 'none' && state.activeKind !== 'demo' ? state.activeKind : 'img';
+        retryIndex = 0;
+        connectExactUrl(target, kind, false);
+        showToast('Reconectando...');
+      });
+
       filterSelect.addEventListener('change', () => {
         state.filter = filterSelect.value;
         saveSettings();
         renderProcessedTraceCanvas();
       });
+
+      toggleRemoveWhite.addEventListener('change', () => {
+        state.removeWhiteBg = toggleRemoveWhite.checked;
+        saveSettings();
+        applyTraceTransform();
+      });
+
       toggleNegative.addEventListener('change', () => {
         state.negative = toggleNegative.checked;
         saveSettings();
         renderProcessedTraceCanvas();
       });
+
       sliderThreshold.addEventListener('input', () => {
         state.threshold = Number(sliderThreshold.value);
         valThreshold.textContent = state.threshold + ' %';
@@ -2389,56 +2167,65 @@
           renderProcessedTraceCanvas();
         }
       });
+
       sliderBlinkInterval.addEventListener('input', () => {
         state.blinkInterval = Number(sliderBlinkInterval.value);
         valBlinkInterval.textContent = state.blinkInterval.toFixed(1) + ' s';
         saveSettings();
         if (state.blinking) restartBlinkLoop();
       });
+
+      document.querySelectorAll('#gridColorGroup .color-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.gridColor = btn.dataset.color;
+          document.querySelectorAll('#gridColorGroup .color-pill').forEach(b => {
+            b.classList.toggle('active', b.dataset.color === state.gridColor);
+          });
+          if (!state.gridVisible) {
+            state.gridVisible = true;
+            btnGrid.classList.add('active');
+          }
+          saveSettings();
+          drawGrid();
+        });
+      });
+
       sliderGridCols.addEventListener('input', () => {
         state.gridCols = Number(sliderGridCols.value);
         valGridCols.textContent = String(state.gridCols);
-        if (!state.gridVisible) {
-          state.gridVisible = true;
-          btnGrid.classList.add('active');
-        }
-        saveSettings();
-        drawGrid();
+        if (!state.gridVisible) { state.gridVisible = true; btnGrid.classList.add('active'); }
+        saveSettings(); drawGrid();
       });
+
       sliderGridWidth.addEventListener('input', () => {
         state.gridWidth = Number(sliderGridWidth.value);
         valGridWidth.textContent = state.gridWidth.toFixed(1) + ' px';
-        saveSettings();
-        drawGrid();
+        saveSettings(); drawGrid();
       });
+
       sliderGridOpacity.addEventListener('input', () => {
         state.gridOpacity = Number(sliderGridOpacity.value) / 100;
         valGridOpacity.textContent = sliderGridOpacity.value + ' %';
-        saveSettings();
-        drawGrid();
+        saveSettings(); drawGrid();
       });
+
       toggleDiagonals.addEventListener('change', () => {
         state.diagonals = toggleDiagonals.checked;
-        if (!state.gridVisible) {
-          state.gridVisible = true;
-          btnGrid.classList.add('active');
-        }
-        saveSettings();
-        drawGrid();
+        if (!state.gridVisible) { state.gridVisible = true; btnGrid.classList.add('active'); }
+        saveSettings(); drawGrid();
       });
+
       toggleCenterCross.addEventListener('change', () => {
         state.centerCross = toggleCenterCross.checked;
-        if (!state.gridVisible) {
-          state.gridVisible = true;
-          btnGrid.classList.add('active');
-        }
-        saveSettings();
-        drawGrid();
+        if (!state.gridVisible) { state.gridVisible = true; btnGrid.classList.add('active'); }
+        saveSettings(); drawGrid();
       });
 
       btnReconnectScreen.addEventListener('click', () => {
         settingsModal.classList.add('hidden');
         state.connected = false;
+        state.inSession = false;
+        saveSettings();
         releaseWakeLock();
         stopRemoteStreams();
         appScreen.classList.add('hidden');
@@ -2448,8 +2235,9 @@
       btnResetVista.addEventListener('click', () => {
         if (guardLocked('restablecer la vista')) return;
         state.vistaZoom = 1.0;
-        state.vistaX = 0;
-        state.vistaY = 0;
+        state.vistaRelX = 0;
+        state.vistaRelY = 0;
+        saveSettings();
         applyVistaTransform();
         showToast('Vista restablecida a 1.0×');
       });
@@ -2486,6 +2274,7 @@
           return;
         }
         state.vistaZoom = Number(sliderVista.value) / 100;
+        saveSettings();
         applyVistaTransform();
       });
 
@@ -2493,17 +2282,18 @@
         let interval = null;
         const step = () => {
           if (guardLocked('desplazar')) {
-            clearInterval(interval);
-            interval = null;
-            return;
+            clearInterval(interval); interval = null; return;
           }
           if (state.vistaZoom <= 1.001) {
             showStatus('Amplía "Vista" (> 1.0×) para desplazar');
             return;
           }
+          const vw = Math.max(1, window.innerWidth);
+          const vh = Math.max(1, window.innerHeight);
           const amount = 22;
-          state.vistaX += dx * amount;
-          state.vistaY += dy * amount;
+          state.vistaRelX += (dx * amount) / vw;
+          state.vistaRelY += (dy * amount) / vh;
+          saveSettings();
           applyVistaTransform();
         };
         const start = (e) => {
@@ -2512,10 +2302,7 @@
           clearInterval(interval);
           interval = setInterval(step, 55);
         };
-        const stop = () => {
-          clearInterval(interval);
-          interval = null;
-        };
+        const stop = () => { clearInterval(interval); interval = null; };
         btn.addEventListener('pointerdown', start);
         btn.addEventListener('pointerup', stop);
         btn.addEventListener('pointerleave', stop);
@@ -2527,7 +2314,7 @@
       bindPanButton(panUp, 0, 1);
       bindPanButton(panDown, 0, -1);
 
-      // -------------------- Botón flotante "Ver dibujo" (arrastrar / mantener / toque) --------------------
+      // -------------------- Botón flotante "Ver dibujo" --------------------
       let peekDragging = false;
       let peekStartY = 0;
       let peekStartTop = 0;
@@ -2545,13 +2332,9 @@
       }
 
       peekBtn.addEventListener('pointerdown', (e) => {
-        peekDragging = true;
-        peekMoved = false;
-        peekHoldActive = false;
-        peekStartY = e.clientY;
-        peekStartTop = peekBtn.offsetTop;
+        peekDragging = true; peekMoved = false; peekHoldActive = false;
+        peekStartY = e.clientY; peekStartTop = peekBtn.offsetTop;
         try { peekBtn.setPointerCapture(e.pointerId); } catch (err) {}
-
         clearTimeout(peekHoldTimer);
         peekHoldTimer = setTimeout(() => {
           if (peekDragging && !peekMoved && !state.peeking) {
@@ -2566,8 +2349,7 @@
         const dy = e.clientY - peekStartY;
         if (Math.abs(dy) > 8) {
           peekMoved = true;
-          clearTimeout(peekHoldTimer);
-          peekHoldTimer = null;
+          clearTimeout(peekHoldTimer); peekHoldTimer = null;
         }
         if (peekMoved) {
           const minTop = 64;
@@ -2581,26 +2363,20 @@
       function endPeekPointer(e) {
         if (!peekDragging) return;
         peekDragging = false;
-        clearTimeout(peekHoldTimer);
-        peekHoldTimer = null;
+        clearTimeout(peekHoldTimer); peekHoldTimer = null;
         try { peekBtn.releasePointerCapture(e.pointerId); } catch (err) {}
-
-        if (peekMoved) {
-          saveSettings();
-        } else if (peekHoldActive) {
-          setPeeking(false);
-          peekHoldActive = false;
-        } else {
-          setPeeking(!state.peeking);
-        }
+        if (peekMoved) saveSettings();
+        else if (peekHoldActive) { setPeeking(false); peekHoldActive = false; }
+        else setPeeking(!state.peeking);
       }
 
       peekBtn.addEventListener('pointerup', endPeekPointer);
       peekBtn.addEventListener('pointercancel', endPeekPointer);
 
-      // -------------------- Gestos táctiles y mouse en el lienzo --------------------
+      // -------------------- Gestos táctiles y mouse (guarda proporción al video) --------------------
       const activePointers = new Map();
       let lastPinchDist = null;
+      let dirtyTransform = false;
 
       function getPointerDist() {
         const pts = Array.from(activePointers.values());
@@ -2611,10 +2387,7 @@
       }
 
       traceStage.addEventListener('pointerdown', (e) => {
-        if (state.locked) {
-          showStatus('Todo bloqueado (abre el candado)');
-          return;
-        }
+        if (state.locked) { showStatus('Todo bloqueado (abre el candado)'); return; }
         traceStage.setPointerCapture(e.pointerId);
         activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
         if (activePointers.size === 2) lastPinchDist = getPointerDist();
@@ -2626,14 +2399,19 @@
         const cur = { x: e.clientX, y: e.clientY };
 
         if (activePointers.size === 1) {
-          state.imgX += (cur.x - prev.x) / state.vistaZoom;
-          state.imgY += (cur.y - prev.y) / state.vistaZoom;
+          const ref = getReferenceRect();
+          const dx = (cur.x - prev.x) / state.vistaZoom;
+          const dy = (cur.y - prev.y) / state.vistaZoom;
+          state.imgRelX += dx / Math.max(1, ref.w);
+          state.imgRelY += dy / Math.max(1, ref.h);
+          dirtyTransform = true;
           applyTraceTransform();
         } else if (activePointers.size === 2) {
           activePointers.set(e.pointerId, cur);
           const dist = getPointerDist();
           if (lastPinchDist && dist > 0) {
             state.imgScale = Math.max(0.2, Math.min(6.0, state.imgScale * (dist / lastPinchDist)));
+            dirtyTransform = true;
             applyTraceTransform();
           }
           lastPinchDist = dist;
@@ -2645,6 +2423,10 @@
       function endPointer(e) {
         activePointers.delete(e.pointerId);
         if (activePointers.size < 2) lastPinchDist = null;
+        if (dirtyTransform && activePointers.size === 0) {
+          dirtyTransform = false;
+          saveSettings();
+        }
       }
       traceStage.addEventListener('pointerup', endPointer);
       traceStage.addEventListener('pointercancel', endPointer);
@@ -2653,10 +2435,11 @@
         if (state.locked) return;
         e.preventDefault();
         state.imgScale = Math.max(0.2, Math.min(6.0, state.imgScale * (e.deltaY < 0 ? 1.07 : 0.93)));
+        saveSettings();
         applyTraceTransform();
       }, { passive: false });
 
-      // -------------------- Lector QR (100% local con jsqr.min.js) --------------------
+      // -------------------- Lector QR (detiene la cámara si se cerró antes de abrir) --------------------
       const openQrBtn = document.getElementById('openQrBtn');
       const qrModal = document.getElementById('qrModal');
       const closeQrBtn = document.getElementById('closeQrBtn');
@@ -2668,12 +2451,11 @@
 
       let qrStream = null;
       let qrScanTimer = null;
+      let qrSessionToken = 0;
 
       function stopQrScanner() {
-        if (qrScanTimer) {
-          cancelAnimationFrame(qrScanTimer);
-          qrScanTimer = null;
-        }
+        qrSessionToken++;
+        if (qrScanTimer) { cancelAnimationFrame(qrScanTimer); qrScanTimer = null; }
         if (qrStream) {
           qrStream.getTracks().forEach(t => t.stop());
           qrStream = null;
@@ -2695,33 +2477,30 @@
         connectError.classList.add('hidden');
         saveRecentUrl(normalized);
         renderRecentUrls();
-        enterApp({ url: normalized, demo: false, mode: selectedMode });
+        enterApp({ url: normalized, demo: false, mode: selectedMode, preserveSession: false });
         showToast('QR detectado, conectando...');
       }
 
-      function scanQrFrame() {
-        if (qrModal.classList.contains('hidden')) return;
+      function scanQrFrame(token) {
+        if (token !== qrSessionToken || qrModal.classList.contains('hidden')) return;
         if (qrVideo.readyState === qrVideo.HAVE_ENOUGH_DATA && typeof window.jsQR === 'function') {
           const w = qrVideo.videoWidth;
           const h = qrVideo.videoHeight;
           if (w > 0 && h > 0) {
-            qrCanvas.width = w;
-            qrCanvas.height = h;
+            qrCanvas.width = w; qrCanvas.height = h;
             const ctx = qrCanvas.getContext('2d', { willReadFrequently: true });
             ctx.drawImage(qrVideo, 0, 0, w, h);
             const imgData = ctx.getImageData(0, 0, w, h);
             const code = window.jsQR(imgData.data, w, h, { inversionAttempts: 'dontInvert' });
-            if (code && code.data) {
-              applyScannedQr(code.data);
-              return;
-            }
+            if (code && code.data) { applyScannedQr(code.data); return; }
           }
         }
-        qrScanTimer = requestAnimationFrame(scanQrFrame);
+        qrScanTimer = requestAnimationFrame(() => scanQrFrame(token));
       }
 
       async function openQrModal() {
         qrModal.classList.remove('hidden');
+        const myToken = ++qrSessionToken;
         if (typeof window.jsQR !== 'function') {
           qrStatus.textContent = 'Módulo lector QR local no encontrado (jsqr.min.js).';
           return;
@@ -2732,24 +2511,34 @@
           return;
         }
         try {
-          qrStream = await navigator.mediaDevices.getUserMedia({
+          const stream = await navigator.mediaDevices.getUserMedia({
             video: { facingMode: { ideal: 'environment' } },
             audio: false
           });
+          // Si el usuario cerró la ventana antes de que la cámara abriera, detenerla de inmediato
+          if (myToken !== qrSessionToken || qrModal.classList.contains('hidden')) {
+            stream.getTracks().forEach(t => t.stop());
+            return;
+          }
+          qrStream = stream;
           qrVideo.srcObject = qrStream;
           await qrVideo.play();
+          if (myToken !== qrSessionToken || qrModal.classList.contains('hidden')) {
+            stopQrScanner();
+            return;
+          }
           qrStatus.textContent = 'Apunta al código QR de Lens Cast';
-          qrScanTimer = requestAnimationFrame(scanQrFrame);
+          qrScanTimer = requestAnimationFrame(() => scanQrFrame(myToken));
         } catch (err) {
-          qrStatus.textContent = 'Permiso de cámara denegado. Usa "Escanear desde una foto" o habilita la cámara en Ajustes.';
+          if (myToken === qrSessionToken && !qrModal.classList.contains('hidden')) {
+            qrStatus.textContent = 'Permiso de cámara denegado. Usa "Escanear desde una foto" o habilita la cámara en Ajustes.';
+          }
         }
       }
 
       openQrBtn.addEventListener('click', openQrModal);
       closeQrBtn.addEventListener('click', closeQrModal);
-      qrModal.addEventListener('click', (e) => {
-        if (e.target === qrModal) closeQrModal();
-      });
+      qrModal.addEventListener('click', (e) => { if (e.target === qrModal) closeQrModal(); });
 
       qrFileBtn.addEventListener('click', () => qrFileInput.click());
       qrFileInput.addEventListener('change', (e) => {
@@ -2769,11 +2558,8 @@
             ctx.drawImage(img, 0, 0);
             const imgData = ctx.getImageData(0, 0, qrCanvas.width, qrCanvas.height);
             const code = window.jsQR(imgData.data, qrCanvas.width, qrCanvas.height);
-            if (code && code.data) {
-              applyScannedQr(code.data);
-            } else {
-              qrStatus.textContent = 'No se detectó ningún código QR en la imagen.';
-            }
+            if (code && code.data) applyScannedQr(code.data);
+            else qrStatus.textContent = 'No se detectó ningún código QR en la imagen.';
           };
           img.src = reader.result;
         };
@@ -2781,7 +2567,7 @@
         qrFileInput.value = '';
       });
 
-      // -------------------- Redimensionar --------------------
+      // -------------------- Redimensionar / girar teléfono --------------------
       window.addEventListener('resize', () => {
         if (state.demoMode) drawDemoBackground();
         drawGrid();
@@ -2790,10 +2576,28 @@
         updateDrawerLayout();
       });
 
-      // -------------------- Inicialización --------------------
-      loadSettings();
-      syncControlsFromState();
-      renderRecentUrls();
+      // -------------------- Inicialización y restauración de sesión --------------------
+      async function init() {
+        loadSettings();
+        syncControlsFromState();
+        renderRecentUrls();
+
+        const restoredImg = await loadImageFromIdb();
+        if (restoredImg) {
+          sourceImage = restoredImg;
+        }
+
+        if (state.inSession && (state.demoMode || state.streamUrl || state.connectedUrl)) {
+          enterApp({
+            url: state.streamUrl || state.connectedUrl,
+            demo: state.demoMode,
+            mode: state.streamMode,
+            preserveSession: true
+          });
+        }
+      }
+
+      init();
     })();
   </script>
 </body>
