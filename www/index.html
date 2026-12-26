@@ -3,67 +3,51 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Calco Remoto — Visor para Lens Cast</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <title>DeLejitos Calco</title>
+  <script src="jsqr.min.js"></script>
   <style>
-    * {
+    :root {
+      --bg-dark: #0b0d10;
+      --panel: rgba(21, 26, 33, 0.96);
+      --border: rgba(255, 255, 255, 0.14);
+      --border-strong: rgba(255, 255, 255, 0.25);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --sky: #38bdf8;
+      --sky-soft: rgba(56, 189, 248, 0.2);
+      --sky-thumb: #8fd3f4;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+    }
+
+    *, *::before, *::after {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
     }
+
     html, body {
       margin: 0;
       padding: 0;
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background-color: #0b0d10;
-      color: #f3f4f6;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
-    /* Sliders estilo HUD translúcido celeste (como la referencia) */
-    input[type="range"].calco-slider {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 6px;
-      border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.25);
-      outline: none;
-      cursor: pointer;
-    }
-    input[type="range"].calco-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 20px;
-      height: 20px;
-      border-radius: 9999px;
-      background: #8fd3f4;
-      border: 2px solid #e0f2fe;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
-      cursor: pointer;
-      transition: transform 0.12s ease;
-    }
-    input[type="range"].calco-slider::-webkit-slider-thumb:active {
-      transform: scale(1.15);
-      background: #bae6fd;
-    }
-    input[type="range"].calco-slider::-moz-range-thumb {
-      width: 20px;
-      height: 20px;
-      border-radius: 9999px;
-      background: #8fd3f4;
-      border: 2px solid #e0f2fe;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
-      cursor: pointer;
+    button, input, select {
+      font-family: inherit;
     }
 
-    /* Scrollbar discreta dentro de modales */
+    .hidden {
+      display: none !important;
+    }
+
     .subtle-scroll::-webkit-scrollbar {
       width: 6px;
     }
@@ -75,35 +59,484 @@
       border-radius: 9999px;
     }
 
+    /* ==================== PANTALLA 1: CONEXIÓN ==================== */
+    .connect-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: linear-gradient(180deg, #0f1419 0%, #0b0d10 55%, #080a0d 100%);
+      overflow-y: auto;
+    }
+
+    .connect-card {
+      width: 100%;
+      max-width: 420px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin: auto;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(14, 165, 233, 0.2);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #7dd3fc;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: #d1d5db;
+      margin-bottom: 6px;
+    }
+
+    .url-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .text-input, .select-input {
+      width: 100%;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 10px 14px;
+      font-size: 14px;
+      color: #fff;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .text-input::placeholder {
+      color: #6b7280;
+    }
+    .text-input:focus, .select-input:focus {
+      border-color: rgba(56, 189, 248, 0.75);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
+
+    .qr-btn {
+      flex-shrink: 0;
+      height: 42px;
+      padding: 0 12px;
+      border-radius: 12px;
+      background: rgba(14, 165, 233, 0.2);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #bae6fd;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+    .qr-btn:hover { background: rgba(14, 165, 233, 0.3); }
+    .qr-btn:active { transform: scale(0.95); }
+
+    .error-msg {
+      margin: 6px 0 0;
+      font-size: 12px;
+      color: var(--rose);
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    @media (min-width: 420px) {
+      .mode-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .mode-pill {
+      border-radius: 10px;
+      padding: 8px 6px;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.05);
+      color: #d1d5db;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .mode-pill.active {
+      border-color: rgba(56, 189, 248, 0.7);
+      background: rgba(14, 165, 233, 0.22);
+      color: #bae6fd;
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      background: #0ea5e9;
+      color: #082f49;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 12px 16px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.25);
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+    .btn-primary:hover { background: #38bdf8; }
+    .btn-primary:active { transform: scale(0.985); }
+
+    .btn-secondary {
+      width: 100%;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f3f4f6;
+      font-weight: 500;
+      font-size: 14px;
+      padding: 10px 14px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.14); }
+
+    .recent-wrap {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .recent-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .recent-title {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 11px;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+    .link-btn:hover { color: #e5e7eb; }
+    .recent-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .recent-item {
+      width: 100%;
+      text-align: left;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #e5e7eb;
+      font-size: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+    }
+    .recent-item:hover { background: rgba(255, 255, 255, 0.1); }
+
+    /* ==================== MODAL GENÉRICO / QR / CONFIG ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: var(--panel);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      overflow: hidden;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .modal-header h2 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: #fff;
+    }
+    .icon-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: #d1d5db;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .icon-close:hover { background: rgba(255, 255, 255, 0.1); }
+
+    .modal-body {
+      overflow-y: auto;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      font-size: 14px;
+    }
+
+    .qr-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #000;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qr-viewport video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .qr-frame {
+      pointer-events: none;
+      position: absolute;
+      inset: 30px;
+      border-radius: 14px;
+      border: 2px solid rgba(56, 189, 248, 0.85);
+      box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.45);
+    }
+    .qr-status {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      right: 8px;
+      margin: 0;
+      text-align: center;
+      font-size: 11px;
+      color: #f3f4f6;
+      background: rgba(0, 0, 0, 0.68);
+      border-radius: 8px;
+      padding: 5px 8px;
+    }
+
+    /* ==================== PANTALLA 2: MESA DE CALCO ==================== */
+    .app-screen {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .vista-container {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform-origin: center center;
+      will-change: transform;
+    }
+
+    .camera-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: #0a0a0c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .camera-media {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+      border: 0;
+    }
+    .demo-bg-canvas {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    .trace-stage {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      pointer-events: auto;
+    }
+    .trace-canvas {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform-origin: center center;
+      will-change: transform, opacity;
+      pointer-events: none;
+    }
+
+    .grid-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* Aviso de conexión */
+    .stream-banner {
+      position: absolute;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 30;
+      max-width: calc(100vw - 24px);
+      width: max-content;
+      border-radius: 12px;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      background: rgba(24, 20, 12, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 8px 12px;
+      font-size: 12px;
+      color: #fef3c7;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .banner-btn {
+      border: none;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .banner-btn-sky { background: rgba(56, 189, 248, 0.22); color: #bae6fd; }
+    .banner-btn-amber { background: rgba(251, 191, 36, 0.22); color: #fde68a; }
+
+    /* Barra superior */
+    .toolbar-wrap {
+      position: absolute;
+      top: 10px;
+      left: 8px;
+      right: 8px;
+      z-index: 30;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .toolbar {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      width: 100%;
+      max-width: 560px;
+      padding: 4px 6px;
+      border-radius: 9999px;
+      background: rgba(0, 0, 0, 0.58);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+      gap: 2px;
+    }
+
     .toolbar-btn {
       display: flex;
       align-items: center;
       justify-content: center;
       height: 40px;
-      min-width: 34px;
+      min-width: 30px;
       flex: 1 1 0;
       border-radius: 10px;
-      color: #f3f4f6;
-      transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
-      position: relative;
+      color: var(--text);
+      transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
       cursor: pointer;
       background: transparent;
       border: none;
+      padding: 0;
     }
-    .toolbar-btn:hover {
-      background: rgba(255, 255, 255, 0.12);
-    }
-    .toolbar-btn:active {
-      transform: scale(0.92);
-    }
-    .toolbar-btn.active {
-      background: rgba(143, 211, 244, 0.25);
-      color: #8fd3f4;
-    }
-    .toolbar-btn.active-lock {
-      background: rgba(245, 158, 11, 0.28);
-      color: #fbbf24;
-    }
+    .toolbar-btn:hover { background: rgba(255, 255, 255, 0.12); }
+    .toolbar-btn:active { transform: scale(0.92); }
+    .toolbar-btn.active { background: rgba(143, 211, 244, 0.25); color: var(--sky-thumb); }
+    .toolbar-btn.active-lock { background: rgba(245, 158, 11, 0.3); color: var(--amber); }
+    .toolbar-btn.lock-disabled { opacity: 0.35; }
 
     .toolbar-divider {
       width: 1px;
@@ -112,7 +545,169 @@
       flex-shrink: 0;
     }
 
-    /* Botones flecha inferiores de colores */
+    /* Botón flotante "Ver dibujo" */
+    .peek-btn {
+      position: absolute;
+      left: 12px;
+      top: 38%;
+      z-index: 30;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.62);
+      border: 1px solid var(--border-strong);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 10px 15px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      cursor: grab;
+      touch-action: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .peek-btn.peeking {
+      border-color: rgba(52, 211, 153, 0.8);
+      background: rgba(6, 40, 28, 0.82);
+    }
+    .peek-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.45);
+    }
+    .peek-btn.peeking .peek-dot {
+      background: var(--emerald);
+    }
+
+    /* Menú desplegable inferior */
+    .drawer-wrap {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+      transition: transform 0.2s ease-out;
+    }
+
+    .drawer-toggle {
+      pointer-events: auto;
+      margin-bottom: 6px;
+      width: 80px;
+      height: 32px;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+    }
+    .drawer-toggle svg {
+      transition: transform 0.2s ease;
+    }
+
+    .drawer-panel {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 560px;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 14px 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.55);
+    }
+    @media (min-width: 560px) {
+      .drawer-panel {
+        border-left: 1px solid rgba(255, 255, 255, 0.16);
+        border-right: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 16px 16px 0 0;
+      }
+    }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: opacity 0.15s ease;
+    }
+    .slider-row.lock-disabled {
+      opacity: 0.4;
+    }
+    .slider-label {
+      width: 60px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #f3f4f6;
+      flex-shrink: 0;
+    }
+    .slider-val {
+      width: 48px;
+      text-align: right;
+      font-size: 13px;
+      color: #e5e7eb;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    input[type="range"].calco-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.25);
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].calco-slider:disabled {
+      cursor: not-allowed;
+    }
+    input[type="range"].calco-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: var(--sky-thumb);
+      border: 2px solid #e0f2fe;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+      cursor: pointer;
+    }
+    input[type="range"].calco-slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: var(--sky-thumb);
+      border: 2px solid #e0f2fe;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+      cursor: pointer;
+    }
+
+    .dpad-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-top: 2px;
+      transition: opacity 0.15s ease;
+    }
+    .dpad-row.lock-disabled {
+      opacity: 0.35;
+    }
     .dpad-btn {
       flex: 1 1 0;
       height: 48px;
@@ -120,141 +715,263 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #ffffff;
+      color: #fff;
       border: none;
       cursor: pointer;
       box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
       transition: transform 0.08s ease, filter 0.12s ease;
-      user-select: none;
     }
     .dpad-btn:active {
       transform: scale(0.94);
       filter: brightness(1.12);
     }
+
+    .status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #d1d5db;
+      gap: 8px;
+    }
+    .conn-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      max-width: 48%;
+      overflow: hidden;
+    }
+    .conn-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background: var(--emerald);
+      flex-shrink: 0;
+    }
+    .conn-dot.amber { background: var(--amber); }
+    .conn-dot.rose { background: var(--rose); }
+    .conn-dot.sky { background: var(--sky); }
+    .conn-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .status-text {
+      color: #7dd3fc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 50%;
+      text-align: right;
+    }
+
+    /* Ajustes */
+    .settings-section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .settings-section + .settings-section {
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .settings-heading {
+      margin: 0;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #7dd3fc;
+    }
+    .setting-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #d1d5db;
+      margin-bottom: 4px;
+    }
+    .setting-val {
+      color: #bae6fd;
+      font-variant-numeric: tabular-nums;
+    }
+    .scale-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: #6b7280;
+      margin-top: 4px;
+    }
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      padding: 4px 0;
+      color: #e5e7eb;
+      font-size: 13px;
+    }
+    .switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      position: absolute;
+    }
+    .switch-track {
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.18);
+      transition: background-color 0.15s ease;
+    }
+    .switch-track::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #fff;
+      transition: transform 0.15s ease;
+    }
+    .switch input:checked + .switch-track {
+      background: #38bdf8;
+    }
+    .switch input:checked + .switch-track::after {
+      transform: translateX(20px);
+    }
+
+    .settings-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .btn-small {
+      flex: 1;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 9px 10px;
+      cursor: pointer;
+    }
+    .btn-small:hover { background: rgba(255, 255, 255, 0.16); }
+
+    .toast {
+      position: fixed;
+      top: 64px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 70;
+      border-radius: 9999px;
+      background: rgba(0, 0, 0, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 7px 16px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+      pointer-events: none;
+      white-space: nowrap;
+    }
   </style>
 </head>
-<body class="bg-[#0b0d10] text-gray-100 select-none">
+<body>
 
-  <!-- ===================== PANTALLA 1: CONEXIÓN REMOTA (LENS CAST) ===================== -->
-  <div id="connectScreen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gradient-to-b from-[#0f1419] via-[#0b0d10] to-[#080a0d] overflow-y-auto subtle-scroll">
-    <div class="w-full max-w-md rounded-2xl border border-white/10 bg-[#151a21]/95 backdrop-blur-xl shadow-2xl p-6 space-y-5 my-auto">
-      <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-xl bg-sky-500/20 border border-sky-400/30 flex items-center justify-center text-sky-300 shrink-0">
+  <!-- ===================== PANTALLA 1: CONEXIÓN REMOTA ===================== -->
+  <div id="connectScreen" class="connect-screen subtle-scroll">
+    <div class="connect-card">
+      <div class="brand-row">
+        <div class="brand-icon">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
             <circle cx="12" cy="13" r="3"/>
           </svg>
         </div>
         <div>
-          <h1 class="text-lg font-semibold text-white leading-tight">Calco Remoto</h1>
-          <p class="text-xs text-gray-400">Conecta con Lens Cast u otra app de cámara en red</p>
+          <h1 class="brand-title">DeLejitos Calco</h1>
+          <p class="brand-sub">Conecta con Lens Cast u otra app de cámara en red</p>
         </div>
       </div>
 
-      <form id="connectForm" class="space-y-4">
+      <form id="connectForm" style="display:flex;flex-direction:column;gap:14px;">
         <div>
-          <label for="streamUrlInput" class="block text-xs font-medium text-gray-300 mb-1.5">
-            Dirección de la transmisión (URL)
-          </label>
-          <div class="flex items-center gap-2">
+          <label for="streamUrlInput" class="field-label">Dirección de la transmisión (URL)</label>
+          <div class="url-row">
             <input
               id="streamUrlInput"
               type="text"
               inputmode="url"
               autocomplete="off"
-              placeholder="http://192.168.1.50:8080/video"
-              class="flex-1 min-w-0 rounded-xl bg-black/50 border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-sky-400/70 focus:ring-2 focus:ring-sky-400/20"
+              placeholder="http://192.168.1.50:8080/stream"
+              class="text-input"
             />
-            <button
-              type="button"
-              id="openQrBtn"
-              class="shrink-0 h-[42px] px-3 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/45 text-sky-200 flex items-center gap-1.5 text-xs font-medium transition active:scale-95"
-              title="Escanear código QR"
-              aria-label="Escanear código QR"
-            >
+            <button type="button" id="openQrBtn" class="qr-btn" title="Escanear código QR" aria-label="Escanear código QR">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="3" width="6" height="6" rx="1"/>
                 <rect x="15" y="3" width="6" height="6" rx="1"/>
                 <rect x="3" y="15" width="6" height="6" rx="1"/>
-                <path d="M15 15h2v2h-2z"/>
-                <path d="M19 15h2v2h-2z"/>
-                <path d="M15 19h2v2h-2z"/>
-                <path d="M19 19h2v2h-2z"/>
+                <path d="M15 15h2v2h-2zM19 15h2v2h-2zM15 19h2v2h-2zM19 19h2v2h-2z"/>
               </svg>
               <span>QR</span>
             </button>
           </div>
-          <p id="connectError" class="hidden mt-1.5 text-xs text-rose-400"></p>
+          <p id="connectError" class="error-msg hidden"></p>
         </div>
 
         <div>
-          <label class="block text-xs font-medium text-gray-300 mb-1.5">Formato de video</label>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="streamModeGroup">
-            <button type="button" data-mode="auto" class="mode-pill rounded-lg py-2 text-xs font-medium border border-sky-400/60 bg-sky-500/20 text-sky-200 transition">Auto</button>
-            <button type="button" data-mode="mjpeg" class="mode-pill rounded-lg py-2 text-xs font-medium border border-white/10 bg-white/5 text-gray-300 transition">MJPEG</button>
-            <button type="button" data-mode="video" class="mode-pill rounded-lg py-2 text-xs font-medium border border-white/10 bg-white/5 text-gray-300 transition">Video</button>
-            <button type="button" data-mode="iframe" class="mode-pill rounded-lg py-2 text-xs font-medium border border-white/10 bg-white/5 text-gray-300 transition">Página web</button>
+          <label class="field-label">Formato de video</label>
+          <div class="mode-grid" id="streamModeGroup">
+            <button type="button" data-mode="auto" class="mode-pill active">Auto</button>
+            <button type="button" data-mode="mjpeg" class="mode-pill">MJPEG</button>
+            <button type="button" data-mode="video" class="mode-pill">Video</button>
+            <button type="button" data-mode="iframe" class="mode-pill">Página web</button>
           </div>
         </div>
 
-        <button
-          type="submit"
-          class="w-full rounded-xl bg-sky-500 hover:bg-sky-400 active:scale-[0.99] text-slate-950 font-semibold text-sm py-3 transition shadow-lg shadow-sky-500/20"
-        >
-          Conectar y abrir mesa de calco
-        </button>
-
-        <button
-          type="button"
-          id="startDemoBtn"
-          class="w-full rounded-xl bg-white/8 hover:bg-white/12 border border-white/15 text-gray-100 font-medium text-sm py-2.5 transition"
-        >
-          Probar en modo demo
-        </button>
+        <button type="submit" class="btn-primary">Conectar y abrir mesa de calco</button>
+        <button type="button" id="startDemoBtn" class="btn-secondary">Probar en modo demo</button>
       </form>
 
-      <!-- Historial reciente -->
-      <div id="recentContainer" class="hidden space-y-2 pt-1 border-t border-white/10">
-        <div class="flex items-center justify-between">
-          <span class="text-[11px] font-medium uppercase tracking-wider text-gray-400">Direcciones recientes</span>
-          <button type="button" id="clearHistoryBtn" class="text-[11px] text-gray-400 hover:text-gray-200">Limpiar</button>
+      <div id="recentContainer" class="recent-wrap hidden">
+        <div class="recent-head">
+          <span class="recent-title">Direcciones recientes</span>
+          <button type="button" id="clearHistoryBtn" class="link-btn">Limpiar</button>
         </div>
-        <div id="recentList" class="space-y-1.5"></div>
-      </div>
-
-      <!-- Transparencia sobre funciones remotas vs locales -->
-      <div class="rounded-xl bg-black/35 border border-white/8 p-3 space-y-1.5 text-[11px] leading-relaxed text-gray-400">
-        <p class="font-medium text-gray-200">Funciones adaptadas para uso remoto</p>
-        <p>
-          <span class="text-emerald-300 font-medium">Activas localmente:</span> elegir imagen, bloqueo táctil, girar 90°, espejo, parpadeo, cuadrícula cuadrada (2–12), centrar, captura, filtros, negativo, sensibilidad, botón <em>Ver dibujo</em>, opacidad <em>Calco</em>, zoom conjunto <em>Vista</em> y flechas de desplazamiento.
-        </p>
-        <p>
-          <span class="text-amber-300 font-medium">Omitidas (solo hardware remoto):</span> nivel 0°/90°, zoom nativo de lente, exposición y distancia de enfoque.
-        </p>
+        <div id="recentList" class="recent-list"></div>
       </div>
     </div>
   </div>
 
   <!-- Modal: Lector QR -->
-  <div id="qrModal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-    <div class="w-full max-w-sm rounded-2xl border border-white/15 bg-[#151a21] shadow-2xl overflow-hidden">
-      <div class="flex items-center justify-between px-4 py-3 border-b border-white/10">
-        <h2 class="text-sm font-semibold text-white">Escanear código QR</h2>
-        <button type="button" id="closeQrBtn" class="w-8 h-8 rounded-lg hover:bg-white/10 flex items-center justify-center text-gray-300" aria-label="Cerrar lector QR">
+  <div id="qrModal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:360px;">
+      <div class="modal-header">
+        <h2>Escanear código QR</h2>
+        <button type="button" id="closeQrBtn" class="icon-close" aria-label="Cerrar lector QR">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"/>
-            <line x1="6" y1="6" x2="18" y2="18"/>
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
           </svg>
         </button>
       </div>
-      <div class="p-4 space-y-3">
-        <div class="relative w-full aspect-square rounded-xl overflow-hidden bg-black border border-white/10 flex items-center justify-center">
-          <video id="qrVideo" playsinline autoplay muted class="w-full h-full object-cover"></video>
+      <div class="modal-body" style="gap:12px;">
+        <div class="qr-viewport">
+          <video id="qrVideo" playsinline autoplay muted></video>
           <canvas id="qrCanvas" class="hidden"></canvas>
-          <div class="pointer-events-none absolute inset-8 rounded-xl border-2 border-sky-400/80 shadow-[0_0_0_9999px_rgba(0,0,0,0.45)]"></div>
-          <p id="qrStatus" class="absolute bottom-2 left-2 right-2 text-center text-[11px] text-gray-100 bg-black/65 rounded-lg px-2 py-1">Apunta al código QR de Lens Cast</p>
+          <div class="qr-frame"></div>
+          <p id="qrStatus" class="qr-status">Apunta al código QR de Lens Cast</p>
         </div>
-        <button type="button" id="qrFileBtn" class="w-full rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 py-2.5 text-xs font-medium text-white transition">
+        <button type="button" id="qrFileBtn" class="btn-secondary" style="font-size:12px;">
           Escanear desde una foto / captura
         </button>
         <input id="qrFileInput" type="file" accept="image/*" class="hidden" />
@@ -263,43 +980,36 @@
   </div>
 
   <!-- ===================== PANTALLA 2: MESA DE CALCO ===================== -->
-  <div id="appScreen" class="hidden fixed inset-0 w-full h-full overflow-hidden bg-black">
+  <div id="appScreen" class="app-screen hidden">
 
-    <!-- Contenedor conjunto "Vista" (escala y mueve cámara + imagen juntas) -->
-    <div id="vistaContainer" class="absolute inset-0 w-full h-full origin-center will-change-transform">
-
-      <!-- Capa 1: Stream remoto o fondo demo -->
-      <div id="cameraLayer" class="absolute inset-0 w-full h-full bg-[#0a0a0c] flex items-center justify-center overflow-hidden">
-        <!-- MJPEG / Imagen continua -->
-        <img id="remoteImg" alt="Transmisión remota" class="hidden w-full h-full object-contain pointer-events-none select-none" />
-        <!-- Video HTML5 -->
-        <video id="remoteVideo" autoplay playsinline muted class="hidden w-full h-full object-contain pointer-events-none select-none"></video>
-        <!-- Página web embebida (para LensCast Browser Source / Web UI) -->
-        <iframe id="remoteIframe" class="hidden w-full h-full border-0 bg-black pointer-events-none select-none" allow="autoplay; camera; fullscreen"></iframe>
-        <!-- Fondo de demostración (canvas) -->
-        <canvas id="demoBgCanvas" class="hidden w-full h-full object-cover pointer-events-none select-none"></canvas>
+    <!-- Contenedor conjunto "Vista" (cámara + imagen de calco + cuadrícula escalan y se mueven juntas) -->
+    <div id="vistaContainer" class="vista-container">
+      <div id="cameraLayer" class="camera-layer">
+        <img id="remoteImg" alt="Transmisión remota" class="camera-media hidden" />
+        <video id="remoteVideo" autoplay playsinline muted class="camera-media hidden"></video>
+        <iframe id="remoteIframe" class="camera-media hidden" allow="autoplay; camera; fullscreen"></iframe>
+        <canvas id="demoBgCanvas" class="demo-bg-canvas hidden"></canvas>
       </div>
 
-      <!-- Capa 2: Imagen de calco (independiente para alinear sobre el papel) -->
-      <div id="traceStage" class="absolute inset-0 w-full h-full overflow-hidden pointer-events-auto">
-        <canvas id="traceCanvas" class="absolute top-1/2 left-1/2 origin-center will-change-transform pointer-events-none select-none"></canvas>
+      <div id="traceStage" class="trace-stage">
+        <canvas id="traceCanvas" class="trace-canvas"></canvas>
       </div>
 
+      <!-- La cuadrícula ahora vive dentro de vistaContainer para coincidir siempre con el papel -->
+      <canvas id="gridCanvas" class="grid-canvas"></canvas>
     </div>
 
-    <!-- Capa 3: Cuadrícula perfecta (cuadrados exactos cubriendo toda la pantalla) -->
-    <canvas id="gridCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-10"></canvas>
-
-    <!-- Aviso si la transmisión remota no responde -->
-    <div id="streamBanner" class="hidden absolute top-20 left-1/2 -translate-x-1/2 z-30 max-w-[90vw] sm:max-w-md rounded-xl border border-amber-400/35 bg-[#1b160d]/92 backdrop-blur-md px-3.5 py-2.5 text-xs text-amber-100 shadow-xl flex items-center gap-3">
-      <span id="streamBannerText" class="leading-snug flex-1">Esperando señal de la dirección ingresada...</span>
-      <button type="button" id="bannerIframeBtn" class="shrink-0 rounded-lg bg-sky-400/20 hover:bg-sky-400/30 text-sky-200 px-2.5 py-1 font-medium transition">Modo web</button>
-      <button type="button" id="bannerDemoBtn" class="shrink-0 rounded-lg bg-amber-400/20 hover:bg-amber-400/30 text-amber-200 px-2.5 py-1 font-medium transition">Usar demo</button>
+    <!-- Aviso de conexión -->
+    <div id="streamBanner" class="stream-banner hidden">
+      <span id="streamBannerText" style="flex:1;min-width:160px;line-height:1.35;">Conectando...</span>
+      <button type="button" id="bannerRetryBtn" class="banner-btn banner-btn-sky hidden">Reintentar</button>
+      <button type="button" id="bannerIframeBtn" class="banner-btn banner-btn-sky">Modo web</button>
+      <button type="button" id="bannerDemoBtn" class="banner-btn banner-btn-amber">Usar demo</button>
     </div>
 
-    <!-- Barra superior estilo cápsula translúcida (como la referencia) -->
-    <header class="absolute top-3 left-2 right-2 z-30 flex justify-center pointer-events-none">
-      <nav aria-label="Herramientas principales" class="pointer-events-auto flex items-center w-full max-w-xl px-1.5 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/25 shadow-xl gap-0.5">
+    <!-- Barra superior -->
+    <header class="toolbar-wrap">
+      <nav aria-label="Herramientas principales" class="toolbar">
         <!-- 1. Escoger imagen -->
         <button type="button" id="btnPickImage" class="toolbar-btn" title="Escoger imagen para calcar" aria-label="Escoger imagen">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -311,8 +1021,8 @@
 
         <div class="toolbar-divider"></div>
 
-        <!-- 2. Bloquear pantalla -->
-        <button type="button" id="btnLock" class="toolbar-btn" title="Bloquear posición de la imagen" aria-label="Bloquear pantalla">
+        <!-- 2. Bloquear pantalla (bloquea todo lo que mueva la alineación) -->
+        <button type="button" id="btnLock" class="toolbar-btn" title="Bloquear alineación" aria-label="Bloquear pantalla">
           <svg id="iconLockOpen" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
             <rect x="4" y="11" width="16" height="10" rx="2"/>
             <path d="M8 11V7a4 4 0 0 1 7.6-1.7"/>
@@ -346,7 +1056,7 @@
 
         <div class="toolbar-divider"></div>
 
-        <!-- 5. Intermitente (parpadeo) -->
+        <!-- 5. Intermitente -->
         <button type="button" id="btnBlink" class="toolbar-btn" title="Intermitente (parpadear imagen)" aria-label="Intermitente">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
             <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
@@ -359,10 +1069,7 @@
         <button type="button" id="btnGrid" class="toolbar-btn" title="Mostrar u ocultar cuadrícula cuadrada" aria-label="Cuadrícula">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="3" width="18" height="18" rx="2"/>
-            <path d="M3 9h18"/>
-            <path d="M3 15h18"/>
-            <path d="M9 3v18"/>
-            <path d="M15 3v18"/>
+            <path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>
           </svg>
         </button>
 
@@ -372,17 +1079,15 @@
         <button type="button" id="btnCenter" class="toolbar-btn" title="Centrar imagen" aria-label="Centrar imagen">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="6"/>
-            <line x1="12" y1="2" x2="12" y2="6"/>
-            <line x1="12" y1="18" x2="12" y2="22"/>
-            <line x1="2" y1="12" x2="6" y2="12"/>
-            <line x1="18" y1="12" x2="22" y2="12"/>
+            <line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/>
+            <line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/>
             <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
           </svg>
         </button>
 
         <div class="toolbar-divider"></div>
 
-        <!-- 8. Captura de pantalla -->
+        <!-- 8. Captura -->
         <button type="button" id="btnCapture" class="toolbar-btn" title="Tomar captura de pantalla" aria-label="Tomar captura">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
@@ -403,105 +1108,81 @@
       </nav>
     </header>
 
-    <!-- Botón flotante arrastrable verticalmente: "Ver dibujo" -->
+    <!-- Botón flotante arrastrable "Ver dibujo" (mantener presionado o toque corto) -->
     <button
       type="button"
       id="peekBtn"
-      class="absolute left-3 z-30 rounded-xl bg-black/60 hover:bg-black/75 border border-white/25 backdrop-blur-md px-4 py-2.5 text-sm font-medium text-white shadow-xl cursor-grab active:cursor-grabbing touch-none flex items-center gap-2 transition-colors"
-      style="top: 38%;"
-      title="Mantén presionado o toca para ver tu dibujo sin el calco. Arrastra arriba o abajo para reubicar."
+      class="peek-btn"
+      title="Mantén presionado para ver tu dibujo, toca para alternar, o arrastra arriba/abajo para reubicar."
     >
-      <span id="peekDot" class="w-2 h-2 rounded-full bg-white/40 transition-colors"></span>
+      <span id="peekDot" class="peek-dot"></span>
       <span id="peekLabel">Ver dibujo</span>
     </button>
 
     <!-- Menú desplegable inferior -->
-    <div id="bottomDrawerWrap" class="absolute bottom-0 left-0 right-0 z-30 flex flex-col items-center pointer-events-none transition-transform duration-200 ease-out">
-      <!-- Pestaña flecha abrir/esconder -->
-      <button
-        type="button"
-        id="drawerToggleBtn"
-        class="pointer-events-auto mb-1.5 w-20 h-8 rounded-lg bg-black/65 hover:bg-black/80 border border-white/20 backdrop-blur-md flex items-center justify-center text-white shadow-lg cursor-pointer transition"
-        aria-label="Abrir o esconder controles inferiores"
-        title="Abrir o esconder menú"
-      >
-        <svg id="drawerArrow" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" class="transition-transform duration-200">
+    <div id="bottomDrawerWrap" class="drawer-wrap">
+      <button type="button" id="drawerToggleBtn" class="drawer-toggle" aria-label="Abrir o esconder controles inferiores">
+        <svg id="drawerArrow" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
           <path d="M7 10l5 6 5-6z"/>
         </svg>
       </button>
 
-      <!-- Cuerpo del menú desplegable -->
-      <div id="bottomDrawerPanel" class="pointer-events-auto w-full max-w-xl bg-black/68 backdrop-blur-xl border-t sm:border-x border-white/15 sm:rounded-t-2xl px-4 pt-4 pb-3 space-y-3.5 shadow-2xl">
-        <!-- Fila 1: Calco (Opacidad) -->
-        <div class="flex items-center gap-3">
-          <span class="w-16 text-sm font-medium text-gray-100 shrink-0">Calco</span>
-          <input id="sliderOpacity" type="range" min="0" max="100" value="50" class="calco-slider flex-1" />
-          <span id="valOpacity" class="w-12 text-right text-sm text-gray-200 tabular-nums shrink-0">50 %</span>
+      <div id="bottomDrawerPanel" class="drawer-panel">
+        <div class="slider-row">
+          <span class="slider-label">Calco</span>
+          <input id="sliderOpacity" type="range" min="0" max="100" value="50" class="calco-slider" />
+          <span id="valOpacity" class="slider-val">50 %</span>
         </div>
 
-        <!-- Fila 2: Vista (Zoom conjunto imagen + cámara) -->
-        <div class="flex items-center gap-3">
-          <span class="w-16 text-sm font-medium text-gray-100 shrink-0">Vista</span>
-          <input id="sliderVista" type="range" min="100" max="400" step="5" value="100" class="calco-slider flex-1" />
-          <span id="valVista" class="w-12 text-right text-sm text-gray-200 tabular-nums shrink-0">1.0×</span>
+        <div id="vistaRow" class="slider-row">
+          <span class="slider-label">Vista</span>
+          <input id="sliderVista" type="range" min="100" max="400" step="5" value="100" class="calco-slider" />
+          <span id="valVista" class="slider-val">1.0×</span>
         </div>
 
-        <!-- Fila 3: Flechas de colores para mover la Vista (izquierda, arriba, abajo, derecha) -->
-        <div class="flex items-center gap-2.5 pt-0.5">
-          <button type="button" id="panLeft" class="dpad-btn" style="background-color: #f59e0b;" title="Mover vista a la izquierda" aria-label="Izquierda">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M13 5l-7 7 7 7v-4h6v-6h-6V5z"/>
-            </svg>
+        <div id="dpadRow" class="dpad-row">
+          <button type="button" id="panLeft" class="dpad-btn" style="background-color:#f59e0b;" title="Mover vista a la izquierda" aria-label="Izquierda">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M13 5l-7 7 7 7v-4h6v-6h-6V5z"/></svg>
           </button>
-          <button type="button" id="panUp" class="dpad-btn" style="background-color: #4d9a08;" title="Mover vista arriba" aria-label="Arriba">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M5 11l7-7 7 7h-4v6H9v-6H5z"/>
-            </svg>
+          <button type="button" id="panUp" class="dpad-btn" style="background-color:#4d9a08;" title="Mover vista arriba" aria-label="Arriba">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M5 11l7-7 7 7h-4v6H9v-6H5z"/></svg>
           </button>
-          <button type="button" id="panDown" class="dpad-btn" style="background-color: #c92a00;" title="Mover vista abajo" aria-label="Abajo">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M19 13l-7 7-7-7h4V7h6v6h4z"/>
-            </svg>
+          <button type="button" id="panDown" class="dpad-btn" style="background-color:#c92a00;" title="Mover vista abajo" aria-label="Abajo">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13l-7 7-7-7h4V7h6v6h4z"/></svg>
           </button>
-          <button type="button" id="panRight" class="dpad-btn" style="background-color: #0077e6;" title="Mover vista a la derecha" aria-label="Derecha">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M11 19l7-7-7-7v4H5v6h6v4z"/>
-            </svg>
+          <button type="button" id="panRight" class="dpad-btn" style="background-color:#0077e6;" title="Mover vista a la derecha" aria-label="Derecha">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M11 19l7-7-7-7v4H5v6h6v4z"/></svg>
           </button>
         </div>
 
-        <!-- Barra de estado inferior -->
-        <div class="flex items-center justify-between text-[11px] pt-0.5 text-gray-300">
-          <span id="connectionBadge" class="truncate max-w-[45%] flex items-center gap-1.5">
-            <span id="connDot" class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
-            <span id="connLabel" class="truncate">Modo demo</span>
+        <div class="status-bar">
+          <span class="conn-badge">
+            <span id="connDot" class="conn-dot"></span>
+            <span id="connLabel" class="conn-text">Modo demo</span>
           </span>
-          <span id="statusMsg" class="text-sky-300 truncate max-w-[53%] text-right">Listo para calcar</span>
+          <span id="statusMsg" class="status-text">Listo para calcar</span>
         </div>
       </div>
     </div>
 
-    <!-- Modal / Panel de Configuraciones -->
-    <div id="settingsModal" class="hidden fixed inset-0 z-40 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
-      <div class="w-full max-w-md max-h-[88vh] flex flex-col rounded-2xl border border-white/15 bg-[#151920]/96 text-gray-100 shadow-2xl overflow-hidden">
-        <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/10">
-          <h2 class="text-base font-semibold text-white">Configuraciones</h2>
-          <button type="button" id="closeSettingsBtn" class="w-8 h-8 rounded-lg hover:bg-white/10 flex items-center justify-center text-gray-300" aria-label="Cerrar configuraciones">
+    <!-- Modal de Configuraciones -->
+    <div id="settingsModal" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2>Configuraciones</h2>
+          <button type="button" id="closeSettingsBtn" class="icon-close" aria-label="Cerrar configuraciones">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="18" y1="6" x2="6" y2="18"/>
-              <line x1="6" y1="6" x2="18" y2="18"/>
+              <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
             </svg>
           </button>
         </div>
 
-        <div class="overflow-y-auto subtle-scroll px-5 py-4 space-y-5 text-sm">
-          <!-- Sección: Imagen y filtro -->
-          <section class="space-y-3">
-            <h3 class="text-xs font-semibold uppercase tracking-wider text-sky-300">Imagen de calco</h3>
-
+        <div class="modal-body subtle-scroll">
+          <section class="settings-section">
+            <h3 class="settings-heading">Imagen de calco</h3>
             <div>
-              <label for="filterSelect" class="block text-xs text-gray-300 mb-1.5">Filtro aplicado a la imagen</label>
-              <select id="filterSelect" class="w-full rounded-xl bg-black/50 border border-white/15 px-3 py-2 text-sm text-white focus:outline-none focus:border-sky-400">
+              <label for="filterSelect" class="field-label">Filtro aplicado a la imagen</label>
+              <select id="filterSelect" class="select-input">
                 <option value="none">Normal (original)</option>
                 <option value="grayscale">Escala de grises</option>
                 <option value="contrast">Alto contraste</option>
@@ -510,146 +1191,138 @@
               </select>
             </div>
 
-            <label class="flex items-center justify-between cursor-pointer py-1">
-              <span class="text-gray-200">Negativo (invertir colores)</span>
-              <input id="toggleNegative" type="checkbox" class="sr-only peer" />
-              <div class="w-11 h-6 bg-white/15 rounded-full peer peer-checked:bg-sky-400 relative transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5"></div>
+            <label class="switch-row">
+              <span>Negativo (invertir colores)</span>
+              <span class="switch"><input id="toggleNegative" type="checkbox" /><span class="switch-track"></span></span>
             </label>
 
             <div>
-              <div class="flex items-center justify-between mb-1">
-                <span class="text-xs text-gray-300">Umbral de sensibilidad</span>
-                <span id="valThreshold" class="text-xs text-sky-200 tabular-nums">50 %</span>
+              <div class="setting-meta">
+                <span>Umbral de sensibilidad</span>
+                <span id="valThreshold" class="setting-val">50 %</span>
               </div>
               <input id="sliderThreshold" type="range" min="1" max="100" value="50" class="calco-slider" />
             </div>
 
             <div>
-              <div class="flex items-center justify-between mb-1">
-                <span class="text-xs text-gray-300">Intervalo de parpadeo</span>
-                <span id="valBlinkInterval" class="text-xs text-sky-200 tabular-nums">0.8 s</span>
+              <div class="setting-meta">
+                <span>Intervalo de parpadeo</span>
+                <span id="valBlinkInterval" class="setting-val">0.8 s</span>
               </div>
               <input id="sliderBlinkInterval" type="range" min="0.2" max="5.0" step="0.1" value="0.8" class="calco-slider" />
             </div>
           </section>
 
-          <!-- Sección: Cuadrícula -->
-          <section class="space-y-3 pt-3 border-t border-white/10">
-            <h3 class="text-xs font-semibold uppercase tracking-wider text-sky-300">Cuadrícula cuadrada</h3>
-
+          <section class="settings-section">
+            <h3 class="settings-heading">Cuadrícula cuadrada</h3>
             <div>
-              <div class="flex items-center justify-between mb-1">
-                <span class="text-xs text-gray-300">Cuadros a lo ancho (horizontal)</span>
-                <span id="valGridCols" class="text-xs text-sky-200 tabular-nums">5</span>
+              <div class="setting-meta">
+                <span>Cuadros a lo ancho (horizontal)</span>
+                <span id="valGridCols" class="setting-val">5</span>
               </div>
               <input id="sliderGridCols" type="range" min="2" max="12" step="1" value="5" class="calco-slider" />
-              <div class="flex justify-between text-[10px] text-gray-500 mt-1">
-                <span>2</span><span>4</span><span>6</span><span>8</span><span>10</span><span>12</span>
-              </div>
+              <div class="scale-ticks"><span>2</span><span>4</span><span>6</span><span>8</span><span>10</span><span>12</span></div>
             </div>
 
             <div>
-              <div class="flex items-center justify-between mb-1">
-                <span class="text-xs text-gray-300">Grosor de las líneas</span>
-                <span id="valGridWidth" class="text-xs text-sky-200 tabular-nums">1.5 px</span>
+              <div class="setting-meta">
+                <span>Grosor de las líneas</span>
+                <span id="valGridWidth" class="setting-val">1.5 px</span>
               </div>
               <input id="sliderGridWidth" type="range" min="0.5" max="5" step="0.5" value="1.5" class="calco-slider" />
             </div>
 
             <div>
-              <div class="flex items-center justify-between mb-1">
-                <span class="text-xs text-gray-300">Opacidad de las cuadrículas</span>
-                <span id="valGridOpacity" class="text-xs text-sky-200 tabular-nums">60 %</span>
+              <div class="setting-meta">
+                <span>Opacidad de las cuadrículas</span>
+                <span id="valGridOpacity" class="setting-val">60 %</span>
               </div>
               <input id="sliderGridOpacity" type="range" min="5" max="100" step="5" value="60" class="calco-slider" />
             </div>
 
-            <label class="flex items-center justify-between cursor-pointer py-1">
-              <span class="text-gray-200">Líneas diagonales</span>
-              <input id="toggleDiagonals" type="checkbox" class="sr-only peer" />
-              <div class="w-11 h-6 bg-white/15 rounded-full peer peer-checked:bg-sky-400 relative transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5"></div>
+            <label class="switch-row">
+              <span>Líneas diagonales</span>
+              <span class="switch"><input id="toggleDiagonals" type="checkbox" /><span class="switch-track"></span></span>
             </label>
 
-            <label class="flex items-center justify-between cursor-pointer py-1">
-              <span class="text-gray-200">Cruz central</span>
-              <input id="toggleCenterCross" type="checkbox" class="sr-only peer" />
-              <div class="w-11 h-6 bg-white/15 rounded-full peer peer-checked:bg-sky-400 relative transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5"></div>
+            <label class="switch-row">
+              <span>Cruz central</span>
+              <span class="switch"><input id="toggleCenterCross" type="checkbox" /><span class="switch-track"></span></span>
             </label>
           </section>
 
-          <!-- Sección: Conexión remota -->
-          <section class="space-y-2.5 pt-3 border-t border-white/10">
-            <h3 class="text-xs font-semibold uppercase tracking-wider text-sky-300">Conexión Lens Cast</h3>
-            <p id="settingsStreamInfo" class="text-xs text-gray-400 break-all">Modo demostración activo</p>
-            <div class="flex gap-2">
-              <button type="button" id="btnReconnectScreen" class="flex-1 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 py-2 text-xs font-medium text-white transition">
-                Cambiar dirección
-              </button>
-              <button type="button" id="btnResetVista" class="flex-1 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 py-2 text-xs font-medium text-white transition">
-                Restablecer Vista
-              </button>
+          <section class="settings-section">
+            <h3 class="settings-heading">Conexión Lens Cast</h3>
+            <p id="settingsStreamInfo" style="margin:0;font-size:12px;color:#9ca3af;word-break:break-all;">Modo demostración activo</p>
+            <div class="settings-actions">
+              <button type="button" id="btnReconnectScreen" class="btn-small">Cambiar dirección</button>
+              <button type="button" id="btnResetVista" class="btn-small">Restablecer Vista</button>
             </div>
           </section>
         </div>
       </div>
     </div>
 
-    <!-- Toast rápido -->
-    <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 rounded-full bg-black/82 border border-white/20 backdrop-blur-md px-4 py-1.5 text-xs font-medium text-white shadow-xl pointer-events-none"></div>
-
+    <div id="toast" class="toast hidden"></div>
   </div>
 
   <script>
     (function () {
       'use strict';
 
+      const STORAGE_RECENT = 'calco_remoto_recent_urls';
+      const STORAGE_SETTINGS = 'calco_remoto_settings_v1';
+      const CONNECT_TIMEOUT_MS = 10000;
+
       // -------------------- Estado global --------------------
       const state = {
         connected: false,
         demoMode: false,
         streamUrl: '',
-        streamMode: 'auto', // 'auto' | 'mjpeg' | 'video'
+        streamMode: 'auto',
 
         // Controles superiores
         locked: false,
-        rotation: 0, // 0, 90, 180, 270
+        rotation: 0,
         mirrored: false,
         blinking: false,
         blinkVisible: true,
         gridVisible: false,
 
         // Controles inferiores
-        opacity: 0.5, // Calco 0..1
-        vistaZoom: 1.0, // Vista 1.0..4.0
-        vistaX: 0, // px
-        vistaY: 0, // px
+        opacity: 0.5,
+        vistaZoom: 1.0,
+        vistaX: 0,
+        vistaY: 0,
         drawerOpen: true,
 
-        // Transformación de la imagen de calco (independiente de la cámara)
+        // Transformación de la imagen de calco
         imgX: 0,
         imgY: 0,
         imgScale: 1.0,
 
-        // Ver dibujo (temporal)
+        // Ver dibujo
         peeking: false,
+        peekTop: null,
 
-        // Configuraciones
-        filter: 'none', // 'none' | 'grayscale' | 'contrast' | 'edges' | 'threshold'
+        // Configuraciones persistentes
+        filter: 'none',
         negative: false,
-        threshold: 50, // 1..100
-        blinkInterval: 0.8, // 0.2..5.0 s
-        gridCols: 5, // 2..12
-        gridWidth: 1.5, // 0.5..5 px
-        gridOpacity: 0.6, // 0.05..1
+        threshold: 50,
+        blinkInterval: 0.8,
+        gridCols: 5,
+        gridWidth: 1.5,
+        gridOpacity: 0.6,
         diagonals: false,
         centerCross: false
       };
 
-      let sourceImage = null; // HTMLImageElement o HTMLCanvasElement con la imagen original
+      let sourceImage = null;
       let blinkTimer = null;
       let statusTimer = null;
       let toastTimer = null;
-      let demoAnimFrame = null;
+      let connectTimeoutTimer = null;
+      let wakeLockSentinel = null;
 
       // -------------------- Referencias DOM --------------------
       const connectScreen = document.getElementById('connectScreen');
@@ -672,6 +1345,7 @@
       const gridCanvas = document.getElementById('gridCanvas');
       const streamBanner = document.getElementById('streamBanner');
       const streamBannerText = document.getElementById('streamBannerText');
+      const bannerRetryBtn = document.getElementById('bannerRetryBtn');
       const bannerIframeBtn = document.getElementById('bannerIframeBtn');
       const bannerDemoBtn = document.getElementById('bannerDemoBtn');
 
@@ -689,7 +1363,6 @@
       const btnSettings = document.getElementById('btnSettings');
 
       const peekBtn = document.getElementById('peekBtn');
-      const peekDot = document.getElementById('peekDot');
       const peekLabel = document.getElementById('peekLabel');
 
       const bottomDrawerWrap = document.getElementById('bottomDrawerWrap');
@@ -699,8 +1372,10 @@
 
       const sliderOpacity = document.getElementById('sliderOpacity');
       const valOpacity = document.getElementById('valOpacity');
+      const vistaRow = document.getElementById('vistaRow');
       const sliderVista = document.getElementById('sliderVista');
       const valVista = document.getElementById('valVista');
+      const dpadRow = document.getElementById('dpadRow');
 
       const panLeft = document.getElementById('panLeft');
       const panUp = document.getElementById('panUp');
@@ -732,28 +1407,131 @@
       const btnResetVista = document.getElementById('btnResetVista');
       const toast = document.getElementById('toast');
 
-      // -------------------- Almacenamiento seguro --------------------
-      const STORAGE_KEY = 'calco_remoto_recent_urls';
+      // -------------------- Wake Lock (mantener pantalla encendida) --------------------
+      async function requestWakeLock() {
+        if (!('wakeLock' in navigator) || !state.connected) return;
+        try {
+          if (wakeLockSentinel && !wakeLockSentinel.released) return;
+          wakeLockSentinel = await navigator.wakeLock.request('screen');
+          wakeLockSentinel.addEventListener('release', () => {
+            wakeLockSentinel = null;
+          });
+        } catch (err) {
+          wakeLockSentinel = null;
+        }
+      }
+
+      function releaseWakeLock() {
+        if (wakeLockSentinel) {
+          try { wakeLockSentinel.release(); } catch (err) {}
+          wakeLockSentinel = null;
+        }
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && state.connected) {
+          requestWakeLock();
+        }
+      });
+
+      // -------------------- Persistencia en localStorage --------------------
+      function saveSettings() {
+        try {
+          const payload = {
+            streamMode: state.streamMode,
+            opacity: state.opacity,
+            gridVisible: state.gridVisible,
+            drawerOpen: state.drawerOpen,
+            peekTop: state.peekTop,
+            filter: state.filter,
+            negative: state.negative,
+            threshold: state.threshold,
+            blinkInterval: state.blinkInterval,
+            gridCols: state.gridCols,
+            gridWidth: state.gridWidth,
+            gridOpacity: state.gridOpacity,
+            diagonals: state.diagonals,
+            centerCross: state.centerCross
+          };
+          localStorage.setItem(STORAGE_SETTINGS, JSON.stringify(payload));
+        } catch (e) {}
+      }
+
+      function loadSettings() {
+        try {
+          const raw = localStorage.getItem(STORAGE_SETTINGS);
+          if (!raw) return;
+          const p = JSON.parse(raw);
+          if (!p || typeof p !== 'object') return;
+          if (typeof p.streamMode === 'string') state.streamMode = p.streamMode;
+          if (typeof p.opacity === 'number') state.opacity = Math.max(0, Math.min(1, p.opacity));
+          if (typeof p.gridVisible === 'boolean') state.gridVisible = p.gridVisible;
+          if (typeof p.drawerOpen === 'boolean') state.drawerOpen = p.drawerOpen;
+          if (typeof p.peekTop === 'number') state.peekTop = p.peekTop;
+          if (typeof p.filter === 'string') state.filter = p.filter;
+          if (typeof p.negative === 'boolean') state.negative = p.negative;
+          if (typeof p.threshold === 'number') state.threshold = Math.max(1, Math.min(100, p.threshold));
+          if (typeof p.blinkInterval === 'number') state.blinkInterval = Math.max(0.2, Math.min(5, p.blinkInterval));
+          if (typeof p.gridCols === 'number') state.gridCols = Math.max(2, Math.min(12, Math.round(p.gridCols)));
+          if (typeof p.gridWidth === 'number') state.gridWidth = Math.max(0.5, Math.min(5, p.gridWidth));
+          if (typeof p.gridOpacity === 'number') state.gridOpacity = Math.max(0.05, Math.min(1, p.gridOpacity));
+          if (typeof p.diagonals === 'boolean') state.diagonals = p.diagonals;
+          if (typeof p.centerCross === 'boolean') state.centerCross = p.centerCross;
+        } catch (e) {}
+      }
+
+      function syncControlsFromState() {
+        const opPct = Math.round(state.opacity * 100);
+        sliderOpacity.value = opPct;
+        valOpacity.textContent = opPct + ' %';
+
+        filterSelect.value = state.filter;
+        toggleNegative.checked = state.negative;
+        sliderThreshold.value = state.threshold;
+        valThreshold.textContent = state.threshold + ' %';
+        sliderBlinkInterval.value = state.blinkInterval;
+        valBlinkInterval.textContent = state.blinkInterval.toFixed(1) + ' s';
+
+        sliderGridCols.value = state.gridCols;
+        valGridCols.textContent = String(state.gridCols);
+        sliderGridWidth.value = state.gridWidth;
+        valGridWidth.textContent = state.gridWidth.toFixed(1) + ' px';
+        const gOpPct = Math.round(state.gridOpacity * 100);
+        sliderGridOpacity.value = gOpPct;
+        valGridOpacity.textContent = gOpPct + ' %';
+        toggleDiagonals.checked = state.diagonals;
+        toggleCenterCross.checked = state.centerCross;
+
+        btnGrid.classList.toggle('active', state.gridVisible);
+
+        if (state.peekTop !== null) {
+          const clamped = Math.max(64, Math.min(Math.max(64, window.innerHeight - 100), state.peekTop));
+          peekBtn.style.top = clamped + 'px';
+        }
+
+        selectedMode = state.streamMode || 'auto';
+        document.querySelectorAll('.mode-pill').forEach(b => {
+          b.classList.toggle('active', b.dataset.mode === selectedMode);
+        });
+      }
+
+      // -------------------- Historial reciente --------------------
       function loadRecentUrls() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
+          const raw = localStorage.getItem(STORAGE_RECENT);
           const arr = raw ? JSON.parse(raw) : [];
           return Array.isArray(arr) ? arr.slice(0, 5) : [];
-        } catch (e) {
-          return [];
-        }
+        } catch (e) { return []; }
       }
       function saveRecentUrl(url) {
         try {
           const list = loadRecentUrls().filter(u => u !== url);
           list.unshift(url);
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 5)));
+          localStorage.setItem(STORAGE_RECENT, JSON.stringify(list.slice(0, 5)));
         } catch (e) {}
       }
       function clearRecentUrls() {
-        try {
-          localStorage.removeItem(STORAGE_KEY);
-        } catch (e) {}
+        try { localStorage.removeItem(STORAGE_RECENT); } catch (e) {}
         renderRecentUrls();
       }
       function renderRecentUrls() {
@@ -767,7 +1545,7 @@
         list.forEach(url => {
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'w-full text-left px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-gray-200 truncate transition';
+          btn.className = 'recent-item';
           btn.textContent = url;
           btn.addEventListener('click', () => {
             streamUrlInput.value = url;
@@ -778,12 +1556,16 @@
       }
 
       // -------------------- Utilidades UI --------------------
+      function setConnDot(color) {
+        connDot.className = 'conn-dot' + (color ? ' ' + color : '');
+      }
+
       function showStatus(text) {
         statusMsg.textContent = text;
         clearTimeout(statusTimer);
         statusTimer = setTimeout(() => {
           if (state.locked) {
-            statusMsg.textContent = 'Imagen bloqueada';
+            statusMsg.textContent = 'Todo bloqueado';
           } else if (state.peeking) {
             statusMsg.textContent = 'Mostrando dibujo';
           } else {
@@ -798,10 +1580,33 @@
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => {
           toast.classList.add('hidden');
-        }, 2100);
+        }, 2200);
       }
 
-      // -------------------- Imagen y fondo de demostración --------------------
+      // Estado visual del candado (bloquea imagen, Vista, flechas, girar, espejo, centrar)
+      function applyLockUI() {
+        btnLock.classList.toggle('active-lock', state.locked);
+        iconLockOpen.classList.toggle('hidden', state.locked);
+        iconLockClosed.classList.toggle('hidden', !state.locked);
+
+        btnRotate.classList.toggle('lock-disabled', state.locked);
+        btnMirror.classList.toggle('lock-disabled', state.locked);
+        btnCenter.classList.toggle('lock-disabled', state.locked);
+        vistaRow.classList.toggle('lock-disabled', state.locked);
+        dpadRow.classList.toggle('lock-disabled', state.locked);
+        sliderVista.disabled = state.locked;
+      }
+
+      function guardLocked(actionName) {
+        if (state.locked) {
+          showToast('Pantalla bloqueada');
+          showStatus('Desbloquea el candado para ' + actionName);
+          return true;
+        }
+        return false;
+      }
+
+      // -------------------- Imagen y fondo demo --------------------
       function createSampleTraceCanvas() {
         const c = document.createElement('canvas');
         c.width = 720;
@@ -810,17 +1615,14 @@
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(0, 0, c.width, c.height);
 
-        // Retrato estilizado / boceto limpio para probar calco, filtros, negativo y bordes
         ctx.save();
         ctx.translate(360, 480);
 
-        // Cabello / silueta suave
         ctx.fillStyle = '#262b33';
         ctx.beginPath();
         ctx.ellipse(0, -85, 225, 275, 0, 0, Math.PI * 2);
         ctx.fill();
 
-        // Hombros y cuello
         ctx.fillStyle = '#f2dcd2';
         ctx.strokeStyle = '#1d2228';
         ctx.lineWidth = 6;
@@ -835,7 +1637,6 @@
         ctx.fill();
         ctx.stroke();
 
-        // Rostro
         ctx.fillStyle = '#f7e5dc';
         ctx.beginPath();
         ctx.moveTo(-155, -70);
@@ -845,14 +1646,6 @@
         ctx.fill();
         ctx.stroke();
 
-        // Sombra suave mejillas / nariz
-        ctx.fillStyle = 'rgba(180, 120, 110, 0.25)';
-        ctx.beginPath();
-        ctx.ellipse(-86, 48, 36, 18, 0, 0, Math.PI * 2);
-        ctx.ellipse(86, 48, 36, 18, 0, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Flequillo / mechones
         ctx.fillStyle = '#1f242b';
         ctx.beginPath();
         ctx.moveTo(-168, -80);
@@ -864,7 +1657,6 @@
         ctx.quadraticCurveTo(-142, -130, -168, -80);
         ctx.fill();
 
-        // Cejas
         ctx.strokeStyle = '#1f242b';
         ctx.lineWidth = 10;
         ctx.lineCap = 'round';
@@ -875,7 +1667,6 @@
         ctx.quadraticCurveTo(68, -56, 110, -34);
         ctx.stroke();
 
-        // Ojos
         [-68, 68].forEach((ex) => {
           ctx.fillStyle = '#ffffff';
           ctx.strokeStyle = '#1a1e24';
@@ -891,19 +1682,16 @@
           ctx.beginPath();
           ctx.arc(ex, 4, 17, 0, Math.PI * 2);
           ctx.fill();
-
           ctx.fillStyle = '#101418';
           ctx.beginPath();
           ctx.arc(ex, 4, 9, 0, Math.PI * 2);
           ctx.fill();
-
           ctx.fillStyle = '#ffffff';
           ctx.beginPath();
           ctx.arc(ex - 5, -2, 4.5, 0, Math.PI * 2);
           ctx.fill();
         });
 
-        // Nariz
         ctx.strokeStyle = '#2d333b';
         ctx.lineWidth = 5;
         ctx.beginPath();
@@ -912,7 +1700,6 @@
         ctx.quadraticCurveTo(0, 96, -14, 86);
         ctx.stroke();
 
-        // Labios
         ctx.strokeStyle = '#22262c';
         ctx.fillStyle = '#d98c84';
         ctx.lineWidth = 5;
@@ -923,7 +1710,6 @@
         ctx.quadraticCurveTo(0, 162, -48, 134);
         ctx.fill();
         ctx.stroke();
-
         ctx.beginPath();
         ctx.moveTo(-44, 134);
         ctx.quadraticCurveTo(0, 142, 44, 134);
@@ -942,7 +1728,6 @@
         const ctx = demoBgCanvas.getContext('2d');
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        // Mesa de madera oscura alrededor
         ctx.fillStyle = '#4a3525';
         ctx.fillRect(0, 0, w, h);
         for (let i = 0; i < 40; i++) {
@@ -950,7 +1735,6 @@
           ctx.fillRect(0, (h / 40) * i, w, h / 40 + 1);
         }
 
-        // Hoja de papel de dibujo centrada
         const pw = Math.min(w * 0.88, h * 0.72);
         const ph = Math.min(h * 0.82, pw * 1.33);
         const px = (w - pw) / 2;
@@ -964,7 +1748,6 @@
         ctx.fillRect(px, py, pw, ph);
         ctx.restore();
 
-        // Lápiz apoyado en la esquina inferior derecha del papel
         ctx.save();
         ctx.translate(px + pw * 0.82, py + ph * 0.78);
         ctx.rotate(-0.48);
@@ -972,40 +1755,28 @@
         ctx.fillRect(-10, -140, 20, 220);
         ctx.fillStyle = '#c48f2e';
         ctx.fillRect(-10, -140, 7, 220);
-        // Punta madera
         ctx.fillStyle = '#e5c69d';
         ctx.beginPath();
-        ctx.moveTo(-10, 80);
-        ctx.lineTo(10, 80);
-        ctx.lineTo(0, 114);
-        ctx.closePath();
-        ctx.fill();
-        // Grafito
+        ctx.moveTo(-10, 80); ctx.lineTo(10, 80); ctx.lineTo(0, 114); ctx.closePath(); ctx.fill();
         ctx.fillStyle = '#222';
         ctx.beginPath();
-        ctx.moveTo(-3.5, 102);
-        ctx.lineTo(3.5, 102);
-        ctx.lineTo(0, 114);
-        ctx.closePath();
-        ctx.fill();
-        // Goma
+        ctx.moveTo(-3.5, 102); ctx.lineTo(3.5, 102); ctx.lineTo(0, 114); ctx.closePath(); ctx.fill();
         ctx.fillStyle = '#d47e85';
         ctx.fillRect(-10, -162, 20, 22);
         ctx.fillStyle = '#b4b8bd';
         ctx.fillRect(-10, -148, 20, 10);
         ctx.restore();
 
-        // Etiqueta discreta en el papel
         ctx.fillStyle = 'rgba(60, 55, 48, 0.35)';
-        ctx.font = '500 13px Inter, sans-serif';
+        ctx.font = '500 13px system-ui, sans-serif';
         ctx.textAlign = 'center';
         ctx.fillText('Hoja simulada (Modo Demo)', px + pw / 2, py + ph - 18);
       }
 
-      // -------------------- Procesamiento de filtros de imagen --------------------
+      // -------------------- Procesamiento de filtros (hasta 2048 px) --------------------
       function renderProcessedTraceCanvas() {
         if (!sourceImage) return;
-        const maxDim = 960;
+        const maxDim = 2048;
         const sw = sourceImage.naturalWidth || sourceImage.width || 720;
         const sh = sourceImage.naturalHeight || sourceImage.height || 960;
         const scale = Math.min(1, maxDim / Math.max(sw, sh));
@@ -1025,7 +1796,7 @@
 
         const imgData = ctx.getImageData(0, 0, cw, ch);
         const d = imgData.data;
-        const t = state.threshold / 100; // 0.01..1.0
+        const t = state.threshold / 100;
 
         if (state.filter === 'edges') {
           const gray = new Float32Array(cw * ch);
@@ -1048,19 +1819,14 @@
               let v = mag > sens ? 0 : 255;
               if (state.negative) v = 255 - v;
               const p = i * 4;
-              d[p] = v;
-              d[p + 1] = v;
-              d[p + 2] = v;
+              d[p] = v; d[p + 1] = v; d[p + 2] = v;
             }
           }
         } else {
           const threshVal = t * 255;
           const contrastFactor = 1.1 + t * 2.4;
           for (let i = 0; i < d.length; i += 4) {
-            let r = d[i];
-            let g = d[i + 1];
-            let b = d[i + 2];
-
+            let r = d[i], g = d[i + 1], b = d[i + 2];
             if (state.filter === 'grayscale') {
               const l = 0.299 * r + 0.587 * g + 0.114 * b;
               r = g = b = l;
@@ -1073,16 +1839,10 @@
               const v = l >= threshVal ? 255 : 0;
               r = g = b = v;
             }
-
             if (state.negative) {
-              r = 255 - r;
-              g = 255 - g;
-              b = 255 - b;
+              r = 255 - r; g = 255 - g; b = 255 - b;
             }
-
-            d[i] = r;
-            d[i + 1] = g;
-            d[i + 2] = b;
+            d[i] = r; d[i + 1] = g; d[i + 2] = b;
           }
         }
 
@@ -1090,15 +1850,21 @@
         applyTraceTransform();
       }
 
-      // -------------------- Transformaciones --------------------
+      // -------------------- Transformaciones (intercambia ancho/alto al girar 90°/270°) --------------------
+      function getTraceFitScale(vw, vh, cw, ch) {
+        const rotated = state.rotation === 90 || state.rotation === 270;
+        const effW = rotated ? ch : cw;
+        const effH = rotated ? cw : ch;
+        return Math.min((vw * 0.92) / effW, (vh * 0.85) / effH);
+      }
+
       function applyTraceTransform() {
         const vw = window.innerWidth;
         const vh = window.innerHeight;
         const cw = traceCanvas.width || 1;
         const ch = traceCanvas.height || 1;
 
-        // Ajuste base para que la imagen quepa limpiamente en pantalla
-        const fitScale = Math.min((vw * 0.92) / cw, (vh * 0.85) / ch);
+        const fitScale = getTraceFitScale(vw, vh, cw, ch);
         const s = fitScale * state.imgScale;
         const sx = state.mirrored ? -s : s;
 
@@ -1124,9 +1890,10 @@
           `translate(${state.vistaX}px, ${state.vistaY}px) scale(${state.vistaZoom})`;
         valVista.textContent = state.vistaZoom.toFixed(1) + '×';
         sliderVista.value = Math.round(state.vistaZoom * 100);
+        if (state.gridVisible) drawGrid();
       }
 
-      // -------------------- Cuadrícula perfectamente cuadrada --------------------
+      // -------------------- Cuadrícula cuadrada (vive dentro de vistaContainer) --------------------
       function drawGrid() {
         const w = window.innerWidth;
         const h = window.innerHeight;
@@ -1140,21 +1907,20 @@
         if (!state.gridVisible || state.peeking) return;
 
         const cols = Math.max(2, Math.min(12, state.gridCols));
-        const cell = w / cols; // Cada celda es un cuadrado exacto (cell × cell)
+        const cell = w / cols;
         const rows = Math.ceil(h / cell);
+        // Mantener grosor visual limpio al ampliar Vista
+        const lw = Math.max(0.4, state.gridWidth / Math.max(1, state.vistaZoom * 0.85));
 
         ctx.save();
         ctx.strokeStyle = `rgba(255, 255, 255, ${state.gridOpacity})`;
-        ctx.lineWidth = state.gridWidth;
-
+        ctx.lineWidth = lw;
         ctx.beginPath();
-        // Líneas verticales
         for (let c = 0; c <= cols; c++) {
           const x = c * cell;
           ctx.moveTo(x, 0);
           ctx.lineTo(x, h);
         }
-        // Líneas horizontales (las necesarias para abarcar toda la pantalla)
         for (let r = 0; r <= rows; r++) {
           const y = r * cell;
           ctx.moveTo(0, y);
@@ -1162,42 +1928,34 @@
         }
         ctx.stroke();
 
-        // Diagonales opcionales
         if (state.diagonals) {
           ctx.strokeStyle = `rgba(143, 211, 244, ${Math.min(1, state.gridOpacity * 0.8)})`;
-          ctx.lineWidth = Math.max(0.75, state.gridWidth * 0.8);
+          ctx.lineWidth = Math.max(0.4, lw * 0.8);
           ctx.beginPath();
-          ctx.moveTo(0, 0);
-          ctx.lineTo(w, h);
-          ctx.moveTo(w, 0);
-          ctx.lineTo(0, h);
+          ctx.moveTo(0, 0); ctx.lineTo(w, h);
+          ctx.moveTo(w, 0); ctx.lineTo(0, h);
           ctx.stroke();
         }
 
-        // Cruz central opcional
         if (state.centerCross) {
           const cx = w / 2;
           const cy = h / 2;
           const arm = Math.min(w, h) * 0.08;
           ctx.strokeStyle = `rgba(248, 113, 113, ${Math.max(0.5, state.gridOpacity)})`;
-          ctx.lineWidth = Math.max(2, state.gridWidth + 0.5);
+          ctx.lineWidth = Math.max(1.2, lw + 0.4);
           ctx.beginPath();
-          ctx.moveTo(cx - arm, cy);
-          ctx.lineTo(cx + arm, cy);
-          ctx.moveTo(cx, cy - arm);
-          ctx.lineTo(cx, cy + arm);
+          ctx.moveTo(cx - arm, cy); ctx.lineTo(cx + arm, cy);
+          ctx.moveTo(cx, cy - arm); ctx.lineTo(cx, cy + arm);
           ctx.stroke();
-
           ctx.beginPath();
-          ctx.arc(cx, cy, 4, 0, Math.PI * 2);
+          ctx.arc(cx, cy, Math.max(2.5, 4 / state.vistaZoom), 0, Math.PI * 2);
           ctx.fillStyle = `rgba(248, 113, 113, ${Math.max(0.6, state.gridOpacity)})`;
           ctx.fill();
         }
-
         ctx.restore();
       }
 
-      // -------------------- Parpadeo (Intermitente) --------------------
+      // -------------------- Parpadeo --------------------
       function restartBlinkLoop() {
         if (blinkTimer) {
           clearInterval(blinkTimer);
@@ -1216,8 +1974,17 @@
         }, Math.max(200, state.blinkInterval * 1000));
       }
 
-      // -------------------- Conexión remota vs Demo --------------------
+      // -------------------- Conexión remota con timeout y estado honesto --------------------
+      function clearConnectTimeout() {
+        if (connectTimeoutTimer) {
+          clearTimeout(connectTimeoutTimer);
+          connectTimeoutTimer = null;
+        }
+      }
+
       function stopRemoteStreams() {
+        clearConnectTimeout();
+
         remoteImg.onload = null;
         remoteImg.onerror = null;
         remoteImg.removeAttribute('src');
@@ -1235,18 +2002,39 @@
 
         demoBgCanvas.classList.add('hidden');
         streamBanner.classList.add('hidden');
+        bannerRetryBtn.classList.add('hidden');
+      }
+
+      function showTimeoutError(label) {
+        setConnDot('rose');
+        streamBannerText.textContent = 'Tiempo de espera agotado (' + label + '). Revisa el Wi-Fi o prueba "Modo web".';
+        bannerRetryBtn.classList.remove('hidden');
+        streamBanner.classList.remove('hidden');
+        showStatus('Sin respuesta remota');
       }
 
       function loadIframeUrl(targetUrl) {
         stopRemoteStreams();
         remoteIframe.classList.remove('hidden');
-        connDot.className = 'w-2 h-2 rounded-full bg-sky-400 shrink-0';
-        streamBannerText.textContent = 'Cargando vista web: ' + targetUrl;
+        // Honestidad: un iframe dispara onload incluso en páginas de error, por eso no se marca "conectado" en verde.
+        setConnDot('sky');
+        connLabel.textContent = targetUrl.replace(/^https?:\/\//i, '');
+        streamBannerText.textContent = 'Cargando vista web (verifica que la imagen aparezca).';
+        bannerRetryBtn.classList.remove('hidden');
         streamBanner.classList.remove('hidden');
+        showStatus('Vista web abierta');
+
+        connectTimeoutTimer = setTimeout(() => {
+          streamBannerText.textContent = 'Vista web abierta. Si no ves cámara, verifica la dirección o el Wi-Fi.';
+          bannerRetryBtn.classList.remove('hidden');
+        }, CONNECT_TIMEOUT_MS);
+
         remoteIframe.onload = () => {
-          connDot.className = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
-          streamBanner.classList.add('hidden');
-          showStatus('Vista web activa');
+          clearConnectTimeout();
+          setConnDot('amber');
+          streamBannerText.textContent = 'Página cargada (no se puede confirmar el video automáticamente).';
+          bannerRetryBtn.classList.remove('hidden');
+          streamBanner.classList.remove('hidden');
         };
         remoteIframe.src = targetUrl;
       }
@@ -1254,30 +2042,49 @@
       function tryMjpegSequence(candidates, originalUrl, allowIframeFallback) {
         let idx = 0;
         const attempt = () => {
+          clearConnectTimeout();
           if (idx >= candidates.length) {
             if (allowIframeFallback) {
               loadIframeUrl(originalUrl);
               return;
             }
-            connDot.className = 'w-2 h-2 rounded-full bg-rose-400 shrink-0';
+            setConnDot('rose');
             streamBannerText.textContent =
-              'No respondió como MJPEG (' + originalUrl + '). Prueba "Modo web" o verifica que Lens Cast esté transmitiendo.';
+              'No respondió como MJPEG (' + originalUrl + '). Prueba "Modo web" o revisa Lens Cast.';
+            bannerRetryBtn.classList.remove('hidden');
             streamBanner.classList.remove('hidden');
             showStatus('Sin señal MJPEG');
             return;
           }
           const testUrl = candidates[idx++];
           remoteImg.classList.remove('hidden');
+          setConnDot('amber');
           streamBannerText.textContent = 'Conectando a: ' + testUrl;
+          bannerRetryBtn.classList.add('hidden');
           streamBanner.classList.remove('hidden');
+
+          connectTimeoutTimer = setTimeout(() => {
+            remoteImg.onload = null;
+            remoteImg.onerror = null;
+            if (idx < candidates.length) {
+              attempt();
+            } else if (allowIframeFallback) {
+              loadIframeUrl(originalUrl);
+            } else {
+              showTimeoutError(testUrl);
+            }
+          }, CONNECT_TIMEOUT_MS);
+
           remoteImg.onload = () => {
-            connDot.className = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
+            clearConnectTimeout();
+            setConnDot('');
             connLabel.textContent = testUrl.replace(/^https?:\/\//i, '');
             settingsStreamInfo.textContent = 'Conectado a: ' + testUrl;
             streamBanner.classList.add('hidden');
             showStatus('Señal recibida');
           };
           remoteImg.onerror = () => {
+            clearConnectTimeout();
             attempt();
           };
           remoteImg.src = testUrl;
@@ -1294,6 +2101,7 @@
         connectScreen.classList.add('hidden');
         appScreen.classList.remove('hidden');
 
+        requestWakeLock();
         stopRemoteStreams();
 
         if (!sourceImage) {
@@ -1303,12 +2111,12 @@
         if (demo) {
           demoBgCanvas.classList.remove('hidden');
           drawDemoBackground();
-          connDot.className = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
+          setConnDot('');
           connLabel.textContent = 'Modo demo';
-          settingsStreamInfo.textContent = 'Modo demostración activo (sin stream externo).';
+          settingsStreamInfo.textContent = 'Modo demostración activo.';
           showStatus('Listo para calcar (demo)');
         } else {
-          connDot.className = 'w-2 h-2 rounded-full bg-amber-400 shrink-0';
+          setConnDot('amber');
           connLabel.textContent = url.replace(/^https?:\/\//i, '');
           settingsStreamInfo.textContent = 'Dirección configurada: ' + url;
 
@@ -1317,16 +2125,26 @@
           } else if (mode === 'video' || (mode === 'auto' && /\.(m3u8|mp4|webm|ogg)(\?|$)/i.test(url))) {
             remoteVideo.classList.remove('hidden');
             streamBannerText.textContent = 'Conectando video: ' + url;
+            bannerRetryBtn.classList.add('hidden');
             streamBanner.classList.remove('hidden');
+
+            connectTimeoutTimer = setTimeout(() => {
+              remoteVideo.onloadeddata = null;
+              remoteVideo.onerror = null;
+              showTimeoutError(url);
+            }, CONNECT_TIMEOUT_MS);
+
             remoteVideo.onloadeddata = () => {
-              connDot.className = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
+              clearConnectTimeout();
+              setConnDot('');
               streamBanner.classList.add('hidden');
               showStatus('Stream conectado');
             };
             remoteVideo.onerror = () => {
-              connDot.className = 'w-2 h-2 rounded-full bg-rose-400 shrink-0';
-              streamBannerText.textContent =
-                'No se pudo reproducir el video (' + url + '). Prueba "Modo web" o MJPEG.';
+              clearConnectTimeout();
+              setConnDot('rose');
+              streamBannerText.textContent = 'No se pudo reproducir el video (' + url + '). Prueba "Modo web" o MJPEG.';
+              bannerRetryBtn.classList.remove('hidden');
               streamBanner.classList.remove('hidden');
               showStatus('Sin señal de video');
             };
@@ -1341,6 +2159,7 @@
           }
         }
 
+        applyLockUI();
         renderProcessedTraceCanvas();
         applyVistaTransform();
         drawGrid();
@@ -1352,11 +2171,10 @@
       document.querySelectorAll('.mode-pill').forEach(btn => {
         btn.addEventListener('click', () => {
           selectedMode = btn.dataset.mode;
+          state.streamMode = selectedMode;
+          saveSettings();
           document.querySelectorAll('.mode-pill').forEach(b => {
-            const active = b.dataset.mode === selectedMode;
-            b.className = active
-              ? 'mode-pill rounded-lg py-2 text-xs font-medium border border-sky-400/60 bg-sky-500/20 text-sky-200 transition'
-              : 'mode-pill rounded-lg py-2 text-xs font-medium border border-white/10 bg-white/5 text-gray-300 transition';
+            b.classList.toggle('active', b.dataset.mode === selectedMode);
           });
         });
       });
@@ -1376,23 +2194,17 @@
         enterApp({ url: normalized, demo: false, mode: selectedMode });
       });
 
-      startDemoBtn.addEventListener('click', () => {
-        enterApp({ url: '', demo: true, mode: 'auto' });
-      });
-
+      startDemoBtn.addEventListener('click', () => enterApp({ url: '', demo: true, mode: 'auto' }));
+      bannerDemoBtn.addEventListener('click', () => enterApp({ url: '', demo: true, mode: 'auto' }));
       bannerIframeBtn.addEventListener('click', () => {
-        if (state.streamUrl) {
-          loadIframeUrl(state.streamUrl);
-        }
+        if (state.streamUrl) loadIframeUrl(state.streamUrl);
       });
-
-      bannerDemoBtn.addEventListener('click', () => {
-        enterApp({ url: '', demo: true, mode: 'auto' });
+      bannerRetryBtn.addEventListener('click', () => {
+        if (state.streamUrl) enterApp({ url: state.streamUrl, demo: false, mode: state.streamMode });
       });
-
       clearHistoryBtn.addEventListener('click', clearRecentUrls);
 
-      // -------------------- Botones de la barra superior --------------------
+      // -------------------- Botones superiores --------------------
       btnPickImage.addEventListener('click', () => imageFileInput.click());
       imageFileInput.addEventListener('change', (e) => {
         const file = e.target.files && e.target.files[0];
@@ -1418,20 +2230,20 @@
 
       btnLock.addEventListener('click', () => {
         state.locked = !state.locked;
-        btnLock.classList.toggle('active-lock', state.locked);
-        iconLockOpen.classList.toggle('hidden', state.locked);
-        iconLockClosed.classList.toggle('hidden', !state.locked);
-        showToast(state.locked ? 'Pantalla bloqueada' : 'Pantalla desbloqueada');
-        showStatus(state.locked ? 'Imagen fijada' : 'Puedes mover la imagen');
+        applyLockUI();
+        showToast(state.locked ? 'Todo bloqueado' : 'Controles desbloqueados');
+        showStatus(state.locked ? 'Alineación protegida' : 'Puedes ajustar la imagen');
       });
 
       btnRotate.addEventListener('click', () => {
+        if (guardLocked('girar')) return;
         state.rotation = (state.rotation + 90) % 360;
         applyTraceTransform();
-        showToast(`Rotación ${state.rotation}°`);
+        showToast('Rotación ' + state.rotation + '°');
       });
 
       btnMirror.addEventListener('click', () => {
+        if (guardLocked('voltear')) return;
         state.mirrored = !state.mirrored;
         btnMirror.classList.toggle('active', state.mirrored);
         applyTraceTransform();
@@ -1442,17 +2254,19 @@
         state.blinking = !state.blinking;
         btnBlink.classList.toggle('active', state.blinking);
         restartBlinkLoop();
-        showToast(state.blinking ? `Parpadeo cada ${state.blinkInterval.toFixed(1)} s` : 'Parpadeo desactivado');
+        showToast(state.blinking ? 'Parpadeo cada ' + state.blinkInterval.toFixed(1) + ' s' : 'Parpadeo desactivado');
       });
 
       btnGrid.addEventListener('click', () => {
         state.gridVisible = !state.gridVisible;
         btnGrid.classList.toggle('active', state.gridVisible);
         drawGrid();
-        showToast(state.gridVisible ? `Cuadrícula ${state.gridCols} cuadros` : 'Cuadrícula oculta');
+        saveSettings();
+        showToast(state.gridVisible ? 'Cuadrícula ' + state.gridCols + ' cuadros' : 'Cuadrícula oculta');
       });
 
       btnCenter.addEventListener('click', () => {
+        if (guardLocked('centrar')) return;
         state.imgX = 0;
         state.imgY = 0;
         state.imgScale = 1.0;
@@ -1461,113 +2275,124 @@
         showStatus('Imagen centrada');
       });
 
-      btnCapture.addEventListener('click', () => {
-        try {
-          const w = window.innerWidth;
-          const h = window.innerHeight;
-          const out = document.createElement('canvas');
-          out.width = w;
-          out.height = h;
-          const ctx = out.getContext('2d');
-          ctx.fillStyle = '#000000';
-          ctx.fillRect(0, 0, w, h);
-
-          // Aplicar transformación Vista
+      // Captura con canvas separado limpio (evita canvas contaminado por cámara remota)
+      function drawTraceAndGridOnContext(ctx, w, h) {
+        if (!state.peeking && traceCanvas.width > 0) {
+          const fitScale = getTraceFitScale(w, h, traceCanvas.width, traceCanvas.height);
+          const s = fitScale * state.imgScale;
           ctx.save();
-          ctx.translate(w / 2 + state.vistaX, h / 2 + state.vistaY);
-          ctx.scale(state.vistaZoom, state.vistaZoom);
-          ctx.translate(-w / 2, -h / 2);
-
-          let cameraCaptured = false;
-          if (state.demoMode) {
-            ctx.drawImage(demoBgCanvas, 0, 0, w, h);
-            cameraCaptured = true;
-          } else if (!remoteImg.classList.contains('hidden') && remoteImg.naturalWidth > 0) {
-            try {
-              ctx.drawImage(remoteImg, 0, 0, w, h);
-              out.toDataURL('image/png'); // probar si el servidor permite exportar
-              cameraCaptured = true;
-            } catch (err) {
-              ctx.fillStyle = '#0b0d10';
-              ctx.fillRect(0, 0, w, h);
-            }
-          } else if (!remoteVideo.classList.contains('hidden') && remoteVideo.videoWidth > 0) {
-            try {
-              ctx.drawImage(remoteVideo, 0, 0, w, h);
-              out.toDataURL('image/png');
-              cameraCaptured = true;
-            } catch (err) {
-              ctx.fillStyle = '#0b0d10';
-              ctx.fillRect(0, 0, w, h);
-            }
-          }
-
-          // Dibujar imagen de calco
-          if (!state.peeking && traceCanvas.width > 0) {
-            const fitScale = Math.min((w * 0.92) / traceCanvas.width, (h * 0.85) / traceCanvas.height);
-            const s = fitScale * state.imgScale;
-            ctx.save();
-            ctx.globalAlpha = state.opacity;
-            ctx.translate(w / 2 + state.imgX, h / 2 + state.imgY);
-            ctx.rotate((state.rotation * Math.PI) / 180);
-            ctx.scale(state.mirrored ? -s : s, s);
-            ctx.drawImage(traceCanvas, -traceCanvas.width / 2, -traceCanvas.height / 2);
-            ctx.restore();
-          }
+          ctx.globalAlpha = state.opacity;
+          ctx.translate(w / 2 + state.imgX, h / 2 + state.imgY);
+          ctx.rotate((state.rotation * Math.PI) / 180);
+          ctx.scale(state.mirrored ? -s : s, s);
+          ctx.drawImage(traceCanvas, -traceCanvas.width / 2, -traceCanvas.height / 2);
           ctx.restore();
-
-          // Dibujar cuadrícula encima
-          if (state.gridVisible && !state.peeking) {
-            ctx.drawImage(gridCanvas, 0, 0, w, h);
-          }
-
-          const url = out.toDataURL('image/png');
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = `calco-remoto-${Date.now()}.png`;
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-
-          if (cameraCaptured) {
-            showToast('Captura guardada');
-          } else {
-            showToast('Captura guardada (solo calco/cuadrícula)');
-          }
-        } catch (err) {
-          showToast('No se pudo exportar la captura');
         }
+        if (state.gridVisible && !state.peeking) {
+          ctx.drawImage(gridCanvas, 0, 0, w, h);
+        }
+      }
+
+      btnCapture.addEventListener('click', () => {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        let dataUrl = null;
+        let cameraIncluded = false;
+
+        // 1. Intentar exportar con cámara (demo o stream sin bloqueo)
+        const canTryCamera =
+          state.demoMode ||
+          (!remoteImg.classList.contains('hidden') && remoteImg.naturalWidth > 0) ||
+          (!remoteVideo.classList.contains('hidden') && remoteVideo.videoWidth > 0);
+
+        if (canTryCamera) {
+          try {
+            const tryCanvas = document.createElement('canvas');
+            tryCanvas.width = w;
+            tryCanvas.height = h;
+            const ctx = tryCanvas.getContext('2d');
+            ctx.fillStyle = '#000000';
+            ctx.fillRect(0, 0, w, h);
+            ctx.save();
+            ctx.translate(w / 2 + state.vistaX, h / 2 + state.vistaY);
+            ctx.scale(state.vistaZoom, state.vistaZoom);
+            ctx.translate(-w / 2, -h / 2);
+            if (state.demoMode) {
+              ctx.drawImage(demoBgCanvas, 0, 0, w, h);
+            } else if (!remoteImg.classList.contains('hidden')) {
+              ctx.drawImage(remoteImg, 0, 0, w, h);
+            } else {
+              ctx.drawImage(remoteVideo, 0, 0, w, h);
+            }
+            drawTraceAndGridOnContext(ctx, w, h);
+            ctx.restore();
+            dataUrl = tryCanvas.toDataURL('image/png');
+            cameraIncluded = true;
+          } catch (err) {
+            dataUrl = null;
+          }
+        }
+
+        // 2. Respaldo en un canvas TOTALMENTE NUEVO (nunca contaminado) solo con calco y cuadrícula
+        if (!dataUrl) {
+          try {
+            const cleanCanvas = document.createElement('canvas');
+            cleanCanvas.width = w;
+            cleanCanvas.height = h;
+            const ctx = cleanCanvas.getContext('2d');
+            ctx.fillStyle = '#0b0d10';
+            ctx.fillRect(0, 0, w, h);
+            ctx.save();
+            ctx.translate(w / 2 + state.vistaX, h / 2 + state.vistaY);
+            ctx.scale(state.vistaZoom, state.vistaZoom);
+            ctx.translate(-w / 2, -h / 2);
+            drawTraceAndGridOnContext(ctx, w, h);
+            ctx.restore();
+            dataUrl = cleanCanvas.toDataURL('image/png');
+          } catch (err) {
+            showToast('No se pudo exportar la captura');
+            return;
+          }
+        }
+
+        const a = document.createElement('a');
+        a.href = dataUrl;
+        a.download = 'delejitos-calco-' + Date.now() + '.png';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast(cameraIncluded ? 'Captura guardada' : 'Captura guardada (solo calco y cuadrícula)');
       });
 
-      // -------------------- Modal de Configuraciones --------------------
-      btnSettings.addEventListener('click', () => {
-        settingsModal.classList.remove('hidden');
-      });
-      closeSettingsBtn.addEventListener('click', () => {
-        settingsModal.classList.add('hidden');
-      });
+      // -------------------- Configuraciones --------------------
+      btnSettings.addEventListener('click', () => settingsModal.classList.remove('hidden'));
+      closeSettingsBtn.addEventListener('click', () => settingsModal.classList.add('hidden'));
       settingsModal.addEventListener('click', (e) => {
         if (e.target === settingsModal) settingsModal.classList.add('hidden');
       });
 
       filterSelect.addEventListener('change', () => {
         state.filter = filterSelect.value;
+        saveSettings();
         renderProcessedTraceCanvas();
       });
       toggleNegative.addEventListener('change', () => {
         state.negative = toggleNegative.checked;
+        saveSettings();
         renderProcessedTraceCanvas();
       });
       sliderThreshold.addEventListener('input', () => {
         state.threshold = Number(sliderThreshold.value);
-        valThreshold.textContent = `${state.threshold} %`;
+        valThreshold.textContent = state.threshold + ' %';
+        saveSettings();
         if (state.filter === 'edges' || state.filter === 'threshold' || state.filter === 'contrast') {
           renderProcessedTraceCanvas();
         }
       });
       sliderBlinkInterval.addEventListener('input', () => {
         state.blinkInterval = Number(sliderBlinkInterval.value);
-        valBlinkInterval.textContent = `${state.blinkInterval.toFixed(1)} s`;
+        valBlinkInterval.textContent = state.blinkInterval.toFixed(1) + ' s';
+        saveSettings();
         if (state.blinking) restartBlinkLoop();
       });
       sliderGridCols.addEventListener('input', () => {
@@ -1577,16 +2402,19 @@
           state.gridVisible = true;
           btnGrid.classList.add('active');
         }
+        saveSettings();
         drawGrid();
       });
       sliderGridWidth.addEventListener('input', () => {
         state.gridWidth = Number(sliderGridWidth.value);
-        valGridWidth.textContent = `${state.gridWidth.toFixed(1)} px`;
+        valGridWidth.textContent = state.gridWidth.toFixed(1) + ' px';
+        saveSettings();
         drawGrid();
       });
       sliderGridOpacity.addEventListener('input', () => {
         state.gridOpacity = Number(sliderGridOpacity.value) / 100;
-        valGridOpacity.textContent = `${sliderGridOpacity.value} %`;
+        valGridOpacity.textContent = sliderGridOpacity.value + ' %';
+        saveSettings();
         drawGrid();
       });
       toggleDiagonals.addEventListener('change', () => {
@@ -1595,6 +2423,7 @@
           state.gridVisible = true;
           btnGrid.classList.add('active');
         }
+        saveSettings();
         drawGrid();
       });
       toggleCenterCross.addEventListener('change', () => {
@@ -1603,17 +2432,21 @@
           state.gridVisible = true;
           btnGrid.classList.add('active');
         }
+        saveSettings();
         drawGrid();
       });
 
       btnReconnectScreen.addEventListener('click', () => {
         settingsModal.classList.add('hidden');
+        state.connected = false;
+        releaseWakeLock();
         stopRemoteStreams();
         appScreen.classList.add('hidden');
         connectScreen.classList.remove('hidden');
       });
 
       btnResetVista.addEventListener('click', () => {
+        if (guardLocked('restablecer la vista')) return;
         state.vistaZoom = 1.0;
         state.vistaX = 0;
         state.vistaY = 0;
@@ -1628,32 +2461,42 @@
           bottomDrawerWrap.style.transform = 'translateY(0)';
           drawerArrow.style.transform = 'rotate(0deg)';
         } else {
-          bottomDrawerWrap.style.transform = `translateY(${panelHeight}px)`;
+          bottomDrawerWrap.style.transform = 'translateY(' + panelHeight + 'px)';
           drawerArrow.style.transform = 'rotate(180deg)';
         }
       }
 
       drawerToggleBtn.addEventListener('click', () => {
         state.drawerOpen = !state.drawerOpen;
+        saveSettings();
         updateDrawerLayout();
       });
 
       sliderOpacity.addEventListener('input', () => {
         const pct = Number(sliderOpacity.value);
         state.opacity = pct / 100;
-        valOpacity.textContent = `${pct} %`;
+        valOpacity.textContent = pct + ' %';
+        saveSettings();
         applyTraceTransform();
       });
 
       sliderVista.addEventListener('input', () => {
+        if (guardLocked('cambiar la vista')) {
+          sliderVista.value = Math.round(state.vistaZoom * 100);
+          return;
+        }
         state.vistaZoom = Number(sliderVista.value) / 100;
         applyVistaTransform();
       });
 
-      // Flechas de colores (soporta toque corto o mantener presionado)
       function bindPanButton(btn, dx, dy) {
         let interval = null;
         const step = () => {
+          if (guardLocked('desplazar')) {
+            clearInterval(interval);
+            interval = null;
+            return;
+          }
           if (state.vistaZoom <= 1.001) {
             showStatus('Amplía "Vista" (> 1.0×) para desplazar');
             return;
@@ -1684,54 +2527,78 @@
       bindPanButton(panUp, 0, 1);
       bindPanButton(panDown, 0, -1);
 
-      // -------------------- Botón flotante arrastrable "Ver dibujo" --------------------
+      // -------------------- Botón flotante "Ver dibujo" (arrastrar / mantener / toque) --------------------
       let peekDragging = false;
       let peekStartY = 0;
       let peekStartTop = 0;
       let peekMoved = false;
+      let peekHoldActive = false;
+      let peekHoldTimer = null;
+
+      function setPeeking(val) {
+        state.peeking = val;
+        peekBtn.classList.toggle('peeking', val);
+        peekLabel.textContent = val ? 'Ver calco' : 'Ver dibujo';
+        applyTraceTransform();
+        drawGrid();
+        showStatus(val ? 'Mostrando dibujo' : 'Calco visible');
+      }
 
       peekBtn.addEventListener('pointerdown', (e) => {
         peekDragging = true;
         peekMoved = false;
+        peekHoldActive = false;
         peekStartY = e.clientY;
         peekStartTop = peekBtn.offsetTop;
-        peekBtn.setPointerCapture(e.pointerId);
+        try { peekBtn.setPointerCapture(e.pointerId); } catch (err) {}
+
+        clearTimeout(peekHoldTimer);
+        peekHoldTimer = setTimeout(() => {
+          if (peekDragging && !peekMoved && !state.peeking) {
+            peekHoldActive = true;
+            setPeeking(true);
+          }
+        }, 220);
       });
 
       peekBtn.addEventListener('pointermove', (e) => {
         if (!peekDragging) return;
         const dy = e.clientY - peekStartY;
-        if (Math.abs(dy) > 6) {
+        if (Math.abs(dy) > 8) {
           peekMoved = true;
+          clearTimeout(peekHoldTimer);
+          peekHoldTimer = null;
         }
-        const minTop = 64;
-        const maxTop = Math.max(minTop, window.innerHeight - 100);
-        const nextTop = Math.max(minTop, Math.min(maxTop, peekStartTop + dy));
-        peekBtn.style.top = `${nextTop}px`;
+        if (peekMoved) {
+          const minTop = 64;
+          const maxTop = Math.max(minTop, window.innerHeight - 100);
+          const nextTop = Math.max(minTop, Math.min(maxTop, peekStartTop + dy));
+          peekBtn.style.top = nextTop + 'px';
+          state.peekTop = nextTop;
+        }
       });
 
-      peekBtn.addEventListener('pointerup', (e) => {
+      function endPeekPointer(e) {
         if (!peekDragging) return;
         peekDragging = false;
+        clearTimeout(peekHoldTimer);
+        peekHoldTimer = null;
         try { peekBtn.releasePointerCapture(e.pointerId); } catch (err) {}
-        if (!peekMoved) {
-          state.peeking = !state.peeking;
-          peekDot.className = state.peeking
-            ? 'w-2 h-2 rounded-full bg-emerald-400 transition-colors'
-            : 'w-2 h-2 rounded-full bg-white/40 transition-colors';
-          peekLabel.textContent = state.peeking ? 'Ver calco' : 'Ver dibujo';
-          peekBtn.classList.toggle('border-emerald-400/70', state.peeking);
-          applyTraceTransform();
-          drawGrid();
-          showStatus(state.peeking ? 'Mostrando dibujo' : 'Calco visible');
+
+        if (peekMoved) {
+          saveSettings();
+        } else if (peekHoldActive) {
+          setPeeking(false);
+          peekHoldActive = false;
+        } else {
+          setPeeking(!state.peeking);
         }
-      });
+      }
 
-      peekBtn.addEventListener('pointercancel', () => {
-        peekDragging = false;
-      });
+      peekBtn.addEventListener('pointerup', endPeekPointer);
+      peekBtn.addEventListener('pointercancel', endPeekPointer);
 
-      // -------------------- Gestos táctiles y mouse en el lienzo de calco --------------------
+      // -------------------- Gestos táctiles y mouse en el lienzo --------------------
       const activePointers = new Map();
       let lastPinchDist = null;
 
@@ -1745,14 +2612,12 @@
 
       traceStage.addEventListener('pointerdown', (e) => {
         if (state.locked) {
-          showStatus('Pantalla bloqueada (usa el candado para mover)');
+          showStatus('Todo bloqueado (abre el candado)');
           return;
         }
         traceStage.setPointerCapture(e.pointerId);
         activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-        if (activePointers.size === 2) {
-          lastPinchDist = getPointerDist();
-        }
+        if (activePointers.size === 2) lastPinchDist = getPointerDist();
       });
 
       traceStage.addEventListener('pointermove', (e) => {
@@ -1761,17 +2626,14 @@
         const cur = { x: e.clientX, y: e.clientY };
 
         if (activePointers.size === 1) {
-          const dx = (cur.x - prev.x) / state.vistaZoom;
-          const dy = (cur.y - prev.y) / state.vistaZoom;
-          state.imgX += dx;
-          state.imgY += dy;
+          state.imgX += (cur.x - prev.x) / state.vistaZoom;
+          state.imgY += (cur.y - prev.y) / state.vistaZoom;
           applyTraceTransform();
         } else if (activePointers.size === 2) {
           activePointers.set(e.pointerId, cur);
           const dist = getPointerDist();
           if (lastPinchDist && dist > 0) {
-            const ratio = dist / lastPinchDist;
-            state.imgScale = Math.max(0.2, Math.min(6.0, state.imgScale * ratio));
+            state.imgScale = Math.max(0.2, Math.min(6.0, state.imgScale * (dist / lastPinchDist)));
             applyTraceTransform();
           }
           lastPinchDist = dist;
@@ -1787,25 +2649,14 @@
       traceStage.addEventListener('pointerup', endPointer);
       traceStage.addEventListener('pointercancel', endPointer);
 
-      // Zoom con rueda del mouse en escritorio
       traceStage.addEventListener('wheel', (e) => {
         if (state.locked) return;
         e.preventDefault();
-        const factor = e.deltaY < 0 ? 1.07 : 0.93;
-        state.imgScale = Math.max(0.2, Math.min(6.0, state.imgScale * factor));
+        state.imgScale = Math.max(0.2, Math.min(6.0, state.imgScale * (e.deltaY < 0 ? 1.07 : 0.93)));
         applyTraceTransform();
       }, { passive: false });
 
-      // Redimensionamiento de ventana
-      window.addEventListener('resize', () => {
-        if (state.demoMode) drawDemoBackground();
-        drawGrid();
-        applyTraceTransform();
-        applyVistaTransform();
-        updateDrawerLayout();
-      });
-
-      // -------------------- Lector QR --------------------
+      // -------------------- Lector QR (100% local con jsqr.min.js) --------------------
       const openQrBtn = document.getElementById('openQrBtn');
       const qrModal = document.getElementById('qrModal');
       const closeQrBtn = document.getElementById('closeQrBtn');
@@ -1845,7 +2696,7 @@
         saveRecentUrl(normalized);
         renderRecentUrls();
         enterApp({ url: normalized, demo: false, mode: selectedMode });
-        showToast('QR escaneado y conectando...');
+        showToast('QR detectado, conectando...');
       }
 
       function scanQrFrame() {
@@ -1871,9 +2722,13 @@
 
       async function openQrModal() {
         qrModal.classList.remove('hidden');
+        if (typeof window.jsQR !== 'function') {
+          qrStatus.textContent = 'Módulo lector QR local no encontrado (jsqr.min.js).';
+          return;
+        }
         qrStatus.textContent = 'Abriendo cámara...';
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-          qrStatus.textContent = 'Cámara no disponible aquí. Usa "Escanear desde una foto".';
+          qrStatus.textContent = 'Cámara no disponible. Usa "Escanear desde una foto".';
           return;
         }
         try {
@@ -1905,7 +2760,7 @@
           const img = new Image();
           img.onload = () => {
             if (typeof window.jsQR !== 'function') {
-              qrStatus.textContent = 'No se pudo cargar el lector QR. Verifica tu conexión.';
+              qrStatus.textContent = 'Módulo lector QR local no encontrado.';
               return;
             }
             qrCanvas.width = img.naturalWidth || img.width;
@@ -1926,7 +2781,18 @@
         qrFileInput.value = '';
       });
 
-      // Inicialización
+      // -------------------- Redimensionar --------------------
+      window.addEventListener('resize', () => {
+        if (state.demoMode) drawDemoBackground();
+        drawGrid();
+        applyTraceTransform();
+        applyVistaTransform();
+        updateDrawerLayout();
+      });
+
+      // -------------------- Inicialización --------------------
+      loadSettings();
+      syncControlsFromState();
       renderRecentUrls();
     })();
   </script>
